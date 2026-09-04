@@ -1,0 +1,24 @@
+/* ---------- Floating contact actions ---------- */
+.fabs{position:fixed;right:22px;bottom:22px;z-index:120;display:flex;flex-direction:column;gap:12px}
+.fab{width:54px;height:54px;border-radius:999px;display:grid;place-items:center;position:relative;
+  color:#fff;box-shadow:0 10px 26px rgba(20,10,40,.28);transition:transform .22s cubic-bezier(.2,.8,.3,1),box-shadow .22s;
+  animation:fabIn .45s cubic-bezier(.2,.9,.3,1) backwards}
+.fab:hover,.fab:focus-visible{transform:translateY(-3px) scale(1.06);box-shadow:0 14px 32px rgba(20,10,40,.34)}
+.fab svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fab svg.solid{width:27px;height:27px;fill:#fff;stroke:none}
+.fab.wa{background:linear-gradient(150deg,#3ed37b,#1faa55)}
+.fab.call{background:linear-gradient(150deg,#7b4cf0,#4d1fb0)}
+.fab.map{background:linear-gradient(150deg,#ff7a9c,#e8365f)}
+.fab.map{animation-delay:.16s} .fab.call{animation-delay:.08s}
+@keyframes fabIn{from{opacity:0;transform:translateY(14px) scale(.7)}to{opacity:1;transform:none}}
+.fab-tip{position:absolute;right:64px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;
+  background:#1a1220;color:#fff;font-size:12px;font-weight:700;letter-spacing:.01em;padding:7px 12px;border-radius:8px;
+  opacity:0;pointer-events:none;transition:.2s;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.fab-tip:after{content:"";position:absolute;right:-4px;top:50%;margin-top:-4px;width:8px;height:8px;background:#1a1220;transform:rotate(45deg)}
+.fab:hover .fab-tip,.fab:focus-visible .fab-tip{opacity:1;transform:translateY(-50%)}
+@media (max-width:520px){
+  .fabs{right:14px;bottom:14px;gap:10px}
+  .fab{width:48px;height:48px} .fab svg{width:21px;height:21px} .fab svg.solid{width:24px;height:24px}
+  .fab-tip{display:none}
+}
+@media (prefers-reduced-motion:reduce){ .fab{animation:none} .fab:hover,.fab:focus-visible{transform:none} }
