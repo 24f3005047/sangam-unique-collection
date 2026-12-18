@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 
-# product.html is one page rendered from ?p=<slug>; the slugs are listed in
-# the catalogue, not linked from a sitemap, so let crawlers follow them from shop.html.
+# Made by build.sh from the product list
 Sitemap: https://www.sangamuniquecollection.com/sitemap.xml

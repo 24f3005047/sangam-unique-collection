@@ -1,0 +1,2 @@
+# Same line endings on every computer, or build.sh stops working on Windows
+* text=auto eol=lf

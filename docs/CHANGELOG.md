@@ -4,6 +4,30 @@ What was built, in order, with the reasoning where it matters.
 
 ---
 
+## v0.15 — New design, My list, Hindi and catalogue
+
+- **New design** on every page, led by a clothes rail drawn in code. Own fonts
+  stored in the project, so pages no longer wait for another website.
+- **My list**: collect styles, ask all rates in one message. The message links
+  to an **order sheet** with photos and a colour by size table.
+- **Hindi**, with a switch at the top of every page. WhatsApp messages stay in English.
+- **Catalogue page** that saves as a three page PDF.
+- **Search box** on every page. It forgives spelling and knows Hindi and everyday names.
+- **Product page**: swipe photos, full screen view, several colours in one
+  enquiry, a size split helper, repeat last enquiry, recently viewed styles.
+- **Phone**: a bar at the bottom for home, shop, search, list and WhatsApp. Can be
+  added to the home screen, and opened pages work without internet.
+- **Privacy page** with a button that clears everything kept on the device.
+- **Under the hood**: styles and scripts moved from inside each page to two
+  shared files. Header and footer have one source. `build.sh` now runs
+  `_shared/build.py`, and `sitemap.xml` lists every product.
+- **Replaced** three sample photos: one showed a swear word, two showed the wrong
+  kind of garment.
+- **Fixed**: "t shirt" also found sweatshirts; a phone's header was wider than a
+  320 px screen in Hindi.
+
+---
+
 ## v0.14 — Dark theme and modern touches
 
 - **Theme switch** at the top right of every page. It follows the visitor's

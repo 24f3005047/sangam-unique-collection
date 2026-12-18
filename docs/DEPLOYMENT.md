@@ -36,9 +36,11 @@ again, run `./build.sh`, commit and push.
 
 | File | Purpose |
 |---|---|
-| `vercel.json` | Plain static site, plus three security headers |
+| `vercel.json` | Plain static site, three security headers, and long caching for `assets/` |
 | `.vercelignore` | Keeps docs, `_shared/`, the build and test scripts off the website |
 | `404.html` | Shown for a wrong address |
+| `assets/` | Styles, scripts, fonts and icons. Script and style links carry a version, so visitors get changes at once |
+| `sw.js` | Keeps opened pages on the visitor's phone. Online visitors still get the newest page |
 | `p/` | Product link pages. They must be committed, or photo previews break |
 
 Real product photos go in a `photos/` folder, committed with the rest.
@@ -47,12 +49,16 @@ Real product photos go in a `photos/` folder, committed with the rest.
 
 100 GB of data transfer and 1 million requests a month. Photos are loaded from
 Unsplash for now; your own photos will count towards the transfer limit, so keep
-each under about 200 KB.
+each under about 200 KB. Save them as JPG: the PDF catalogue gets very large with
+other formats. When you replace a photo, give the file a new name, because phones
+keep the old one.
 
 ## After each deployment, on a real phone
 
 - [ ] Home, shop, a product and the menu open
 - [ ] Send one enquiry and check the message and photo preview
+- [ ] Send a list of two styles and open its order sheet link
+- [ ] Add the site to the home screen, then open it in flight mode
 - [ ] The call, WhatsApp and directions buttons work
 - [ ] A wrong address shows the "Page not found" page
 - [ ] `/docs/ROADMAP.md` shows "Page not found"

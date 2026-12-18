@@ -4,3 +4,4 @@ _shared
 README.md
 build.sh
 check.py
+.gitattributes

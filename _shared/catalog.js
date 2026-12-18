@@ -1,11 +1,12 @@
 /* ============================================================
    SANGAM — SHARED CATALOGUE
-   This block is identical in shop.html and product.html.
-   Edit it in _shared/catalog.js and re-run build.sh to sync.
+   Every product on the site comes from this file.
+   Edit it, then run ./build.sh.
    ============================================================ */
 
 /* an id is an Unsplash placeholder; anything with a "/" is our own file */
-const U = (id, w) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 700}&q=65`;
+/* jpg: for pages saved as PDF, where other formats make the file huge */
+const U = (id, w, jpg) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?${jpg ? 'fm=jpg' : 'auto=format'}&fit=crop&w=${w || 700}&q=65`;
 
 /* photo pools, one per category ------------------------------------------ */
 const POOL = {
@@ -13,23 +14,24 @@ const POOL = {
   baggy:     ['1529374255404-311a2a4f1fd9','1616006897093-5e4635c0de35','1622445275992-e7efb32d2257','1622470953794-aa9c70b0fb9d'],
   shirt:     ['1602810320073-1230c46d89d4','1594938291221-94f18cbb5660','1607345366928-199ea26cfe3e','1621072156002-e2fccdc0b176','1563630423918-b58f07336ac9'],
   hoodie:    ['1620799140188-3b2a02fd9a77','1556821840-3a63f95609a7','1578768079052-aa76e52ff62e','1564557287817-3785e38ec1f5'],
-  sweatshirt:['1620799140408-edc6dcb6d633','1618354691551-44de113f0164','1565693413579-8ff3fdc1b03b','1633966887768-64f9a867bdba'],
+  sweatshirt:['1620799140408-edc6dcb6d633','1618354691551-44de113f0164','1565693413579-8ff3fdc1b03b','1614975059251-992f11792b9f'],
   jacket:    ['1591047139829-d91aecb6caea','1624548140129-74786c5f1279','1602525582399-7ef5f604ff7e','1530862994178-a0cec9eb5388','1629353689974-af4d5c70440f'],
-  lower:     ['1552902875-9ac1f9fe0c07','1580906853305-5702e648164e','1602248349525-be667454a880','1571945153237-4929e783af4a'],
+  lower:     ['1552902875-9ac1f9fe0c07','1580906853305-5702e648164e','1473966968600-fa801b869a1a','1506629082955-511b1aa562c8'],
   cargo:     ['1548883354-7622d03aca27','1584302052177-2e90841dad6a','1649850874075-49e014357b9d','1594633312681-425c7b97ccd1'],
   short:     ['1591195853828-11db59a44f6b','1617953556171-ac63ba470a02','1585202781044-a34d6d3ba5f5','1617953644310-e690da9be982']
 };
 
+/* words: other names customers type in the search */
 const CATS = [
-  {id:'tshirt',     name:'T-Shirts',        ico:'👕'},
-  {id:'baggy',      name:'Baggy T-Shirts',  ico:'🧍'},
-  {id:'shirt',      name:'Shirts',          ico:'👔'},
-  {id:'hoodie',     name:'Hoodies',         ico:'🧥'},
-  {id:'sweatshirt', name:'Sweatshirts',     ico:'🧶'},
-  {id:'jacket',     name:'Jackets',         ico:'🥼'},
-  {id:'lower',      name:'Lowers',          ico:'🩳'},
-  {id:'cargo',      name:'Cargos',          ico:'👖'},
-  {id:'short',      name:'Shorts',          ico:'🩲'}
+  {id:'tshirt',     name:'T-Shirts',        words:'tee polo round neck ganji टीशर्ट पोलो गंजी'},
+  {id:'baggy',      name:'Baggy T-Shirts',  words:'oversized loose tee tshirt drop shoulder बैगी टीशर्ट'},
+  {id:'shirt',      name:'Shirts',          words:'kameez formal casual शर्ट कमीज'},
+  {id:'hoodie',     name:'Hoodies',         words:'hoody hooded cap sweater winter हुडी स्वेटर'},
+  {id:'sweatshirt', name:'Sweatshirts',     words:'sweater jumper winter स्वेटशर्ट स्वेटर'},
+  {id:'jacket',     name:'Jackets',         words:'coat bomber winter जैकेट कोट'},
+  {id:'lower',      name:'Lowers',          words:'jogger track pant pajama pyjama trouser लोअर पजामा पैंट'},
+  {id:'cargo',      name:'Cargos',          words:'pant trouser six pocket jeans कार्गो पैंट'},
+  {id:'short',      name:'Shorts',          words:'half pant nikkar nicker knicker bermuda शॉर्ट्स निक्कर हाफ पैंट'}
 ];
 const CATNAME = id => (CATS.find(c => c.id === id) || {name:id}).name;
 

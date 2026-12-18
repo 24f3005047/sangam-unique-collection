@@ -46,6 +46,10 @@ One row:
 | `tag` | string | `'New'`, `'Bestseller'`, `'Hot'` or `''`. Drives the badge and the Collection filter. Use one only when it is true |
 | `colourKeys` | string | Comma-separated keys from `PALETTE` |
 
+**Add new styles at the end of `RAW`.** The style code (`SUC-HOO-1105`) comes from
+the position in the list, so a row added in the middle changes the codes of all
+rows after it.
+
 **There are no price columns, on purpose.** Rates depend on the size of the lot
 and are quoted per enquiry, so nothing on the site can go stale. `moq` stays
 because a minimum order quantity is a fact about the style, not a price. If you
@@ -102,15 +106,16 @@ only when something is listed.
 ## Categories
 
 ```js
-{id:'tshirt', name:'T-Shirts', ico:'👕'}
+{id:'tshirt', name:'T-Shirts', words:'tee polo round neck ganji'}
 ```
 
 Nine of them: `tshirt`, `baggy`, `shirt`, `hoodie`, `sweatshirt`, `jacket`,
 `lower`, `cargo`, `short`. The `id` is used in URLs (`shop.html#hoodie`), the
-`name` is displayed, the `ico` shows in filter chips.
+`name` is displayed, and `words` are other names the search should understand.
 
-Adding a category means: add to `CATS`, add a photo pool in `POOL`, add a size
-block entry in `size-guide.html`'s `GUIDE`, then add products.
+Adding a category means: add to `CATS`, add a photo pool in `POOL`, a size chart
+in `_shared/sizes.js`, a drawing in `_shared/garments.js`, its Hindi name in
+`assets/hi.js`, then add products.
 
 ---
 

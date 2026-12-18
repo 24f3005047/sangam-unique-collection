@@ -1,18 +1,20 @@
 # Pages
 
-Six pages, each a complete HTML file. Shared code is copied in by `./build.sh`.
-
 | Page | What it does | Address options |
 |---|---|---|
-| `index.html` | Featured jacket, how to order, categories, product grid, rate-list form | `#enq` opens the form |
+| `index.html` | Clothes rail by category and colour, how to order, range, enquiry form | `#how`, `#enq` |
 | `shop.html` | All styles with search, filters, sort, grid or list view | See below |
-| `product.html` | Photos, enquiry picker, size chart, details, related styles | `?p=slug`, `&c=colourkey` |
-| `wholesale.html` | Quantity slabs, process, customisation, FAQs, enquiry form | `#enquire` |
-| `about.html` | About the business, visiting, contact form | `#contact` |
-| `size-guide.html` | Size charts and a fit finder | none |
+| `product.html` | Photos, enquiry picker, details, related and recently viewed styles | `?p=slug`, `&c=colourkey` |
+| `wholesale.html` | Quantity slider, steps, services, questions, enquiry form | `#enquire` |
+| `catalogue.html` | The range by category, for printing or saving as PDF | none |
+| `list.html` | Order sheet: photos and a colour by size table | `?l=`, see below |
+| `size-guide.html` | Size charts in inches or cm, and a fit finder | `#hoodie` and other category ids |
+| `about.html` | The business, contact details, contact form | `#contact` |
+| `privacy.html` | What the site keeps, and a button that clears it | none |
 
-`404.html` is shown for a wrong address. `p/` holds one generated page per
-product; it carries the photo for WhatsApp and forwards to `product.html`.
+`404.html` is shown for a wrong address. It stands alone, so it has no shared
+blocks. `p/` holds one generated page per product; it carries the photo for
+WhatsApp and forwards to `product.html`.
 
 ## Shop address
 
@@ -29,7 +31,12 @@ be sent as a link: `shop.html?cats=hoodie,jacket&colors=bk&q=zip&sort=az&page=2`
 | `view` | `list`; grid when absent |
 | `page` | Page number |
 
-`shop.html#hoodie` also opens one category.
+## Order sheet address
+
+The whole list is in the address, so nothing has to be stored on a server:
+`list.html?l=zipper-hoodie.bk-Mx10-Lx20.nv-Sx5,denim-shorts.sk-30x12` means
+Zipper Hoodie in black (10 M, 20 L) and navy (5 S), and Denim Shorts in sky (12
+of size 30). Without `?l=` the page shows the visitor's own list.
 
 ## Forms
 
@@ -37,20 +44,39 @@ All three forms check the details and then open WhatsApp with the message
 written out. Nothing is stored by the website. The checks are in
 `fieldProblem()` in `_shared/site.js`.
 
+## What is kept on the visitor's device
+
+| Name in localStorage | Holds |
+|---|---|
+| `suc-theme` | Light or dark |
+| `suc-lang` | English or Hindi |
+| `suc-saved` | Hearts |
+| `suc-list` | My list |
+| `suc-last` | The last enquiry, for "repeat" |
+| `suc-seen` | Styles looked at |
+
+None of it is sent anywhere. The button on `privacy.html` clears it. If you add
+a new name, describe it on `privacy.html`.
+
+## Hindi
+
+`assets/hi.js` is a list of `'English': 'Hindi'`, loaded only when somebody
+chooses Hindi. The English side must match the page exactly. Text inside an
+element marked `data-notr` (product names, codes) stays as it is. A missing line
+stays in English, and nothing breaks.
+
 ## Theme and effects
 
-Colours that differ between light and dark are tokens at the top of
+Colours are variables at the top of `_shared/base.css`, with the dark values in
 `_shared/ui.css`. Use `var(--paper)`, `var(--ink)` and `var(--on-ink)` (text on
 an `--ink` background) instead of white and black, or dark mode will break.
 
-`_shared/ui.js` holds the effects. Give a form's submit button the class `hold`
-and wrap its words in `<span class="hold-t">` to get hold-to-send. Add a group's
-id to the list at the bottom of the file to get the gliding pill. `heartHTML()`
-makes a heart button. The theme and the hearts are kept in the visitor's own
-browser and are never sent anywhere.
+Give a form's submit button the class `hold` and wrap its words in
+`<span class="hold-t">` to get hold-to-send. Add `data-glide` to a group of
+buttons to get the gliding pill. `heartHTML()` makes a heart button.
 
 ## Pop-ups
 
-The size chart, photo viewer and filter panel open and close through
-`setPanel(id, open)`, which keeps the keyboard inside the open one and out of
-the closed ones. The enquiry box is a `<dialog>`.
+`popup(id, class, label)` in `_shared/site.js` makes a `<dialog>`. The enquiry
+box, My list, the search box and the photo viewer use it. The shop's filter
+panel opens through `setPanel(id, open)`, which keeps the keyboard inside it.

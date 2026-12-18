@@ -57,7 +57,7 @@ let pressed = null;
 document.addEventListener('click', e => { pressed = e.target.closest('button'); }, true);
 function buttonProgress(){
   const btn = pressed;
-  if(!btn || !btn.matches('.eq-send, .hold, .pin-row button') || btn.querySelector('.ring')) return;
+  if(!btn || !btn.matches('.eq-send, .hold, .progress') || btn.querySelector('.ring')) return;
   btn.style.setProperty('--r', btn.offsetHeight / 2 + 'px');
   btn.style.setProperty('--pc', getComputedStyle(btn).color);
   btn.insertAdjacentHTML('beforeend', '<svg class="ring" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10"/><circle cx="13" cy="13" r="10"/></svg>');
@@ -157,6 +157,7 @@ function glide(root){
   const place = () => {
     const all = root.querySelectorAll(':scope > button.on'), on = all[0];
     root.classList.toggle('many', all.length > 1);
+    root.querySelectorAll(':scope > button').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('on')));
     pill.style.opacity = on ? 1 : 0;
     if(!on) return;
     pill.style.width = on.offsetWidth + 'px';
@@ -167,7 +168,7 @@ function glide(root){
   place();
   new MutationObserver(list => {
     if(list.some(m => m.target !== pill && m.target !== root || m.type === 'childList')) place();
-  }).observe(root, {subtree:true, childList:true, attributes:true, attributeFilter:['class']});
+  }).observe(root, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['class']});
   new ResizeObserver(place).observe(root);
   document.fonts?.ready.then(place);
 }
@@ -228,7 +229,7 @@ document.addEventListener('error', e => { if(e.target.tagName === 'IMG') e.targe
   const watch = () => { visible.clear(); seen.disconnect(); document.querySelectorAll('.card').forEach(c => seen.observe(c)); };
   addEventListener('DOMContentLoaded', () => {
     watch();
-    document.querySelectorAll('#grid, #related').forEach(g => new MutationObserver(watch).observe(g, {childList:true}));
+    document.querySelectorAll('.grid, .row').forEach(g => new MutationObserver(watch).observe(g, {childList:true}));
   });
   let y = scrollY, t = 0;
   addEventListener('scroll', e => {
@@ -241,11 +242,11 @@ document.addEventListener('error', e => { if(e.target.tagName === 'IMG') e.targe
 
 /* ---------- Saved styles, kept on this device only ---------- */
 const saved = {
-  list: (() => { try { const v = JSON.parse(localStorage.getItem('suc-saved')); return new Set(Array.isArray(v) ? v : []); } catch(e){ return new Set(); } })(),
+  list: new Set(store.get('suc-saved', [])),
   has(slug){ return this.list.has(slug); },
   toggle(slug){
     this.list.has(slug) ? this.list.delete(slug) : this.list.add(slug);
-    try { localStorage.setItem('suc-saved', JSON.stringify([...this.list])); } catch(e){}
+    store.set('suc-saved', [...this.list]);
     document.dispatchEvent(new CustomEvent('savedchange'));
     return this.list.has(slug);
   }
@@ -261,7 +262,7 @@ document.addEventListener('click', e => {
   const on = saved.toggle(btn.dataset.heart);
   document.querySelectorAll(`[data-heart="${btn.dataset.heart}"]`).forEach(b => b.setAttribute('aria-pressed', on));
   btn.classList.remove('beat');
-  if(on){ void btn.offsetWidth; btn.classList.add('beat'); toast('Saved. Find it under Saved in the shop.'); }
+  if(on){ void btn.offsetWidth; btn.classList.add('beat'); toast('Saved', 'See saved styles', () => { location.href = 'shop.html?saved=1'; }); }
 }, true);
 
 /* ---------- Start the ones that need the finished page ---------- */
@@ -270,5 +271,5 @@ addEventListener('DOMContentLoaded', () => {
     if(i.complete) i.naturalWidth ? photoIn(i) : i.classList.add('in');
   });
   document.querySelectorAll('.hold').forEach(holdToSend);
-  ['chips', 'rail', 'viewtog', 'unit', 'tabs', 'fitPills', 'dept', 'heroSizes'].forEach(id => glide(document.getElementById(id)));
+  document.querySelectorAll('[data-glide]').forEach(glide);
 });

@@ -1,48 +1,4 @@
-/* ============================================================
-   THEME — every colour that changes between light and dark
-   ============================================================ */
-:root{
-  color-scheme:light;
-  --on-ink:#fff;            /* text on an --ink background */
-  --foot:#0e0e10;           /* stays dark in both themes */
-  --panel:#0e0e10;          /* big dark boxes: calculator, size result */
-  --hold:#0e0e10;
-  --bar:rgba(255,255,255,.93);
-  --veil:rgba(255,255,255,.62);
-  --violet-soft:#f3ecff;
-  --accent-soft:#ffece6;
-  --accent-ink:#c2410c;     /* the orange, dark enough for small text */
-  --good:#1f6b3a;
-  --bad:#b1442a;
-  --shine:rgba(255,255,255,.75);
-}
-:root[data-theme="dark"]{
-  color-scheme:dark; scrollbar-color:#4a4260 transparent;
-  --ink:#f5f2fa; --ink-2:#cfc9da; --ink-3:#a8a1b6; --on-ink:#15121c;
-  --line:#352f43; --paper:#15121c; --sand:#1e1a28;
-  --blush:#3a2531; --blush-2:#452b39; --peach:#33271f; --mint:#17311f;
-  --accent:#ff8f69; --accent-ink:#ff9d7b; --accent-soft:#3b2119;
-  --violet:#bda2ff; --violet-soft:#2a2142;
-  --foot:#0c0a11; --panel:#231d33; --hold:#352d49;
-  --bar:rgba(21,18,28,.9); --veil:rgba(21,18,28,.66);
-  --good:#8fe0ae; --green:#8fe0ae; --bad:#ff9f85;
-  --shine:rgba(255,255,255,.07);
-  --shadow:0 30px 70px -30px rgba(0,0,0,.8);
-}
-[data-theme="dark"] body{background:
-  radial-gradient(120% 90% at 8% 4%,#241042 0%,rgba(36,16,66,0) 55%),
-  radial-gradient(110% 90% at 96% 22%,#4d1038 0%,rgba(77,16,56,0) 58%),
-  linear-gradient(150deg,#0d0719,#1c0b30 45%,#260b27 75%,#12061d);background-attachment:fixed}
-[data-theme="dark"] .stage::after{background:rgba(255,255,255,.05)}
-[data-theme="dark"] .wsnote{border-color:#42356a}
-[data-theme="dark"] .mapbox{background:linear-gradient(140deg,#1b2a21,#1e1a28 55%,#2a2142)}
-[data-theme="dark"] .notfound{background:#33271a;border-color:#5b4526;color:#f3cf9d}
-[data-theme="dark"] :is(.chip,.rchip).on .ico{background:rgba(0,0,0,.14)}
-[data-theme="dark"] img.ph,[data-theme="dark"] .thumb[style]{background:linear-gradient(135deg,#2a2142,#3a2531)!important}
-[data-theme="dark"] :is(.sw,.eq-colours button,.colgrid button,.dots span){box-shadow:0 0 0 1px rgba(255,255,255,.28) inset}
-[data-theme="dark"] .pill button{background:rgba(255,255,255,.14)}
-[data-theme="dark"] .card:hover{box-shadow:0 22px 40px -22px #000;border-color:#4a4260}
-.eq-box{background:var(--paper)}
+/* Small interactions. Edit _shared/ui.css, then run ./build.sh. */
 
 /* ---------- Theme switch: the knob squashes as it crosses ---------- */
 .swap *:not(.theme,.theme *),.swap *:not(.theme,.theme *)::before,.swap *:not(.theme,.theme *)::after{transition:none!important}
@@ -92,11 +48,9 @@
 .glide{position:absolute;left:0;top:0;z-index:-1;width:0;height:0;border-radius:99px;background:var(--ink);pointer-events:none}
 .glide.set{transition:transform .42s cubic-bezier(.3,1.25,.4,1),width .42s cubic-bezier(.3,1.25,.4,1),height .3s}
 .gl > button:not(.on),.gl > button:not(.on):hover{background:transparent}
-.gl > button:hover{transform:none}
 .gl:not(.many) > button.on{background:transparent;border-color:transparent;box-shadow:none}
 .gl.many > .glide{opacity:0!important}                                     /* several filters ticked: no single pill */
 .viewtog .glide{background:var(--paper);box-shadow:0 2px 6px rgba(0,0,0,.12)}
-.sizes .glide{border-radius:12px}
 
 /* the enquiry box grows out of the button that opened it */
 @media (min-width:521px){
@@ -105,15 +59,15 @@
 }
 
 /* ---------- Photos: a moving placeholder that hands over to the picture ---------- */
-.thumb,.thumbs button,.collage > div{position:relative}
-.js :is(.thumb,.thumbs button,.collage > div,#mainStage):not(:has(img.in))::before{content:"";position:absolute;inset:0;z-index:1;
+.thumb,.thumbs button,.collage > div,.shots > button{position:relative}
+.js :is(.thumb,.thumbs button,.collage > div,.shots > button):not(:has(img.in))::before{content:"";position:absolute;inset:0;z-index:1;
   background:linear-gradient(100deg,transparent 30%,var(--shine) 50%,transparent 70%);translate:-100%;animation:shimmer 1.25s ease-in-out 9}
 @keyframes shimmer{to{translate:100%}}
-.js :is(.thumb,.thumbs button,.collage > div,#mainStage) img{opacity:0;scale:1.05;transition:transform .55s,opacity .45s ease-out,scale .6s cubic-bezier(.2,.7,.2,1)}
-.js :is(.thumb,.thumbs button,.collage > div,#mainStage) img.in{opacity:1;scale:1}
+.js :is(.thumb,.thumbs button,.collage > div,.shots > button) img{opacity:0;scale:1.05;transition:transform .55s,opacity .45s ease-out,scale .6s cubic-bezier(.2,.7,.2,1)}
+.js :is(.thumb,.thumbs button,.collage > div,.shots > button) img.in{opacity:1;scale:1}
 
 /* ---------- Cards tilt with the speed of the mouse or the scroll ---------- */
-.card.tilt{will-change:transform;transition:box-shadow .28s,border-color .28s}
+.card.tilt{will-change:transform}
 
 /* ---------- Heart fills with liquid ---------- */
 .heart{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;background:var(--bar);color:var(--ink-2);box-shadow:0 3px 10px rgba(0,0,0,.12)}
@@ -130,8 +84,7 @@
 .heart.beat .hb{animation:beat .6s ease-out}
 @keyframes beat{0%{scale:.8}40%{scale:1.26 1.12}60%{scale:.92 1.04}100%{scale:1}}
 
-@media (max-width:520px){
-  .theme{width:48px;height:27px} .theme .knob{width:21px;height:21px} [data-theme="dark"] .theme .knob{translate:21px 0}
-  .thumb .heart{top:5px;right:5px}
+@media (max-width:720px){
+  .theme{width:48px;height:27px;margin:0 4px} .theme .knob{width:21px;height:21px} [data-theme="dark"] .theme .knob{translate:21px 0}
+  .thumb .heart{top:6px;right:6px}
 }
-@media (max-width:340px){ .nav-right{gap:4px} .nav-cta{padding:9px 11px} }

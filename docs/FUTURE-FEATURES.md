@@ -6,13 +6,17 @@ helps that. All of it works on static hosting unless marked **needs a server**.
 
 ## Already built
 
-- Home, shop, product, wholesale, about, size guide and "not found" pages
+- Home, shop, product, wholesale, catalogue, order sheet, about, size guide, privacy and "not found" pages
 - 38 sample styles in 9 categories, with search, filters, sort and pages
-- Enquiry picker: colour, quantity per size, WhatsApp message with product link
+- Enquiry picker: several colours, quantity per size, WhatsApp message with product link
+- **My list**: many styles in one WhatsApp message, with an order sheet page
+- Size split helper, repeat last enquiry, recently viewed styles, saved styles
+- Catalogue that saves as a PDF
+- **English and Hindi**, light and dark theme
+- Search that forgives spelling and knows common and Hindi names
 - Three checked enquiry forms, and delivery questions by pincode
-- WhatsApp, call and directions buttons on every page
-- Size charts and a fit finder
-- Light and dark theme, and saved styles (hearts) kept on the customer's phone
+- Size charts in inches and cm, and a fit finder
+- Works as an app on the phone, and opened pages work without internet
 - Photo previews for shared links, share buttons, search engine basics
 
 ## 1. Needed before customers see it
@@ -24,30 +28,20 @@ helps that. All of it works on static hosting unless marked **needs a server**.
 | Live web address | WhatsApp photo previews need it | Vercel address or a domain |
 | Full shop address, map pin and opening hours | People check these before trusting a shop | Details |
 | Return, exchange and delivery terms page | The first question before paying a new seller | Decisions |
-| Privacy page | The forms ask for a name and number | Nothing |
+| A read through the Hindi | It should sound like the shop | 15 minutes |
 
 ## 2. Build next, most useful first
 
-1. **Enquiry list.** Add several styles, then send one WhatsApp message for all
-   of them. Today each style needs its own message, which is slow for a shop
-   buying ten styles. The Saved list in the shop is the natural place for it.
-2. **Real photos of shop, owner and stock** on the About page.
-3. **Hindi version**, with a language switch.
-4. **Google Business Profile** with a link to the site, then real Google reviews
-   shown on the home page once there are some.
-5. **Fabric close-ups and short videos** on product pages.
-6. **New arrivals** section, using real "New" labels.
-7. **Recently viewed styles**, kept on the customer's phone.
-8. **Visitor counts**: which styles are viewed and how often WhatsApp is pressed.
+1. **Real photos of shop, owner and stock** on the About page.
+2. **Google Business Profile** with a link to the site, then real Google reviews
+   on the home page once there are some.
+3. **Fabric close-ups and short videos** on product pages.
+4. **New arrivals** section, using real "New" labels.
+5. **Visitor counts**: which styles are viewed and how often WhatsApp is
+   pressed. Vercel has this; it is switched on in its dashboard, and the privacy
+   page must then mention it.
 
-## 3. Wholesale extras
-
-1. **Catalogue PDF** made from the product list, to forward in WhatsApp groups.
-2. **Size split helper**: enter total pieces, get a suggested S to XXL split.
-3. **Repeat last enquiry** with one tap, kept on the customer's phone.
-4. **Colour and size order sheet** for big lots, sent as one message.
-
-## 4. Later, if the business needs it
+## 3. Later, if the business needs it
 
 | Feature | When |
 |---|---|
