@@ -1,2 +1,5 @@
-# Same line endings on every computer, or build.sh stops working on Windows
+# Same line endings on every computer
 * text=auto eol=lf
+
+# Made by tools/build.py: GitHub folds these in changes and leaves them out of the language bar
+public/** linguist-generated

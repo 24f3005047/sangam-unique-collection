@@ -1,0 +1,7 @@
+Fonts used on this website. All three are free to use and host under the
+SIL Open Font License 1.1 (https://openfontlicense.org), and were taken from
+Google Fonts with only the letters this website needs.
+
+anek.woff2        Anek Latin, by Ek Type
+jakarta.woff2     Plus Jakarta Sans, by Tokotype
+sacramento.woff2  Sacramento, by Astigmatic

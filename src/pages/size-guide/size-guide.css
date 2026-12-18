@@ -1,0 +1,39 @@
+.controls{display:flex;align-items:center;gap:14px;padding:12px var(--pad);border-block:1px solid var(--line);position:sticky;top:78px;z-index:50;background:var(--bar);backdrop-filter:blur(12px)}
+#tabs{flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} #tabs::-webkit-scrollbar{display:none}
+.unit{display:flex;flex:none;padding:4px;border-radius:99px;background:var(--sand)}
+.unit button{padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600;color:var(--ink-3)}
+.unit button.on{background:var(--ink);color:var(--on-ink)}
+.chartwrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(28px,4vw,60px);align-items:start}
+.tablescroll{overflow-x:auto}
+.chart table{font-size:17px;min-width:480px}
+.chart :is(th,td){padding:17px 14px;text-align:right;transition:background .2s}
+.chart :is(th,td):first-child{text-align:left;padding-left:0}
+.chart thead th{border-bottom:1.5px solid var(--ink);cursor:pointer}
+.chart td:first-child{font:800 30px/1 var(--display)}
+:is(th,td).hot{background:var(--violet-soft);color:var(--violet);font-weight:700}
+tr.match td{background:var(--mint)} .chart tr.match td:first-child{padding-left:12px;color:var(--good)}
+.diagram{padding:24px;border-radius:var(--radius-lg);background:var(--sand)}
+.diagram svg{display:block;width:100%;margin:8px 0}
+.gm{stroke:var(--ink);stroke-width:2.2;fill:var(--paper);stroke-linejoin:round}
+.ml{stroke:var(--ink-3);stroke-width:1.8;stroke-dasharray:5 4;transition:.25s}
+.mt{font:700 12px var(--font);fill:var(--ink-3);transition:.25s}
+.mg{cursor:pointer} .mg.hot .ml{stroke:var(--violet);stroke-width:3;stroke-dasharray:none} .mg.hot .mt{fill:var(--violet)}
+.legend button{display:flex;gap:12px;width:100%;padding:9px 10px;border-radius:12px;font-size:13.5px;line-height:1.5;text-align:left;color:var(--ink-2)}
+.legend button:hover{background:var(--paper)} .legend button.on{background:var(--paper);color:var(--violet)}
+.legend .k{flex:none;width:22px;height:22px;border-radius:7px;background:var(--violet-soft);color:var(--violet);font-size:12px;font-weight:700;display:grid;place-items:center}
+.result{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,3vw,44px);border-radius:var(--radius-lg);background:var(--panel);color:#fff}
+.result .lbl{color:rgba(255,255,255,.7)}
+.result .sz{margin:6px 0 16px;font:800 clamp(90px,11vw,160px)/.8 var(--display)}
+.result.empty .sz{font-size:clamp(30px,3.2vw,44px);line-height:1}
+.result .why{line-height:1.7;color:rgba(255,255,255,.82)} .result b{color:#fff}
+.result .alt{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);font-size:14.5px;color:rgba(255,255,255,.82)}
+.cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px)}
+.cut{display:grid;place-items:end center;height:300px;margin-bottom:18px;padding:0 10px 20px;border-radius:var(--radius-lg);background:var(--paper);overflow:hidden}
+.cut > div{max-width:270px}
+.cuts b{font-size:17px} .cuts p{margin-top:4px;font-size:14.5px;color:var(--ink-2)}
+@media (max-width:1000px){ .chartwrap{grid-template-columns:minmax(0,1fr)} .diagram{max-width:460px} }
+@media (max-width:720px){
+  .controls{flex-direction:column;align-items:stretch;gap:10px;top:60px;padding:10px 0} #tabs{padding:0 var(--pad)} .unit{margin:0 var(--pad)} .unit button{flex:1}
+  .chart table{font-size:15px;min-width:0} .chart :is(th,td){padding:14px 5px} .chart th{font-size:12.5px} .chart td:first-child{font-size:24px}
+  .cuts{grid-template-columns:1fr;gap:28px} .cut{height:250px}
+}

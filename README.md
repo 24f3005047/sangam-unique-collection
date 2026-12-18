@@ -15,14 +15,12 @@ quantity.
 
 ## Start it on your computer
 
-Nothing to install. Run this in the project folder, then open
+You need only Python 3. Run this in the project folder, then open
 <http://localhost:8000>:
 
 ```bash
-python -m http.server 8000
+python -m http.server 8000 --directory public
 ```
-
-Opening `index.html` with a double click also works, except for the offline copy.
 
 ## What customers can do
 
@@ -52,95 +50,77 @@ Total: 62 pieces
 
 A website cannot attach a picture to a WhatsApp chat. The photo comes from the
 link preview, so it appears only once the site is online. Each product has a
-small page in `p/` that carries its photo. Messages are always in English, even
+small page in `public/p/` that carries its photo. Messages are always in English, even
 when the customer reads the site in Hindi.
 
-## Files
+## Project structure
 
 ```
-index.html            Home: the clothes rail, how it works, range, enquiry form
-shop.html             All styles with search, filters and sorting
-product.html          One style (product.html?p=slug)
-wholesale.html        Quantity slabs, services, questions, enquiry form
-catalogue.html        The whole range, made for printing or saving as PDF
-list.html             Order sheet, opened from the link in a list enquiry
-size-guide.html       Measurements and fit finder
-about.html            The business, contact details, contact form
-privacy.html          What the website keeps, and a button to clear it
-404.html              Shown for a wrong address
+src/                  What you edit
+  data/                 business.js (phone, web address), catalog.js (products),
+                        sizes.js (size charts), hindi.js (Hindi words)
+  pages/                One folder per page, with its .html, .css and .js
+  layout/               Top, header and footer shared by every page
+  styles/               Shared look: base, parts, dark theme and effects
+  scripts/              Shared behaviour: enquiry picker, My list, search, language
+  static/               Copied as they are: fonts, icons, offline support, photos
 
-_shared/              The sources. Edit these
-  head, header, footer.html   Top and bottom of every page
-  catalog.js                  Products, categories, colours, photos
-  sizes.js                    Size charts
-  garments.js                 The drawn clothes and category icons
-  site.js                     WhatsApp number, web address, form checks, cards
-  enquiry.js                  Colour and size picker
-  list.js, search.js          My list, and the search box
-  lang.js                     English and Hindi switch
-  ui.js, ui.css               Dark theme and effects
-  base.css, parts.css         The look
-  theme.js                    Picks light or dark before the page is drawn
-  build.py                    Puts it all together
-
-assets/               Made by build.sh, except hi.js (Hindi words), fonts and icons
-p/                    Made by build.sh: one small page per product for photo previews
-sw.js                 Keeps opened pages for use without internet
-manifest.webmanifest  Name and icon for "Add to home screen"
+public/               The finished website. Made by the build, never edit it
+tools/                build.py makes public/, check.py looks for mistakes
+docs/                 Guides. Old notes are in docs/archive/
 vercel.json           Hosting settings
-check.py              Finds broken links and forgotten builds
-docs/                 Documentation
+CHANGELOG.md          What was built, in order
 ```
 
-## Editing
+Only `public/` goes online.
+
+## Making a change
+
+1. Edit a file in `src/`.
+2. Run the build. It updates `public/` and reports broken links or missing files:
+
+   ```bash
+   python tools/build.py
+   ```
+
+3. Look at the result in the browser, then commit `src/` and `public/` together.
 
 | To change | Edit |
 |---|---|
-| Products, or add real photos | `_shared/catalog.js` |
-| WhatsApp number in messages, web address | `_shared/site.js` (`WA_NUMBER`, `SITE_URL`) |
-| Menu, footer, phone number in the footer | `_shared/header.html`, `_shared/footer.html` |
-| Words of one page | that page, outside the `<shared:...>` blocks |
-| Hindi words | `assets/hi.js` |
-| Size charts | `_shared/sizes.js` |
-| Colours and shapes | `_shared/base.css`, dark theme in `_shared/ui.css` |
+| Phone number, email, web address | `src/data/business.js` |
+| Products and their photos | `src/data/catalog.js`, photos in `src/static/photos/` |
+| Size charts | `src/data/sizes.js` |
+| Hindi words | `src/data/hindi.js` |
+| Words or look of one page | its folder in `src/pages/` |
+| Menu and footer | `src/layout/header.html`, `footer.html` |
+| Colours and shapes | `src/styles/base.css`, dark theme in `ui.css` |
 
-**After every change:**
-
-```bash
-./build.sh
-python check.py
-```
-
-Never edit `assets/site.css`, `assets/site.js`, `p/` or the `<shared:...>`
-blocks inside a page. `build.sh` writes over them. A new phone number also needs
-a search through the project, because call links hold it too.
-
-When you change English words on a page, change the same words in
-`assets/hi.js`, or Hindi readers see that line in English.
+When you change English words on a page, change the same words in `hindi.js`, or
+Hindi readers see that line in English.
 
 ## Hosting
 
-Static files on Vercel with no build step on the server: run the two commands
-above, commit and push. Vercel's free plan is meant for non-commercial use.
+Static files on Vercel. There is no build on the server: Vercel serves the
+committed `public/` folder. Its free plan is meant for non-commercial use.
 Details: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ## Documentation
 
 | Document | What's in it |
 |---|---|
-| [BEFORE-GOING-LIVE.md](docs/BEFORE-GOING-LIVE.md) | **Everything still to be replaced or confirmed** |
-| [PAGES.md](docs/PAGES.md) | Page by page, with address options |
-| [DATA-MODEL.md](docs/DATA-MODEL.md) | Adding products and photos |
+| [BEFORE-GOING-LIVE.md](docs/BEFORE-GOING-LIVE.md) | **Checklist of everything left before launch** |
 | [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Vercel, domain, going live |
+| [DATA-MODEL.md](docs/DATA-MODEL.md) | Adding products and photos |
+| [PAGES.md](docs/PAGES.md) | Page by page, with address options |
 | [TESTING.md](docs/TESTING.md) | What to check after a change |
 | [FUTURE-FEATURES.md](docs/FUTURE-FEATURES.md) | What to build next |
-| [CHANGELOG.md](docs/CHANGELOG.md) | What was built, in order |
+| [CHANGELOG.md](CHANGELOG.md) | What was built, in order |
 
-The other files in `docs/` are background notes from earlier versions, when the
-site had a cart and prices. Each says so at the top.
+[`docs/archive/`](docs/archive/) holds background notes from earlier versions,
+when the site had a cart and prices.
 
 ## Tech
 
-Plain HTML, CSS and JavaScript. No framework and no packages to update.
-`build.sh` and `check.py` need only Python 3. A clothing supplier's website
-should still work in five years without anyone maintaining it.
+Plain HTML, CSS and JavaScript. No framework and no packages to update. The
+build needs only Python 3. A clothing supplier's website should still work in
+five years without anyone maintaining it.

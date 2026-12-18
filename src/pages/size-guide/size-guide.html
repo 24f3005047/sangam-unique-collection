@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{layout/head.html}}
+<title>Size Guide | Sangam Unique Collection</title>
+<meta name="description" content="Measurements for every style we stock, in inches, with a fit finder that recommends a size and explains why. Tops S-XXL and bottoms 28-36.">
+<link rel="canonical" href="{{SITE_URL}}/size-guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sangam Unique Collection">
+<meta property="og:title" content="Size Guide | Sangam Unique Collection">
+<meta property="og:description" content="Measurements for every style we stock, in inches, with a fit finder that recommends a size and explains why. Tops S-XXL and bottoms 28-36.">
+<meta property="og:url" content="{{SITE_URL}}/size-guide.html">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="{{SITE_URL}}/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sangam Unique Collection, clothing supplier, Lucknow">
+<meta name="twitter:image" content="{{SITE_URL}}/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Size Guide | Sangam Unique Collection">
+<meta name="twitter:description" content="Measurements for every style we stock, in inches, with a fit finder that recommends a size and explains why. Tops S-XXL and bottoms 28-36.">
+<style>
+{{size-guide.css}}
+</style>
+</head>
+<body>
+{{layout/header.html}}
+
+  <main id="main">
+
+  <div class="head">
+    <div class="crumb"><a href="index.html">Home</a><i>/</i><b>Size guide</b></div>
+    <h1>Size guide</h1>
+    <p class="lead">These are measurements of the garment itself, laid flat. The easiest way to be sure is to compare them with a piece you already like wearing.</p>
+  </div>
+
+  <div class="controls">
+    <div class="chips" id="tabs" data-glide role="group" aria-label="Category"></div>
+    <div class="unit" id="unit" data-glide role="group" aria-label="Unit">
+      <button type="button" class="on" data-u="in">Inches</button><button type="button" data-u="cm">Centimetres</button></div>
+  </div>
+
+  <section class="chart">
+    <div class="sec-head"><h2 id="chartTitle">Measurements</h2><p id="chartNote"></p></div>
+    <div class="chartwrap">
+      <div><div class="tablescroll"><table><thead><tr id="thead"></tr></thead><tbody id="tbody" data-notr></tbody></table></div>
+        <p class="hint" id="tfoot"></p></div>
+      <div class="diagram">
+        <h3 id="diagTitle">Where we measure</h3><p class="hint" id="diagNote"></p>
+        <div id="diagSvg"></div><div class="legend" id="legend"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="finder">
+    <div class="two">
+      <div>
+        <h2>Find your size</h2>
+        <p class="lead" style="margin:16px 0 26px">One measurement and how you like your clothes to sit. We tell you which size to take, and why.</p>
+        <div class="field"><label id="lbl-body" for="i-body">Your chest, measured around the fullest part</label>
+          <input id="i-body" inputmode="decimal" placeholder="40"><div class="hint" id="bodyHint"></div></div>
+        <div class="field"><label id="lbl-height" for="i-height">Your height, if you want us to check the length</label>
+          <input id="i-height" inputmode="text" placeholder="5'9&quot; or 175"></div>
+        <div class="field"><span class="lbl" id="fitPillsLbl">How do you like it to sit?</span>
+          <div class="chips" id="fitPills" data-glide role="group" aria-labelledby="fitPillsLbl">
+            <button type="button" data-f="snug">Snug</button><button type="button" class="on" data-f="regular">Regular</button><button type="button" data-f="relaxed">Relaxed</button><button type="button" data-f="oversized">Oversized</button></div></div>
+        <button type="button" class="btn" onclick="findSize()">Tell me my size</button>
+      </div>
+      <div class="result empty" id="result" aria-live="polite">
+        <div class="lbl">Your size</div>
+        <div class="sz">Enter your measurement and we work it out.</div>
+        <p class="why">We add the room this cut is meant to have, then match it to the garment measurements for the category you chose above.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>How to measure</h2><p>No tape? Mark the length on a phone cable and lay it against a ruler.</p></div>
+    <div class="points">
+      <div><b>Use a piece that fits</b><p>Take something you already like wearing. That beats measuring your body.</p></div>
+      <div><b>Lay it flat, do not stretch</b><p>On a bed or table, seams straight. A tight tape adds half an inch you do not have.</p></div>
+      <div><b>Go edge to edge</b><p>Chest is armhole to armhole across the front, and we double it in the chart. Length runs from the top of the shoulder to the hem.</p></div>
+      <div><b>Between two sizes?</b><p>Take the larger one. Cotton shrinks a little in the first wash.</p></div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="sec-head"><h2>Same size, different cut</h2><p>An L is not the same on a shirt and on a baggy tee. This is how much room each cut leaves around the chest.</p></div>
+    <div class="cuts">
+      <div><div class="cut" id="cut0"></div><b>Regular, about 2 inches</b><p>Shirts, polos, standard tees and all bottoms. Follows the shoulder.</p></div>
+      <div><div class="cut" id="cut1"></div><b>Relaxed, about 4 inches</b><p>Hoodies, sweatshirts and jackets. Goes over a tee without pulling.</p></div>
+      <div><div class="cut" id="cut2"></div><b>Oversized, about 7 inches</b><p>Baggy tees and the oversized hoodie. Dropped shoulder, wide body. Size down if you want less room.</p></div>
+    </div>
+  </section>
+
+  <section id="specs">
+    <div class="two">
+      <div><div class="sec-head"><h2>What can vary</h2></div><div class="facts"><div><span>Chest, waist and length</span><b>± 0.5 inch</b></div><div><span>Shoulder and sleeve</span><b>± 0.25 inch</b></div><div><span>Cotton, after the first wash</span><b>2–3% smaller</b></div></div>
+        <div class="sec-head" style="margin-top:44px"><h2>Fabric weights</h2></div><div class="facts"><div><span>T-shirts</span><b>180–200 GSM</b></div><div><span>Polo</span><b>220 GSM</b></div><div><span>Baggy tees</span><b>240–260 GSM</b></div><div><span>Sweatshirts</span><b>320–350 GSM</b></div><div><span>Hoodies</span><b>330–400 GSM</b></div><div><span>Lowers</span><b>240–320 GSM</b></div></div></div>
+      <div><div class="sec-head"><h2>Asked often</h2></div><div class="acc" id="faq"></div></div>
+    </div>
+  </section>
+
+  <div class="banner">
+    <div><h2>Ordering for a shop?</h2><p>Tell us your market and we suggest how many of each size to take, so you are not left with the sizes nobody asks for.</p></div>
+    <a class="btn" href="wholesale.html#enquire">Ask us</a>
+  </div>
+
+  </main>
+
+{{layout/footer.html}}
+<script>
+{{size-guide.js}}
+</script>
+</body>
+</html>

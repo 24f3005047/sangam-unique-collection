@@ -1,25 +1,26 @@
-# Data model
+# Products and photos
 
-Everything the site knows about products lives in **`_shared/catalog.js`**.
-Edit that file, run `./build.sh`, and all pages update.
+Everything the site knows about products lives in **`src/data/catalog.js`**.
+Edit that file, run `python tools/build.py`, and all pages update.
 
 ---
 
 ## The one rule
 
-> Never edit product data inside an HTML file. `build.sh` overwrites it.
+> Never edit product data inside `public/`. The build overwrites it.
 
 `index.html` uses the shared catalogue like every other page.
 
 ## Real photos
 
-Add them to `PHOTOS` in `_shared/catalog.js`, by product slug and colour key:
+Put the files in `src/static/photos/`, then list them in `PHOTOS` in
+`src/data/catalog.js`, by product slug and colour key:
 
 ```js
 'oversized-baggy-tee': {'ol':'photos/baggy-olive.jpg', 'bk':'photos/baggy-black.jpg'},
 ```
 
-Then run `./build.sh`. Picking a colour shows its photo, and its enquiry link
+Then run `python tools/build.py`. Picking a colour shows its photo, and its enquiry link
 previews it. Until a style is listed it uses placeholder photos, which do not
 change with the colour.
 
@@ -54,7 +55,7 @@ rows after it.
 and are quoted per enquiry, so nothing on the site can go stale. `moq` stays
 because a minimum order quantity is a fact about the style, not a price. If you
 ever need to show prices again, the old formulas are kept in
-[BUSINESS-RULES.md](BUSINESS-RULES.md).
+[BUSINESS-RULES.md](archive/BUSINESS-RULES.md).
 
 ---
 
@@ -114,8 +115,8 @@ Nine of them: `tshirt`, `baggy`, `shirt`, `hoodie`, `sweatshirt`, `jacket`,
 `name` is displayed, and `words` are other names the search should understand.
 
 Adding a category means: add to `CATS`, add a photo pool in `POOL`, a size chart
-in `_shared/sizes.js`, a drawing in `_shared/garments.js`, its Hindi name in
-`assets/hi.js`, then add products.
+in `src/data/sizes.js`, a drawing in `src/scripts/garments.js`, its Hindi name in
+`src/data/hindi.js`, then add products.
 
 ---
 
@@ -153,35 +154,24 @@ These are currently **Unsplash photo IDs**, assembled into URLs by:
 const U = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w||700}&q=65`;
 ```
 
-### Swapping in your own photos
+For your own photos use `PHOTOS`, see [Real photos](#real-photos) above.
 
-1. Put your images in `assets/products/` — name them predictably,
-   e.g. `jacket-varsity-01.jpg`
-2. Change the helper so it stops building Unsplash URLs:
-   ```js
-   const U = (id, w) => `assets/products/${id}.jpg`;
-   ```
-   The `w` argument becomes unused; keep the signature so no call site changes.
-3. Replace the `POOL` entries with your filenames.
-4. `./build.sh`
-
-**Photography spec, so the grid stays even:** square crop, plain light
-background, same camera distance and angle for every piece, exported at 1200px
-wide, then compressed (see [PERFORMANCE.md](PERFORMANCE.md) for target sizes).
+**So the grid stays even:** plain light background, same camera distance and
+angle for every piece, the garment in the middle. Save as JPG, about 1200 px wide
+and under 200 KB.
 
 ---
 
 ## Adding a product
 
 ```js
-// in _shared/catalog.js, inside RAW
+// in src/data/catalog.js, inside RAW
 ['Terry Half Zip', 'sweatshirt', '340 GSM cotton terry',
   20, 1, 'New', 'nv,bk,sn'],
 ```
 
-Then `./build.sh`. It now appears in the shop grid, the category counts, the
-filters, the wholesale rate card, the calculator dropdown, and has a working
-product page at `product.html?p=terry-half-zip`.
+Then `python tools/build.py`. It now appears in the shop grid, the category counts, the
+filters, the search, the PDF catalogue, and has a working product page at `product.html?p=terry-half-zip`.
 
 Checks before you add:
 - `moq` is a realistic minimum for that style
@@ -193,10 +183,8 @@ Checks before you add:
 
 ## Removing a product
 
-Delete its row and rebuild. Anything linking to its slug will fall back to the
-Varsity Bomber Jacket rather than erroring — acceptable for now, but once the
-site is live and indexed, a removed product should return a proper "no longer
-available" state instead. Noted in [ROADMAP.md](ROADMAP.md).
+Delete its row and run the build. An old link to it then opens another style and
+says that the one asked for was not found.
 
 ---
 
@@ -206,10 +194,11 @@ Not everything is in the catalogue. If you're hunting for something:
 
 | Data | Where |
 |---|---|
-| WhatsApp number, domain, form checks | `_shared/site.js` |
-| Size charts and fit blocks | `_shared/sizes.js` |
-| The enquiry picker and its message | `_shared/enquiry.js` |
-| Quantity slabs, customisation services, FAQs | Inline in `wholesale.html` |
-| Contact form topics | `DEPTS` in `about.html` |
+| WhatsApp number, domain | `src/data/business.js` |
+| Form checks | `src/scripts/site.js` |
+| Size charts and fit blocks | `src/data/sizes.js` |
+| The enquiry picker and its message | `src/scripts/enquiry.js` |
+| Quantity slabs, customisation services, FAQs | `src/pages/wholesale/` |
+| Contact form topics | `DEPTS` in `src/pages/about/about.js` |
 
-After changing anything in `_shared/`, run `./build.sh`.
+After changing anything in `src/`, run `python tools/build.py`.

@@ -1,0 +1,7 @@
+.text{max-width:74ch;padding:0 var(--pad) clamp(50px,7vw,96px)}
+.text h2{margin:44px 0 12px;font-size:clamp(28px,3vw,40px)}
+.text h2:first-child{margin-top:0}
+.text p{margin-bottom:12px;color:var(--ink-2)}
+.text ul{margin:0 0 12px;padding-left:20px;color:var(--ink-2)}
+.text li{margin-bottom:8px}
+.text .btn{margin-top:8px}

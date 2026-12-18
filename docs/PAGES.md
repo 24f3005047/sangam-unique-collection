@@ -42,7 +42,7 @@ of size 30). Without `?l=` the page shows the visitor's own list.
 
 All three forms check the details and then open WhatsApp with the message
 written out. Nothing is stored by the website. The checks are in
-`fieldProblem()` in `_shared/site.js`.
+`fieldProblem()` in `src/scripts/site.js`.
 
 ## What is kept on the visitor's device
 
@@ -60,15 +60,15 @@ a new name, describe it on `privacy.html`.
 
 ## Hindi
 
-`assets/hi.js` is a list of `'English': 'Hindi'`, loaded only when somebody
+`src/data/hindi.js` is a list of `'English': 'Hindi'`, loaded only when somebody
 chooses Hindi. The English side must match the page exactly. Text inside an
 element marked `data-notr` (product names, codes) stays as it is. A missing line
 stays in English, and nothing breaks.
 
 ## Theme and effects
 
-Colours are variables at the top of `_shared/base.css`, with the dark values in
-`_shared/ui.css`. Use `var(--paper)`, `var(--ink)` and `var(--on-ink)` (text on
+Colours are variables at the top of `src/styles/base.css`, with the dark values in
+`src/styles/ui.css`. Use `var(--paper)`, `var(--ink)` and `var(--on-ink)` (text on
 an `--ink` background) instead of white and black, or dark mode will break.
 
 Give a form's submit button the class `hold` and wrap its words in
@@ -77,6 +77,6 @@ buttons to get the gliding pill. `heartHTML()` makes a heart button.
 
 ## Pop-ups
 
-`popup(id, class, label)` in `_shared/site.js` makes a `<dialog>`. The enquiry
+`popup(id, class, label)` in `src/scripts/site.js` makes a `<dialog>`. The enquiry
 box, My list, the search box and the photo viewer use it. The shop's filter
 panel opens through `setPanel(id, open)`, which keeps the keyboard inside it.

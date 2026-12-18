@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{layout/head.html}}
+<title>About &amp; Contact | Sangam Unique Collection</title>
+<meta name="description" content="Who we are: a Lucknow clothing supplier stocking shops, distributors and wholesalers across India. How we work, what we stock, and how to reach us.">
+<link rel="canonical" href="{{SITE_URL}}/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sangam Unique Collection">
+<meta property="og:title" content="About & Contact | Sangam Unique Collection">
+<meta property="og:description" content="Who we are: a Lucknow clothing supplier stocking shops, distributors and wholesalers across India. How we work, what we stock, and how to reach us.">
+<meta property="og:url" content="{{SITE_URL}}/about.html">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="{{SITE_URL}}/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sangam Unique Collection, clothing supplier, Lucknow">
+<meta name="twitter:image" content="{{SITE_URL}}/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About & Contact | Sangam Unique Collection">
+<meta name="twitter:description" content="Who we are: a Lucknow clothing supplier stocking shops, distributors and wholesalers across India. How we work, what we stock, and how to reach us.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ClothingStore",
+  "@id": "{{SITE_URL}}/#business",
+  "name": "Sangam Unique Collection",
+  "description": "Clothing supplier in Lucknow. We source from garment factories and supply shops, distributors and wholesalers across India.",
+  "url": "{{SITE_URL}}/",
+  "telephone": "+{{WA_NUMBER}}",
+  "foundingDate": "2021",
+  "founder": { "@type": "Person", "name": "Manoj Verma" },
+  "priceRange": "Quoted per order",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Nishatganj",
+    "addressLocality": "Lucknow",
+    "addressRegion": "Uttar Pradesh",
+    "addressCountry": "IN"
+  },
+  "areaServed": "IN",
+  "makesOffer": {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "ProductCollection",
+      "name": "Lowers, sweatshirts, shirts, t-shirts, hoodies, jackets, cargos, shorts and baggy tees"
+    }
+  }
+}
+</script>
+<style>
+{{about.css}}
+</style>
+</head>
+<body>
+{{layout/header.html}}
+
+  <main id="main">
+
+  <div class="us">
+    <div>
+      <h1>Clothing from Lucknow, since 2021</h1>
+      <p class="lead">Sangam Unique Collection was started in 2021 by Manoj Verma in Nishatganj, Lucknow. We supply t-shirts, shirts, hoodies, sweatshirts, jackets, lowers, cargos and shorts to people buying for themselves, to shops and to wholesalers.</p>
+      <p class="lead">You deal with the owner. Pick your styles, ask the rate, and you get the answer from the person who runs the business.</p>
+      <div class="sign"><span data-notr>Manoj Verma</span><small>Owner</small></div>
+    </div>
+    <div class="front" role="img" aria-label="Drawing of a clothes shop with Sangam on the sign">
+      <div class="board"><span class="logo" data-notr>Sangam</span></div>
+      <div class="awning"></div>
+      <div class="window"><div class="bar" id="window"></div></div>
+      <div class="step-stone"></div>
+    </div>
+  </div>
+
+  <section class="tint" id="contact">
+    <div class="two ask">
+      <div>
+        <h2>Talk to us</h2>
+        <p class="lead" style="margin:18px 0 28px">A question, a bulk order or a complaint, it all reaches a person. WhatsApp is the quickest.</p>
+        <div class="facts copy">
+          <div><span>Phone and WhatsApp</span><b><a class="link" href="tel:+{{WA_NUMBER}}" data-notr>{{PHONE}}</a><button type="button" data-copy="+{{WA_NUMBER}}">Copy</button></b></div>
+          <div><span>Email</span><b><a class="link" href="mailto:{{EMAIL}}" data-notr>{{EMAIL}}</a><button type="button" data-copy="{{EMAIL}}">Copy</button></b></div>
+          <div><span>Shop</span><b><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Sangam+Unique+Collection%2C+Nishatganj%2C+Lucknow%2C+Uttar+Pradesh" target="_blank" rel="noopener">Nishatganj, Lucknow</a><button type="button" data-copy="Sangam Unique Collection, Nishatganj, Lucknow, Uttar Pradesh">Copy</button></b></div>
+        </div>
+        <p class="hint" style="margin-top:16px">Coming to see the stock? Call before you leave, so someone is free to show you.</p>
+      </div>
+      <form class="form" id="cform" onsubmit="return sendMsg(event)">
+        <h3>Send a message</h3>
+        <p class="note">This opens WhatsApp with your message written out, ready to send.</p>
+
+        <div class="field">
+          <span class="lbl" id="deptLbl">What is it about?</span>
+          <div class="chips" id="dept" data-glide role="group" aria-labelledby="deptLbl"></div>
+          <p class="hint" id="routed"></p>
+        </div>
+
+        <div class="row2">
+          <div class="field"><label for="cName">Your name *</label><input id="cName" maxlength="50" autocomplete="name" required placeholder="Om Sharma"></div>
+          <div class="field"><label for="cPhone">WhatsApp number *</label>
+            <input id="cPhone" autocomplete="tel" required type="tel" inputmode="tel" placeholder="+91 98765 43210"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="cEmail">Email</label><input id="cEmail" autocomplete="email" type="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="cCity">City *</label><input id="cCity" required maxlength="50" autocomplete="address-level2" placeholder="Kanpur"></div>
+        </div>
+        <div class="field"><label for="cMsg">Message *</label>
+          <textarea id="cMsg" maxlength="500" required aria-describedby="cErr" placeholder="Tell us what you need"></textarea>
+          <div class="err" id="cErr" role="alert">Please write a little more, at least 10 letters.</div></div>
+
+        <button class="btn hold" type="submit"><span class="hold-t">Hold to send</span></button>
+        <p class="privacy">This website does not save what you type here. It only writes the WhatsApp message that you send to us.</p>
+        <div class="ok" id="cOk" role="status"></div>
+      </form>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head side"><h2>What we keep</h2><a class="btn ghost" href="shop.html">See all styles</a></div>
+    <div class="chips" id="range"></div>
+  </section>
+
+  </main>
+
+{{layout/footer.html}}
+<script>
+{{about.js}}
+</script>
+</body>
+</html>

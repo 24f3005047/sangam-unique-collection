@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{layout/head.html}}
+<title>Varsity Bomber Jacket | Sangam Unique Collection</title>
+<meta name="description" content="Style details from Sangam Unique Collection, Lucknow: fabric, GSM, colourways, size chart and minimum order quantity. Message us on WhatsApp for a rate.">
+<link rel="canonical" href="{{SITE_URL}}/product.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sangam Unique Collection">
+<meta property="og:title" content="Style details | Sangam Unique Collection">
+<meta property="og:description" content="Style details from Sangam Unique Collection, Lucknow: fabric, GSM, colourways, size chart and minimum order quantity. Message us on WhatsApp for a rate.">
+<meta property="og:url" content="{{SITE_URL}}/product.html">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="{{SITE_URL}}/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sangam Unique Collection, clothing supplier, Lucknow">
+<meta name="twitter:image" content="{{SITE_URL}}/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Style details | Sangam Unique Collection">
+<meta name="twitter:description" content="Style details from Sangam Unique Collection, Lucknow: fabric, GSM, colourways, size chart and minimum order quantity. Message us on WhatsApp for a rate.">
+<style>
+{{product.css}}
+</style>
+</head>
+<body>
+{{layout/header.html}}
+
+  <main id="main">
+
+  <div class="crumb">
+    <a href="index.html">Home</a><i>/</i><a href="shop.html">Shop</a><i>/</i><a href="shop.html" id="crumbCat">Jackets</a><i>/</i><b id="crumbName">Varsity Bomber Jacket</b>
+  </div>
+
+  <div class="pdp">
+    <div class="gal">
+      <div class="shots" id="shots" role="group" aria-label="Photos"><button type="button" aria-label="Open the photo full screen"><img id="mainImg" width="900" height="1125" fetchpriority="high" decoding="async" alt="" onerror="this.alt=''"></button></div>
+      <span class="sample" id="sampleNote">Sample photo</span>
+      <div class="tools" id="tools">
+        <button type="button" aria-label="Share this style" onclick="shareLink(siteUrl('p/' + PRODUCT.slug + '.html'), PRODUCT.name)">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7.5h14V12"/></svg></button>
+        <button type="button" aria-label="Open the photo full screen" onclick="openLb()">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4H20v5.5M9.5 20H4v-5.5M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></button>
+      </div>
+      <div class="dots-nav" id="dotsNav" aria-hidden="true"></div>
+      <div class="thumbs" id="thumbs" role="group" aria-label="Choose a photo"></div>
+    </div>
+
+    <div class="info">
+      <h1 id="pName" data-notr>Varsity Bomber Jacket</h1>
+      <p class="fabric" id="pFabric"></p>
+      <div class="terms"><b id="wsMoq">Bulk from 20 pieces</b><span>One piece or a full lot, both are welcome. The more you take, the better the rate. GST and freight are extra.</span></div>
+
+      <div id="enquiry"></div>
+
+      <div class="acc" id="acc">
+        <div class="item">
+          <button type="button" aria-expanded="false"><span>Delivery to my pincode</span><i>+</i></button>
+          <div class="body"><div>
+            <p>Small orders go by courier and large lots by transport. Ask us how long it takes and what the freight is.</p>
+            <div class="pin-row">
+              <input class="inp" id="pinIn" maxlength="6" inputmode="numeric" autocomplete="postal-code" aria-label="Delivery pincode" placeholder="226006">
+              <button type="button" class="progress" onclick="checkPin()">Ask on WhatsApp</button>
+            </div>
+            <div class="pin-out" id="pinOut" role="status"></div>
+          </div></div>
+        </div>
+        <div class="item">
+          <button type="button" aria-expanded="false"><span>Returns and exchange</span><i>+</i></button>
+          <div class="body"><div>Ask for our return terms before you order, so both sides are clear. When the parcel arrives, check it and send us photos on WhatsApp straight away if something is wrong.</div></div>
+        </div>
+        <div class="item">
+          <button type="button" aria-expanded="false"><span>Your own colour, label or print</span><i>+</i></button>
+          <div class="body"><div>On larger lots, ask us about your own colours, neck label, printing or packaging. Samples, payment and timing are agreed with you for each order. <a class="link" href="wholesale.html">More for wholesale buyers</a></div></div>
+        </div>
+        <div class="item">
+          <button type="button" aria-expanded="false"><span>Rather talk?</span><i>+</i></button>
+          <div class="body"><div>Call Manoj Verma on <a class="link" href="tel:+{{WA_NUMBER}}" data-notr>{{PHONE}}</a>.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="more">
+      <h2>Details and care</h2>
+      <ul id="traits"></ul>
+      <div class="facts" id="facts"></div>
+    </div>
+  </div>
+
+  <section class="tint">
+    <div class="sec-head side"><h2 id="relHead">More to look at</h2><a class="btn ghost" id="relAll" href="shop.html">See all</a></div>
+    <div class="row" id="related"></div>
+  </section>
+
+  <section id="seen" hidden>
+    <div class="sec-head"><h2>You looked at</h2></div>
+    <div class="row" id="seenRow"></div>
+  </section>
+
+  </main>
+
+{{layout/footer.html}}
+<div class="askbar"><a class="eq-send" href="#enquiry">Choose sizes, ask the rate</a></div>
+<script>
+{{product.js}}
+</script>
+</body>
+</html>

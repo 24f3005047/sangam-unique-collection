@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0b5e">
+<link rel="icon" href="assets/icons/icon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="assets/fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/site.js?v=5dd7c120" as="script">
+<link rel="stylesheet" href="assets/site.css?v=73b4b539">
+<script>
+(function(root){
+const kept = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+const theme = kept('suc-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+root.dataset.theme = theme;
+root.classList.add('js');
+if((kept('suc-lang') || (/^hi\b/.test(navigator.language) ? 'hi' : 'en')) === 'hi'){
+root.lang = 'hi';
+root.classList.add('wait');                           // shown once the Hindi words are in, or after 2 seconds
+setTimeout(() => root.classList.remove('wait'), 2000);
+}
+})(document.documentElement);
+</script>
+<title>All styles | Sangam Unique Collection</title>
+<meta name="description" content="Browse all 38 styles we stock - t-shirts, shirts, hoodies, sweatshirts, jackets, lowers, cargos and shorts. Filter by category, size and colour, then enquire on WhatsApp.">
+<link rel="canonical" href="https://www.sangamuniquecollection.com/shop.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sangam Unique Collection">
+<meta property="og:title" content="All styles | Sangam Unique Collection">
+<meta property="og:description" content="Browse all 38 styles we stock - t-shirts, shirts, hoodies, sweatshirts, jackets, lowers, cargos and shorts. Filter by category, size and colour, then enquire on WhatsApp.">
+<meta property="og:url" content="https://www.sangamuniquecollection.com/shop.html">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.sangamuniquecollection.com/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sangam Unique Collection, clothing supplier, Lucknow">
+<meta name="twitter:image" content="https://www.sangamuniquecollection.com/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="All styles | Sangam Unique Collection">
+<meta name="twitter:description" content="Browse all 38 styles we stock - t-shirts, shirts, hoodies, sweatshirts, jackets, lowers, cargos and shorts. Filter by category, size and colour, then enquire on WhatsApp.">
+<style>
+.head{padding-bottom:0}
+.cats{flex-wrap:nowrap;overflow-x:auto;margin:26px calc(var(--pad)*-1) 0;padding:4px var(--pad) 20px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none}
+
+.body{display:grid;grid-template-columns:270px minmax(0,1fr)}
+#sidebar{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 78px);overflow-y:auto;padding:26px 26px 40px var(--pad);scrollbar-width:thin;scrollbar-color:transparent transparent}
+#sidebar:hover{scrollbar-color:var(--line) transparent}
+.f-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:15px}
+.f-top button{padding:6px 0;font-size:14px;font-weight:600;color:var(--ink-3);text-decoration:underline;text-underline-offset:4px}
+.f-top button:hover{color:var(--ink)}
+.fgroup{padding:10px 0;border-top:1px solid var(--line)}
+.fhead{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 0;font-size:15px;font-weight:700}
+.fhead svg{width:16px;height:16px;transition:rotate .25s}
+.fgroup.closed .fhead svg{rotate:-90deg}
+.fgroup.closed .fbody{display:none}
+.fbody{padding:4px 0 10px}
+.chk{display:flex;align-items:center;gap:12px;padding:7px 0;font-size:14.5px;color:var(--ink-2);cursor:pointer}
+.chk:hover{color:var(--ink)}
+.chk input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:1.5px solid var(--ink-3);border-radius:6px;display:grid;place-items:center;transition:.15s}
+.chk input::after{content:"";width:10px;height:6px;margin-top:-2px;border:solid var(--on-ink);border-width:0 0 2px 2px;rotate:-45deg;scale:0;transition:scale .15s}
+.chk input:checked{background:var(--ink);border-color:var(--ink)}
+.chk input:checked::after{scale:1}
+.chk .c{margin-left:auto;font-size:13px;color:var(--ink-3)}
+.szgrid{display:flex;flex-wrap:wrap;gap:8px}
+.szgrid button{min-width:46px;height:42px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.szgrid button:hover{border-color:var(--ink-3)}
+.szgrid button.on{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.colgrid{display:flex;flex-wrap:wrap;gap:13px;padding:4px}
+.colgrid button{position:relative;width:30px;height:30px;padding:0;border-radius:50%;box-shadow:0 0 0 1px rgba(20,10,30,.2) inset}
+.colgrid button::after{content:"";position:absolute;inset:-6px}
+.colgrid button.on{box-shadow:0 0 0 1px rgba(20,10,30,.2) inset,0 0 0 3px var(--paper),0 0 0 5px var(--ink)!important}
+
+.results{padding:22px var(--pad) 60px 10px}
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.tb-count{margin-right:auto;font-size:14.5px;color:var(--ink-2)}
+.sortsel{height:42px;padding:0 14px;border:1.5px solid var(--line);border-radius:99px;background:var(--paper);color:var(--ink);font:600 14px var(--font);cursor:pointer}
+.viewtog{display:flex;padding:4px;border-radius:99px;background:var(--sand)}
+.viewtog button{width:38px;height:34px;padding:0;border-radius:99px;display:grid;place-items:center;color:var(--ink-3)}
+.viewtog button.on{color:var(--ink)}
+.viewtog svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.filterbtn{display:none;align-items:center;gap:8px;height:42px;padding:0 16px;border:1.5px solid var(--line);border-radius:99px;font-size:14px;font-weight:600}
+.filterbtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.filterbtn em{padding:1px 7px;border-radius:99px;background:var(--ink);color:var(--on-ink);font-size:12px;font-style:normal}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills:not(:empty){margin-bottom:22px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 15px;border-radius:99px;background:var(--violet-soft);font-size:14px;font-weight:600}
+.pill button{width:32px;height:32px;padding:0;border-radius:50%;display:grid;place-items:center}
+.pill button:hover{background:var(--paper)}
+.pill svg{width:14px;height:14px;stroke-width:2.4}
+.pill.clear{padding:9px 15px;background:none;text-decoration:underline;text-underline-offset:4px}
+
+/* the search button opens into a field */
+.searchx{position:relative;flex:none;width:42px;height:42px;transition:width .4s cubic-bezier(.3,1.15,.4,1)}
+.searchx.open{width:250px}
+.sx-in{position:absolute;inset:0;z-index:5;display:flex;align-items:center;overflow:hidden;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);transition:border-color .2s,left .4s cubic-bezier(.3,1.1,.4,1),width .4s cubic-bezier(.3,1.1,.4,1)}
+.sx-in:hover,.searchx.open .sx-in{border-color:var(--ink-3)}
+.sx-in:focus-within{border-color:var(--ink)}
+.sx-in button{flex:none;width:39px;height:39px;padding:0;display:grid;place-items:center;border-radius:50%;color:var(--ink-2)}
+.sx-in svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:rotate .4s,scale .4s}
+.searchx.open svg{rotate:-12deg;scale:.9}
+.sx-in input{flex:1;min-width:0;height:100%;padding:0 14px 0 0;border:0;outline:0;background:none;color:var(--ink);font:600 16px var(--font);opacity:0;visibility:hidden;transition:opacity .2s}
+.searchx.open input{opacity:1;visibility:visible}
+
+/* list view */
+.grid.list{grid-template-columns:1fr;gap:18px}
+.grid.list .card{flex-direction:row;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.grid.list .thumb{width:170px;flex:none}
+.grid.list .card-body{padding-top:8px;max-width:420px}
+.grid.list h3{font-size:20px}
+.grid.list .add{width:auto;align-self:flex-start;padding:10px 26px}
+
+.pager{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:48px}
+.pager button{min-width:44px;height:44px;padding:0 14px;border-radius:99px;font-size:15px;font-weight:600;color:var(--ink-2)}
+.pager button:hover:not(:disabled){background:var(--sand)}
+.pager button.on{background:var(--ink);color:var(--on-ink)}
+.pager button:disabled{opacity:.35;cursor:not-allowed}
+
+/* filters on a phone */
+.scrim{position:fixed;inset:0;z-index:90;background:rgba(12,4,26,.6);opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(3px)}
+.scrim.show{opacity:1;pointer-events:auto}
+.fdrawer{position:fixed;top:0;left:0;z-index:100;width:min(340px,88vw);height:100dvh;display:flex;flex-direction:column;background:var(--paper);border-radius:0 24px 24px 0;translate:-102% 0;visibility:hidden;transition:translate .35s cubic-bezier(.3,.9,.3,1),visibility 0s .35s}
+.fdrawer.show{translate:0;visibility:visible;transition:translate .35s cubic-bezier(.3,.9,.3,1)}
+.d-head{display:flex;align-items:center;justify-content:space-between;padding:20px 14px 12px 22px;font-size:18px}
+.fd-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 22px 20px}
+.fd-body .f-top b{display:none} .fd-body .f-top{justify-content:flex-end}
+.fd-foot{padding:14px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.fd-foot .btn{width:100%}
+
+@media (max-width:980px){
+  .body{grid-template-columns:minmax(0,1fr)} #sidebar{display:none} .filterbtn{display:inline-flex}
+  .results{padding-left:var(--pad)}
+}
+@media (max-width:720px){
+  .toolbar{flex-wrap:wrap;gap:8px} .tb-count{order:8;flex:1 0 50%;margin:4px 0 0} .viewtog{order:9}
+  .sortsel{flex:1;min-width:0;width:0}
+  .searchx.open{width:42px}
+  .sx-in{right:auto;left:0;width:42px}
+  .searchx.open .sx-in{left:calc(-1*var(--ol,0px));width:var(--tw,100%)}
+  .grid.list .card{gap:14px} .grid.list .thumb{width:118px} .grid.list h3{font-size:16px} .grid.list .card-body{flex:1;padding-top:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="topbar">
+    <nav class="nav-left" aria-label="Pages">
+      <a href="shop.html">Shop</a>
+      <a href="wholesale.html">Wholesale</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="size-guide.html">Size guide</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="logo" href="index.html" data-notr>Sangam<small>Unique Collection</small></a>
+    <div class="nav-right">
+      <button class="lang" type="button" data-notr>हिंदी</button>
+      <button class="icon-btn findbtn" type="button" aria-label="Search styles">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.7-4.7"/></svg></button>
+      <button class="icon-btn listbtn" type="button" aria-label="My list">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 10.5h6M9 14h6M9 17.5h3.5"/></svg><span class="count-dot" hidden></span></button>
+      <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme">
+        <span class="knob"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.4 8.4 0 019.8 4 8.4 8.4 0 1020 14.2z"/></svg></span></button>
+      <a class="nav-cta" href="about.html#contact">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1016 3zm0 2.4A10.6 10.6 0 1110.5 25l-.5-.3-3.9 1 1-3.8-.3-.5A10.6 10.6 0 0116 5.4z"/></svg>
+        <span>Enquire</span></a>
+      <button class="icon-btn burger" type="button" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7L20 7M4 12L20 12M4 17L20 17"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <!-- ======= HEAD ======= -->
+  <div class="head">
+    <div class="crumb"><a href="index.html">Home</a><i>/</i><b id="crumbNow">All styles</b></div>
+    <h1 id="pageTitle">All styles</h1>
+    <p class="lead" id="pageSub">Every style we stock. The rate depends on how many you take, so choose your sizes and ask us on WhatsApp.</p>
+    <div class="chips cats" id="rail" data-glide role="group" aria-label="Categories"></div>
+  </div>
+
+  <!-- ======= BODY ======= -->
+  <div class="body">
+
+    <!-- sidebar -->
+    <aside id="sidebar"></aside>
+
+    <!-- results -->
+    <section class="results">
+      <div class="toolbar">
+        <button class="filterbtn" type="button" onclick="openFilters()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+          Filters <em id="fcount2" style="display:none">0</em>
+        </button>
+        <span class="tb-count" id="count" role="status"></span>
+        <div class="searchx" id="searchx" role="search">
+          <div class="sx-in">
+            <button type="button" aria-label="Search styles" aria-expanded="false" aria-controls="q">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.7-4.7"/></svg></button>
+            <input id="q" type="search" placeholder="Hoodie, linen, cargo…" aria-label="Search styles" autocomplete="off" enterkeyhint="search">
+          </div>
+        </div>
+        <select class="sortsel" id="sort" aria-label="Sort styles">
+          <option value="mix">Mixed</option>
+          <option value="az">Name A to Z</option>
+        </select>
+        <div class="viewtog" id="viewtog" data-glide role="group" aria-label="View">
+          <button class="on" data-v="grid" aria-label="Grid view">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </button>
+          <button data-v="list" aria-label="List view">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="pills" id="pills"></div>
+      <div class="grid" id="grid"></div>
+      <div class="pager" id="pager"></div>
+    </section>
+  </div>
+
+  <!-- ======= BANNER ======= -->
+  <div class="banner">
+    <div>
+      <h2>Can't find your style?</h2>
+      <p>Send us a photo on WhatsApp with the quantity you need, and we'll tell you if we can get it.</p>
+    </div>
+    <a class="btn" href="https://wa.me/919839134898?text=Hello%20Sangam%20Unique%20Collection%2C%20I%20am%20looking%20for%20this%20style%3A" target="_blank" rel="noopener">Send a photo</a>
+  </div>
+
+  </main>
+
+  <footer>
+    <div class="f-grid">
+      <div>
+        <div class="logo" data-notr>Sangam<small>Unique Collection</small></div>
+        <p class="about">Clothing for you and for your shop, supplied from Nishatganj, Lucknow since 2021.</p>
+      </div>
+      <div><h2>Shop</h2><ul>
+        <li><a href="shop.html">All styles</a></li><li><a href="shop.html?saved=1">Saved styles</a></li>
+        <li><button type="button" class="listfoot listbtn">My list<span class="count-dot" hidden></span></button></li>
+        <li><a href="catalogue.html">Catalogue</a></li><li><a href="size-guide.html">Size guide</a></li></ul></div>
+      <div><h2>Sangam</h2><ul>
+        <li><a href="wholesale.html">Wholesale</a></li><li><a href="about.html">About us</a></li>
+        <li><a href="about.html#contact">Contact and visit</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><h2>Talk to us</h2><ul data-notr>
+        <li><a href="tel:+919839134898">+91 98391 34898</a></li>
+        <li><a href="https://wa.me/919839134898?text=Hello%20Sangam%20Unique%20Collection%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20range." target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="mailto:manojomshivbtc@gmail.com">manojomshivbtc@gmail.com</a></li></ul></div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Sangam Unique Collection</span>
+      <span>Photos are for illustration. Ask us for photos of the actual pieces on WhatsApp.</span>
+    </div>
+  </footer>
+</div>
+
+<div class="fabs" role="group" aria-label="Contact us">
+  <a class="fab map" href="https://www.google.com/maps/search/?api=1&amp;query=Sangam+Unique+Collection%2C+Nishatganj%2C+Lucknow%2C+Uttar+Pradesh" target="_blank" rel="noopener" aria-label="Directions to the shop">
+    <span class="fab-tip">Directions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10.5" r="2.6"/></svg></a>
+  <a class="fab call" href="tel:+919839134898" aria-label="Call us">
+    <span class="fab-tip">Call us</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 006.5 6.5l1.4-2 4 1.5v3a2 2 0 01-2.2 2A17 17 0 014.6 5.2 2 2 0 016.6 3z"/></svg></a>
+  <a class="fab wa" href="https://wa.me/919839134898?text=Hello%20Sangam%20Unique%20Collection%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20range." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <span class="fab-tip">WhatsApp</span><svg viewBox="0 0 32 32" aria-hidden="true" class="solid"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1016 3zm0 2.4A10.6 10.6 0 1110.5 25l-.5-.3-3.9 1 1-3.8-.3-.5A10.6 10.6 0 0116 5.4zm-4.6 5c-.2 0-.6.1-.9.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3.1 5 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3l-.6-.4-1.9-.9c-.3-.1-.5-.2-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8.6 8.6 0 01-2.5-1.6 9.6 9.6 0 01-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6.3-.6v-.5l-.9-2.1c-.2-.5-.4-.4-.6-.4h-.2z"/></svg></a>
+</div>
+<nav class="dock" aria-label="Quick links">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4 4 6 2 10.5l3 1.2L6.5 10v10h11V10l1.5 1.7 3-1.2L20 6l-4.5-2a3.6 3.6 0 0 1-7 0Z"/></svg>Shop</a>
+  <button type="button" class="findbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.7-4.7"/></svg>Search</button>
+  <button type="button" class="listbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 10.5h6M9 14h6M9 17.5h3.5"/></svg><span class="count-dot" hidden></span>My list</button>
+  <a href="https://wa.me/919839134898?text=Hello%20Sangam%20Unique%20Collection%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20range." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" class="solid"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1016 3zm0 2.4A10.6 10.6 0 1110.5 25l-.5-.3-3.9 1 1-3.8-.3-.5A10.6 10.6 0 0116 5.4zm-4.6 5c-.2 0-.6.1-.9.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3.1 5 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3l-.6-.4-1.9-.9c-.3-.1-.5-.2-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8.6 8.6 0 01-2.5-1.6 9.6 9.6 0 01-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6.3-.6v-.5l-.9-2.1c-.2-.5-.4-.4-.6-.4h-.2z"/></svg>WhatsApp</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/site.js?v=5dd7c120"></script>
+<!-- ======= OVERLAYS ======= -->
+<div class="scrim" id="scrim" onclick="closeFilters()"></div>
+
+<aside class="fdrawer" id="fdrawer" role="dialog" aria-modal="true" aria-label="Filters" inert>
+  <div class="d-head"><b>Filters</b>
+    <button class="icon-btn" onclick="closeFilters()" aria-label="Close filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="fd-body" id="fdBody"></div>
+  <div class="fd-foot"><button class="btn" onclick="closeFilters()"><span id="fdCount">Show styles</span></button></div>
+</aside>
+<script>
+/* ============================================================
+   STATE
+   ============================================================ */
+const F = { cats:new Set(), sizes:new Set(), colors:new Set(), tags:new Set(), inStock:false, saved:false };
+let sort='mix', view='grid', page=1, query='';
+const PER = 12;
+const TAGS = ['New','Bestseller','Hot'];
+const closedGroups = new Set();
+
+const anySoldOut = PRODUCTS.some(p => p.sizes.some(s => !s.stock));   // the stock filter shows only when it can do something
+
+/* ============================================================
+   CATEGORY RAIL
+   Built once, then only its classes change, so the pill can glide.
+   ============================================================ */
+const railEl = document.getElementById('rail');
+let railOn = null;
+const pageSub = document.getElementById('pageSub').textContent;
+const savedCount = () => PRODUCTS.filter(p => saved.has(p.slug)).length;
+const HEART = icon('<path d="M12 20.7 4.2 13a5.1 5.1 0 0 1 7.2-7.2l.6.6.6-.6A5.1 5.1 0 0 1 19.8 13z"/>', 'ci');
+railEl.innerHTML = [['', '', 'All'], ['saved', HEART, 'Saved'], ...CATS.map(c => [c.id, catIcon(c.id), c.name])]
+  .map(([id, ico, name]) => `<button type="button" data-c="${id}">${ico}<span>${name}</span><span class="n" data-notr></span></button>`).join('');
+railEl.onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.c === 'saved'){ F.cats.clear(); F.saved = true; page = 1; render(); }
+  else setCat(b.dataset.c);
+};
+function drawRail(){
+  railEl.querySelectorAll('button').forEach(b => {
+    const id = b.dataset.c;
+    const on = id === 'saved' ? F.saved : id ? F.cats.has(id) : !F.cats.size && !F.saved;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on);
+    b.lastElementChild.textContent = id === 'saved' ? savedCount() : PRODUCTS.filter(p => !id || p.c === id).length;
+  });
+  /* keep the chosen chip in sight on a narrow screen */
+  const on = railEl.querySelector('.on');
+  if(on === railOn) return;
+  railOn = on;
+  if(on) railEl.scrollTo({left:on.offsetLeft - (railEl.clientWidth - on.offsetWidth) / 2, behavior:'smooth'});
+}
+function setCat(id){
+  F.cats.clear(); F.saved = false;
+  if(id) F.cats.add(id);
+  page=1; render();
+}
+/* a heart was pressed: let it finish, then refresh the count (and the saved list) */
+document.addEventListener('savedchange', () => {
+  drawRail();
+  if(F.saved) setTimeout(() => F.saved && render(), 700);
+});
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+const FOLD = icon('<path d="M5 9l7 7 7-7"/>');
+function sidebarHTML(){
+  const catRows = CATS.map(c=>{
+    const n = PRODUCTS.filter(p=>p.c===c.id).length;
+    return `<label class="chk"><input type="checkbox" data-f="cats" value="${c.id}" ${F.cats.has(c.id)?'checked':''}>
+      <span>${c.name}</span><span class="c">${n}</span></label>`;
+  }).join('');
+
+  const sizeBtns = ALL_SIZES.map(s=>
+    `<button class="${F.sizes.has(s)?'on':''}" aria-pressed="${F.sizes.has(s)}" data-f="sizes" data-v="${s}">${s}</button>`).join('');
+
+  const colBtns = ALL_COLORS.map(k=>
+    `<button class="${F.colors.has(k)?'on':''}" aria-pressed="${F.colors.has(k)}" aria-label="${PALETTE[k][0]}" data-f="colors" data-v="${k}"
+       style="background:${PALETTE[k][1]}" title="${PALETTE[k][0]}"></button>`).join('');
+
+  const tagRows = TAGS.filter(t => PRODUCTS.some(p => p.tag === t)).map(t=>{
+    const n = PRODUCTS.filter(p=>p.tag===t).length;
+    return `<label class="chk"><input type="checkbox" data-f="tags" value="${t}" ${F.tags.has(t)?'checked':''}>
+      ${t}<span class="c">${n}</span></label>`;
+  }).join('');
+
+  return `
+    <div class="f-top"><b>Filters</b><button onclick="clearAll()">Clear all</button></div>
+
+    <div class="fgroup"><button class="fhead" type="button" onclick="toggleGroup(this)"><span>Category</span>${FOLD}</button>
+      <div class="fbody">${catRows}</div></div>
+
+    <div class="fgroup"><button class="fhead" type="button" onclick="toggleGroup(this)"><span>Size</span>${FOLD}</button>
+      <div class="fbody"><div class="szgrid">${sizeBtns}</div></div></div>
+
+    <div class="fgroup"><button class="fhead" type="button" onclick="toggleGroup(this)"><span>Colour</span>${FOLD}</button>
+      <div class="fbody"><div class="colgrid">${colBtns}</div></div></div>
+
+    ${tagRows && `<div class="fgroup"><button class="fhead" type="button" onclick="toggleGroup(this)"><span>Collection</span>${FOLD}</button>
+      <div class="fbody">${tagRows}</div></div>`}
+
+    ${anySoldOut ? `<div class="fgroup"><button class="fhead" type="button" onclick="toggleGroup(this)"><span>Availability</span>${FOLD}</button>
+      <div class="fbody">
+        <label class="chk"><input type="checkbox" data-f="stock" ${F.inStock?'checked':''}>In stock only</label>
+      </div></div>` : ''}`;
+}
+
+function bindFilters(root){
+  root.querySelectorAll('input[type=checkbox]').forEach(el=>{
+    el.onchange = () => {
+      const f = el.dataset.f;
+      if(f === 'stock'){ F.inStock = el.checked; }
+      else { el.checked ? F[f].add(el.value) : F[f].delete(el.value); }
+      page = 1; render();
+    };
+  });
+  root.querySelectorAll('button[data-f]').forEach(el=>{
+    el.onclick = () => {
+      const f = el.dataset.f, v = el.dataset.v;
+      F[f].has(v) ? F[f].delete(v) : F[f].add(v);
+      page = 1; render();
+    };
+  });
+}
+
+/* remember which filter groups are folded, across redraws */
+const groupName = head => [...head.parentNode.parentNode.children].indexOf(head.parentNode);
+function toggleGroup(head){
+  const name = groupName(head);
+  closedGroups.has(name) ? closedGroups.delete(name) : closedGroups.add(name);
+  head.parentNode.classList.toggle('closed', closedGroups.has(name));
+  head.setAttribute('aria-expanded', !closedGroups.has(name));
+}
+
+function drawSidebar(){
+  const html = sidebarHTML();
+  const a = document.getElementById('sidebar'), b = document.getElementById('fdBody');
+  /* redrawing replaces the control just used, so put the keyboard back on it */
+  const was = document.activeElement, home = was && was.closest('#sidebar, #fdBody');
+  const key = home && was.dataset.f && `[data-f="${was.dataset.f}"]` +
+    (was.dataset.v ? `[data-v="${was.dataset.v}"]` : was.dataset.f === 'stock' ? '' : `[value="${was.value}"]`);
+  a.innerHTML = html; b.innerHTML = html;
+  [a, b].forEach(root => root.querySelectorAll('.fgroup').forEach(g => {
+    const closed = closedGroups.has(groupName(g.firstElementChild));
+    g.classList.toggle('closed', closed);
+    g.firstElementChild.setAttribute('aria-expanded', !closed);
+  }));
+  bindFilters(a); bindFilters(b);
+  if(key) home.querySelector(key)?.focus({preventScroll:true});
+}
+
+function clearAll(){
+  F.cats.clear(); F.sizes.clear(); F.colors.clear(); F.tags.clear();
+  F.inStock = false; F.saved = false; page = 1;
+  query = ''; document.getElementById('q').value = ''; openSearch(false);
+  render();
+}
+
+/* ============================================================
+   FILTER + SORT
+   ============================================================ */
+function filtered(){
+  return (query ? findStyles(query) : [...PRODUCTS].sort((a, b) => a.mix - b.mix)).filter(p=>{
+    if(F.saved       && !saved.has(p.slug)) return false;
+    if(F.cats.size   && !F.cats.has(p.c)) return false;
+    if(F.tags.size   && !F.tags.has(p.tag)) return false;
+    if(F.inStock     && !inStock(p)) return false;
+    if(F.sizes.size  && !p.sizes.some(s => F.sizes.has(s.s) && s.stock)) return false;
+    if(F.colors.size && !p.colors.some(c => F.colors.has(c.key))) return false;
+    return true;
+  }).sort((a, b) => sort === 'az' ? a.n.localeCompare(b.n) : 0);
+}
+
+/* ============================================================
+   ACTIVE PILLS
+   ============================================================ */
+function drawPills(){
+  const out = [];
+  if(F.saved) out.push(['saved','','Saved by you']);
+  F.cats.forEach(v   => out.push(['cats', v, CATNAME(v)]));
+  F.sizes.forEach(v  => out.push(['sizes', v, 'Size ' + v]));
+  F.colors.forEach(v => out.push(['colors', v, PALETTE[v][0]]));
+  F.tags.forEach(v   => out.push(['tags', v, v]));
+  if(F.inStock) out.push(['stock','','In stock only']);
+
+  document.getElementById('pills').innerHTML = out.length
+    ? out.map(([f,v,label]) =>
+        `<span class="pill">${label}<button onclick="dropPill('${f}','${v}')" aria-label="Remove ${label}">${CLOSE}</button></span>`).join('')
+      + `<button class="pill clear" onclick="clearAll()">Clear all</button>`
+    : '';
+
+  const n = out.length;
+  const badge = document.getElementById('fcount2');
+  badge.textContent = n; badge.style.display = n ? 'inline-block' : 'none';
+}
+function dropPill(f, v){
+  if(f === 'stock') F.inStock = false;
+  else if(f === 'saved') F.saved = false;
+  else F[f].delete(v);
+  page = 1; render();
+}
+
+/* ============================================================
+   PAGINATION
+   ============================================================ */
+function drawPager(total){
+  const pages = Math.ceil(total / PER);
+  const el = document.getElementById('pager');
+  if(pages <= 1){ el.innerHTML=''; return; }
+
+  const nums = [];
+  for(let i=1;i<=pages;i++){
+    if(i===1 || i===pages || Math.abs(i-page)<=1) nums.push(i);
+    else if(nums[nums.length-1] !== '…') nums.push('…');
+  }
+  el.innerHTML =
+    `<button onclick="goPage(${page-1})" ${page===1?'disabled':''}>Back</button>` +
+    nums.map(n => n==='…'
+      ? `<span>…</span>`
+      : `<button class="${n===page?'on':''}" onclick="goPage(${n})">${n}</button>`).join('') +
+    `<button onclick="goPage(${page+1})" ${page===pages?'disabled':''}>Next</button>`;
+}
+function goPage(n){
+  page = n; render();
+  document.querySelector('.results').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function render(){
+  drawRail();
+  drawSidebar();
+  drawPills();
+
+  const list = filtered();
+  const pages = Math.max(1, Math.ceil(list.length / PER));
+  if(page > pages) page = pages;
+  const slice = list.slice((page-1)*PER, page*PER);
+
+  const grid = document.getElementById('grid');
+  grid.className = 'grid' + (view==='list' ? ' list' : '');
+  grid.innerHTML = slice.length
+    ? slice.map(cardHTML).join('')
+    : F.saved && !savedCount()
+    ? `<div class="empty">${garmentSVG('tshirt', '#f6c9c3')}<b>Nothing saved yet</b>
+         <p>Tap the heart on any style and it will wait for you here, on this device.</p>
+         <button class="btn" onclick="clearAll()">See all styles</button></div>`
+    : `<div class="empty">${garmentSVG('short', '#d9c7ae')}<b>No style matches</b><p>Take away a filter, or ask us on WhatsApp if we can get it.</p>
+         <button class="btn" onclick="clearAll()">Clear all filters</button></div>`;
+
+  const from = list.length ? (page-1)*PER + 1 : 0;
+  const to = Math.min(page*PER, list.length);
+  document.getElementById('count').textContent =
+    !list.length ? 'No styles found' : list.length > PER ? `${from}–${to} of ${styles(list.length)}` : styles(list.length);
+  document.getElementById('fdCount').textContent = `Show ${styles(list.length)}`;
+
+  // page title reflects a single selected category
+  const only = F.cats.size===1 ? [...F.cats][0] : null;
+  document.getElementById('pageTitle').textContent = only ? CATNAME(only) : F.saved ? 'Saved styles' : 'All styles';
+  document.getElementById('pageSub').textContent = F.saved ? 'The styles you marked with a heart. They are kept on this device only.' : pageSub;
+  document.getElementById('crumbNow').textContent  = only ? CATNAME(only) : F.saved ? 'Saved styles' : 'All styles';
+
+  drawPager(list.length);
+  saveState();
+}
+
+/* ============================================================
+   REMEMBER THE VIEW
+   Filters, search, sort and page live in the address, so Back from a product
+   returns to the same list and a filtered list can be shared as a link.
+   ============================================================ */
+const LISTS = {
+  cats:   v => CATS.some(c => c.id === v),
+  sizes:  v => ALL_SIZES.includes(v),
+  colors: v => ALL_COLORS.includes(v),
+  tags:   v => PRODUCTS.some(p => p.tag === v)
+};
+function saveState(){
+  const q = new URLSearchParams();
+  Object.keys(LISTS).forEach(k => { if(F[k].size) q.set(k, [...F[k]].join(',')); });
+  if(F.inStock) q.set('stock', '1');
+  if(F.saved) q.set('saved', '1');
+  if(query) q.set('q', query);
+  if(sort !== 'mix') q.set('sort', sort);
+  if(view !== 'grid') q.set('view', view);
+  if(page > 1) q.set('page', page);
+  const text = q.toString().replace(/%2C/g, ',');
+  try { history.replaceState(null, '', location.pathname + (text ? '?' + text : '')); } catch(e){}
+}
+function loadState(){
+  const q = new URLSearchParams(location.search);
+  Object.entries(LISTS).forEach(([k, valid]) =>
+    (q.get(k) || '').split(',').filter(v => v && valid(v)).forEach(v => F[k].add(v)));
+  F.inStock = q.get('stock') === '1';
+  F.saved = q.get('saved') === '1';
+  query = (q.get('q') || '').trim().toLowerCase();
+  if(q.get('sort') === 'az') sort = 'az';
+  if(q.get('view') === 'list') view = 'list';
+  page = Math.max(1, parseInt(q.get('page'), 10) || 1);
+  document.getElementById('q').value = query;
+  if(query) openSearch(true);
+  document.getElementById('sort').value = sort;
+  [...document.getElementById('viewtog').children].forEach(b => b.classList.toggle('on', b.dataset.v === view));
+}
+
+/* ============================================================
+   TOOLBAR
+   ============================================================ */
+document.getElementById('sort').onchange = e => { sort = e.target.value; page = 1; render(); };
+document.getElementById('q').oninput = e => { query = e.target.value.trim().toLowerCase(); page = 1; render(); };
+
+/* the search button opens into a field, and folds away again when it is left empty */
+const searchEl = document.getElementById('searchx');
+function openSearch(open){
+  const bar = searchEl.parentElement;
+  searchEl.style.setProperty('--ol', searchEl.offsetLeft - bar.offsetLeft + 'px');
+  searchEl.style.setProperty('--tw', bar.offsetWidth + 'px');
+  searchEl.classList.toggle('open', open);
+  searchEl.querySelector('button').setAttribute('aria-expanded', open);
+}
+searchEl.querySelector('button').onpointerdown = e => { if(searchEl.classList.contains('open')) e.preventDefault(); };
+searchEl.querySelector('button').onclick = () => {
+  const q = document.getElementById('q'), was = searchEl.classList.contains('open');
+  if(was && !q.value){ q.blur(); openSearch(false); return; }
+  openSearch(true);
+  q.focus({preventScroll:true});
+};
+document.getElementById('q').onblur = e => { if(!e.target.value) openSearch(false); };
+document.getElementById('q').onkeydown = e => {
+  if(e.key === 'Enter') e.target.blur();                // puts a phone keyboard away
+  if(e.key !== 'Escape') return;
+  if(e.target.value){ e.preventDefault(); e.target.value = ''; e.target.oninput(e); }
+  else { openSearch(false); searchEl.querySelector('button').focus(); }
+};
+document.getElementById('viewtog').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  view = b.dataset.v;
+  [...e.currentTarget.children].forEach(x => x.classList.toggle('on', x === b));
+  render();
+};
+
+function openFilters(){ setPanel('fdrawer', true); document.getElementById('scrim').classList.add('show'); }
+function closeFilters(){ setPanel('fdrawer', false); document.getElementById('scrim').classList.remove('show'); }
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeFilters(); } });
+
+/* deep link: shop.html#hoodie */
+const hash = location.hash.replace('#','');
+if(hash && CATS.some(c => c.id === hash)) F.cats.add(hash);
+
+loadState();
+render();
+</script>
+</body>
+</html>

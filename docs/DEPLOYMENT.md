@@ -1,7 +1,7 @@
 # Deployment (Vercel)
 
 The site is plain static files. There is no build step on the host: run
-`./build.sh` and `python check.py` on your computer, commit the result, and push.
+`python tools/build.py` on your computer, commit the result, and push.
 
 ## Read this first: the free plan
 
@@ -22,7 +22,7 @@ the headers from `vercel.json` in its own format.
 3. Leave the framework preset as **Other** and the build and output settings
    empty. Press **Deploy**.
 4. Note the address Vercel gives you (`something.vercel.app`).
-5. Put it in `SITE_URL` in `_shared/site.js`, run `./build.sh`, commit, push.
+5. Put it in `SITE_URL` in `src/data/business.js`, run `python tools/build.py`, commit, push.
 
 After that, every push to `main` publishes itself.
 
@@ -30,20 +30,20 @@ After that, every push to `main` publishes itself.
 
 A `.vercel.app` address is free. A custom domain costs money to register but
 can be added under **Project → Settings → Domains**. Then change `SITE_URL`
-again, run `./build.sh`, commit and push.
+again, run `python tools/build.py`, commit and push.
 
 ## What gets published
 
 | File | Purpose |
 |---|---|
-| `vercel.json` | Plain static site, three security headers, and long caching for `assets/` |
-| `.vercelignore` | Keeps docs, `_shared/`, the build and test scripts off the website |
+| `vercel.json` | Serves `public/` as a plain static site, three security headers, and long caching for `assets/` |
 | `404.html` | Shown for a wrong address |
 | `assets/` | Styles, scripts, fonts and icons. Script and style links carry a version, so visitors get changes at once |
 | `sw.js` | Keeps opened pages on the visitor's phone. Online visitors still get the newest page |
 | `p/` | Product link pages. They must be committed, or photo previews break |
 
-Real product photos go in a `photos/` folder, committed with the rest.
+Everything published is inside `public/`. Real product photos go in
+`src/static/photos/`; the build copies them.
 
 ## Free plan limits
 

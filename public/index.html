@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0b5e">
+<link rel="icon" href="assets/icons/icon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="assets/fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/site.js?v=5dd7c120" as="script">
+<link rel="stylesheet" href="assets/site.css?v=73b4b539">
+<script>
+(function(root){
+const kept = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+const theme = kept('suc-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+root.dataset.theme = theme;
+root.classList.add('js');
+if((kept('suc-lang') || (/^hi\b/.test(navigator.language) ? 'hi' : 'en')) === 'hi'){
+root.lang = 'hi';
+root.classList.add('wait');                           // shown once the Hindi words are in, or after 2 seconds
+setTimeout(() => root.classList.remove('wait'), 2000);
+}
+})(document.documentElement);
+</script>
+<title>Sangam Unique Collection | Wholesale &amp; Retail Clothing</title>
+<meta name="description" content="Sangam Unique Collection, Nishatganj, Lucknow. We supply lowers, sweatshirts, shirts, t-shirts, hoodies, jackets, cargos and shorts to shops, distributors and wholesalers across India. See the range and message us for rates.">
+<link rel="canonical" href="https://www.sangamuniquecollection.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sangam Unique Collection">
+<meta property="og:title" content="Sangam Unique Collection | Wholesale & Retail Clothing">
+<meta property="og:description" content="Sangam Unique Collection, Nishatganj, Lucknow. We supply lowers, sweatshirts, shirts, t-shirts, hoodies, jackets, cargos and shorts to shops, distributors and wholesalers across India. See the range and message us for rates.">
+<meta property="og:url" content="https://www.sangamuniquecollection.com/">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.sangamuniquecollection.com/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sangam Unique Collection, clothing supplier, Lucknow">
+<meta name="twitter:image" content="https://www.sangamuniquecollection.com/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sangam Unique Collection | Wholesale & Retail Clothing">
+<meta name="twitter:description" content="Sangam Unique Collection, Nishatganj, Lucknow. We supply lowers, sweatshirts, shirts, t-shirts, hoodies, jackets, cargos and shorts to shops, distributors and wholesalers across India. See the range and message us for rates.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ClothingStore",
+  "@id": "https://www.sangamuniquecollection.com/#business",
+  "name": "Sangam Unique Collection",
+  "description": "Clothing supplier in Lucknow. We source from garment factories and supply shops, distributors and wholesalers across India.",
+  "url": "https://www.sangamuniquecollection.com/",
+  "telephone": "+919839134898",
+  "foundingDate": "2021",
+  "founder": { "@type": "Person", "name": "Manoj Verma" },
+  "priceRange": "Quoted per order",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Nishatganj",
+    "addressLocality": "Lucknow",
+    "addressRegion": "Uttar Pradesh",
+    "addressCountry": "IN"
+  },
+  "areaServed": "IN",
+  "makesOffer": {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "ProductCollection",
+      "name": "Lowers, sweatshirts, shirts, t-shirts, hoodies, jackets, cargos, shorts and baggy tees"
+    }
+  }
+}
+</script>
+<style>
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(var(--blush),var(--peach));overflow:hidden}
+.hero-top{display:grid;grid-template-columns:auto minmax(300px,420px);justify-content:space-between;align-items:end;gap:24px 48px;padding:clamp(30px,4.2vw,58px) var(--pad) clamp(26px,3vw,40px)}
+.hero h1{font-size:clamp(50px,8.6vw,124px);line-height:.86;letter-spacing:-.012em}
+.hero .lead{margin-bottom:20px}
+.hero .btn.ghost{box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--ink),transparent 72%)}
+.hero .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+.rail{position:relative;padding:0 clamp(8px,2vw,28px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail ul{position:relative;display:flex;width:100%;min-width:max-content;margin:0;padding:14px 0 0;list-style:none}
+.rail ul::before{content:"";position:absolute;left:-60px;right:-60px;top:22px;height:9px;border-radius:9px;background:var(--steel);box-shadow:0 12px 16px -6px rgba(60,20,50,.28)}
+.rail li{position:relative;flex:1 0 112px;width:112px;transition:opacity .4s}
+.rail li.none{opacity:.28}
+.rail a{display:block;text-align:center}
+.hang{display:block;margin:0 -25%}
+.hang svg{transform-origin:50% 5%;will-change:rotate;filter:drop-shadow(0 14px 10px rgba(70,20,50,.16))}
+.rail a:hover .hang{translate:0 4px;transition:translate .25s}
+.hang{transition:translate .35s var(--spring)}
+.hang-name{display:block;padding:6px 4px 0;font-size:15px;font-weight:700;line-height:1.3}
+.hang-name small{display:block;font-size:13px;font-weight:500;color:var(--ink-2)}
+.rail a:hover .hang-name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.arrive li{animation:arrive .95s cubic-bezier(.16,.9,.3,1) backwards;animation-delay:calc(var(--i)*55ms)}
+@keyframes arrive{from{translate:70vw 0}}
+
+.dye{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 28px;padding:24px var(--pad) 28px}
+.dye-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.dye .sw{width:30px;height:30px}
+.dye .sw.on{box-shadow:0 0 0 1px rgba(20,10,30,.2) inset,0 0 0 3px var(--peach),0 0 0 5px var(--ink)}
+.sw.mixed{background:conic-gradient(#6d2434 0 17%,#8b5e3c 0 33%,#5b6f52 0 50%,#a8c7e0 0 67%,#1e2a4a 0 83%,#7b3f6d 0)}
+.dye p{min-width:250px;font-size:15px}
+
+/* ---------- Styles: one large, eight small ---------- */
+.mix{grid-template-columns:repeat(4,1fr)}
+.mix .card:first-child{grid-area:span 2/span 2}
+.mix .card:first-child .thumb{flex:1;aspect-ratio:auto;min-height:340px}
+.mix .card:first-child .card-body{flex:none}
+.mix .card:first-child h3{font:800 clamp(28px,3vw,42px)/1 var(--display);margin-bottom:4px}
+.mix .card:first-child .add{width:auto;align-self:flex-start;padding:10px 26px}
+#seen{padding-top:0}
+@media (max-width:1000px){ .mix{grid-template-columns:repeat(3,1fr)} }
+
+/* ---------- How it works ---------- */
+.how{align-items:center}
+.steps{margin:30px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);flex:none;width:34px;font:800 46px/.9 var(--display);color:var(--violet)}
+.steps b{font-size:17px}
+.steps p{color:var(--ink-2)}
+.chat{max-width:440px;width:100%;margin:0 auto;border-radius:30px;overflow:hidden;box-shadow:var(--shadow),0 0 0 1px var(--line);background:#ece4db}
+.chat-top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#0b5a45;color:#fff}
+.chat-top span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#6d28d9;font:400 28px/1 var(--script)}
+.bubble{margin:18px 16px 12px 44px;padding:8px 8px 14px;border-radius:16px 4px 16px 16px;background:#d9fdd3;color:#111b21;font-size:14px;line-height:1.5;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.bubble img{width:100%;height:190px;object-fit:cover;border-radius:11px;margin-bottom:10px}
+.typing{display:flex;gap:5px;width:max-content;margin:0 0 20px 16px;padding:14px 16px;border-radius:4px 16px 16px 16px;background:#fff}
+.typing i{width:8px;height:8px;border-radius:50%;background:#8696a0;animation:dot 1.3s infinite}
+.typing i:nth-child(2){animation-delay:.18s} .typing i:nth-child(3){animation-delay:.36s}
+@keyframes dot{30%{translate:0 -5px}60%{translate:0}}
+[data-theme="dark"] .chat{background:#17131f} [data-theme="dark"] .bubble{background:#0f4a3a;color:#eafff4} [data-theme="dark"] .typing{background:#2a2438}
+
+/* ---------- Piles of folded cloth ---------- */
+.pile{display:grid;grid-template-columns:92px 132px 1fr;align-items:end;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.cloth{display:flex;flex-direction:column-reverse;gap:1px}
+.cloth i{height:9px;border-radius:5px 3px 3px 5px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.14),inset 0 0 0 1px rgba(20,10,30,.12)}
+.cloth i:nth-child(3n){margin-right:4px} .cloth i:nth-child(3n+1){margin-left:3px}
+.pile .big{font-size:44px;line-height:.8;white-space:nowrap}
+.pile p{font-size:14px;color:var(--ink-2)}
+
+@media (max-width:1000px){ .hero-top{grid-template-columns:1fr} }
+@media (max-width:720px){
+  .hero h1{font-size:clamp(44px,14.6vw,92px)}
+  .hero-top{padding-bottom:20px}
+  .rail{scroll-snap-type:x proximity}
+  .rail li{flex:0 0 32vw;width:32vw;max-width:170px}
+  .hang{margin:0 -18%}
+  .dye{padding:20px 0 22px;display:block;text-align:center}
+  .dye-row{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:7px var(--pad) 14px;gap:14px}
+  .dye-row::-webkit-scrollbar{display:none}
+  .dye .sw{flex:none;width:34px;height:34px}
+  .mix{grid-template-columns:1fr 1fr}
+  .mix .card:first-child{grid-area:auto/span 2}
+  .mix .card:first-child .thumb{aspect-ratio:1;min-height:0}
+  .pile{grid-template-columns:58px 100px 1fr;gap:14px}
+  .pile .big{font-size:33px}
+  .bubble{margin-left:26px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="topbar">
+    <nav class="nav-left" aria-label="Pages">
+      <a href="shop.html">Shop</a>
+      <a href="wholesale.html">Wholesale</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="size-guide.html">Size guide</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="logo" href="index.html" data-notr>Sangam<small>Unique Collection</small></a>
+    <div class="nav-right">
+      <button class="lang" type="button" data-notr>हिंदी</button>
+      <button class="icon-btn findbtn" type="button" aria-label="Search styles">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.7-4.7"/></svg></button>
+      <button class="icon-btn listbtn" type="button" aria-label="My list">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 10.5h6M9 14h6M9 17.5h3.5"/></svg><span class="count-dot" hidden></span></button>
+      <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme">
+        <span class="knob"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.4 8.4 0 019.8 4 8.4 8.4 0 1020 14.2z"/></svg></span></button>
+      <a class="nav-cta" href="about.html#contact">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1016 3zm0 2.4A10.6 10.6 0 1110.5 25l-.5-.3-3.9 1 1-3.8-.3-.5A10.6 10.6 0 0116 5.4z"/></svg>
+        <span>Enquire</span></a>
+      <button class="icon-btn burger" type="button" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7L20 7M4 12L20 12M4 17L20 17"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <!-- ===================== HERO: the rail ===================== -->
+  <div class="hero">
+    <div class="hero-top">
+      <h1>Pick the clothes.<br>Ask the rate.</h1>
+      <div>
+        <p class="lead">T-shirts to jackets, one piece or a full lot. Choose styles and sizes here, and Manoj Verma in Lucknow sends you the rate on WhatsApp.</p>
+        <div class="btns">
+          <a class="btn" href="shop.html" id="seeAll">See all styles</a>
+          <a class="btn ghost" href="#how">How it works</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="rail" id="rail" aria-label="Categories">
+      <ul>
+        <li><a href="shop.html?cats=tshirt">T-Shirts</a></li>
+        <li><a href="shop.html?cats=jacket">Jackets</a></li>
+        <li><a href="shop.html?cats=lower">Lowers</a></li>
+        <li><a href="shop.html?cats=shirt">Shirts</a></li>
+        <li><a href="shop.html?cats=hoodie">Hoodies</a></li>
+        <li><a href="shop.html?cats=cargo">Cargos</a></li>
+        <li><a href="shop.html?cats=baggy">Baggy T-Shirts</a></li>
+        <li><a href="shop.html?cats=sweatshirt">Sweatshirts</a></li>
+        <li><a href="shop.html?cats=short">Shorts</a></li>
+      </ul>
+    </nav>
+
+    <div class="dye">
+      <div class="dye-row" id="dye" role="group" aria-label="Show the rail in one colour"></div>
+      <p id="dyeSay" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- ===================== STYLES ===================== -->
+  <section id="shop">
+    <div class="sec-head side">
+      <h2>One from every category</h2>
+      <a class="btn ghost" href="shop.html">Open the shop</a>
+    </div>
+    <div class="grid mix" id="grid"></div>
+  </section>
+
+  <section id="seen" hidden>
+    <div class="sec-head"><h2>You looked at</h2></div>
+    <div class="row" id="seenRow"></div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="tint" id="how">
+    <div class="two how">
+      <div>
+        <h2>Your list becomes a WhatsApp message</h2>
+        <ol class="steps">
+          <li><div><b>Choose colours and sizes</b><p>Open any style and say how many of each size you want. One piece is fine.</p></div></li>
+          <li><div><b>Add more styles</b><p>Put everything on one list, so you ask once and not ten times.</p></div></li>
+          <li><div><b>Press send</b><p>WhatsApp opens with the message written, photos linked. We reply with the rate and what is in stock.</p></div></li>
+        </ol>
+        <a class="btn" href="shop.html">Start a list</a>
+      </div>
+      <div class="chat" aria-label="Example of the message we receive" role="img">
+        <div class="chat-top"><span>S</span><b data-notr>Sangam Unique Collection</b></div>
+        <div class="bubble" id="sample" data-notr></div>
+        <div class="typing"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHOLESALE ===================== -->
+  <section id="wholesale">
+    <div class="two">
+      <div>
+        <h2>The bigger the pile, the better the rate</h2>
+        <p class="lead" style="margin:18px 0 30px">Slabs count every piece on the order, so mix styles, sizes and colours to reach the next one. GST and freight are extra.</p>
+        <div class="piles" id="piles"></div>
+      </div>
+
+      <form class="form" id="enq" onsubmit="return sendEnq(event)">
+        <h3>Get a wholesale rate list</h3>
+        <p class="note">Fill this in and it opens WhatsApp with your enquiry written out, ready to send.</p>
+        <div class="row2">
+          <div class="field"><label for="hName">Your name *</label>
+            <input id="hName" maxlength="50" name="name" required autocomplete="name" placeholder="Om Sharma"></div>
+          <div class="field"><label for="hShop">Business or shop</label>
+            <input id="hShop" maxlength="60" name="organization" autocomplete="organization" placeholder="Sharma Garments"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="hPhone">WhatsApp number *</label>
+            <input id="hPhone" name="tel" required type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210"></div>
+          <div class="field"><label for="hCity">City *</label>
+            <input id="hCity" required maxlength="50" name="city" autocomplete="address-level2" placeholder="Kanpur"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="enqCat">Interested in *</label>
+            <select id="enqCat" required></select></div>
+          <div class="field"><label for="hQty">Approx. quantity *</label>
+            <select id="hQty" required>
+              <option value="">Choose quantity</option><option>1–19 pcs (retail)</option>
+              <option>20–49 pcs</option><option>50–149 pcs</option>
+              <option>150–499 pcs</option><option>500+ pcs</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="hMsg">Message</label>
+          <textarea id="hMsg" maxlength="500" placeholder="Sizes, colours, fabric or anything else you need"></textarea></div>
+        <button class="btn hold" type="submit"><span class="hold-t">Hold to send</span></button>
+        <p class="privacy">This website does not save what you type here. It only writes the WhatsApp message that you send to us.</p>
+        <div class="ok" id="enqOk" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== WHY US ===================== -->
+  <section class="tint">
+    <div class="points">
+      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5V10l5 3v-3l5 3v-3l5 3V4h3v16.5ZM7 17h2M12 17h2M17 17h1"/></svg>
+        <b>Bought from the makers</b><p>We buy direct from the units that sew these clothes, so there is one margin and not three.</p></div>
+      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 12 3.5 20.5 8v8.5L12 21l-8.5-4.5ZM3.5 8l8.5 4.5L20.5 8M12 12.5V21M7.7 5.8l8.5 4.5"/></svg>
+        <b>Bulk from 20 pieces</b><p>Mix sizes and colours inside the lot. Retail orders can be smaller.</p></div>
+      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6h11v10.5h-11ZM13.5 10h4l3.5 3.5v3h-7.5M6.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+        <b>Sent anywhere in India</b><p>Courier for small orders, transport for big lots. Freight is told to you first.</p></div>
+      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20.5c.5-4 3.5-6 7.5-6s7 2 7.5 6"/></svg>
+        <b>You talk to the owner</b><p>Manoj Verma answers you directly. If something is wrong with an order, send photos on WhatsApp.</p></div>
+    </div>
+  </section>
+
+  <div class="banner" style="margin-top:clamp(40px,5vw,72px)">
+    <div><h2>Take the range with you</h2><p>Every style with its fabric, colours, sizes and minimum, on pages you can save as a PDF, print or forward.</p></div>
+    <a class="btn" href="catalogue.html">Open the catalogue</a>
+  </div>
+
+  </main>
+
+  <footer>
+    <div class="f-grid">
+      <div>
+        <div class="logo" data-notr>Sangam<small>Unique Collection</small></div>
+        <p class="about">Clothing for you and for your shop, supplied from Nishatganj, Lucknow since 2021.</p>
+      </div>
+      <div><h2>Shop</h2><ul>
+        <li><a href="shop.html">All styles</a></li><li><a href="shop.html?saved=1">Saved styles</a></li>
+        <li><button type="button" class="listfoot listbtn">My list<span class="count-dot" hidden></span></button></li>
+        <li><a href="catalogue.html">Catalogue</a></li><li><a href="size-guide.html">Size guide</a></li></ul></div>
+      <div><h2>Sangam</h2><ul>
+        <li><a href="wholesale.html">Wholesale</a></li><li><a href="about.html">About us</a></li>
+        <li><a href="about.html#contact">Contact and visit</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><h2>Talk to us</h2><ul data-notr>
+        <li><a href="tel:+919839134898">+91 98391 34898</a></li>
+        <li><a href="https://wa.me/919839134898?text=Hello%20Sangam%20Unique%20Collection%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20range." target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="mailto:manojomshivbtc@gmail.com">manojomshivbtc@gmail.com</a></li></ul></div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Sangam Unique Collection</span>
+      <span>Photos are for illustration. Ask us for photos of the actual pieces on WhatsApp.</span>
+    </div>
+  </footer>
+</div>
+
+<div class="fabs" role="group" aria-label="Contact us">
+  <a class="fab map" href="https://www.google.com/maps/search/?api=1&amp;query=Sangam+Unique+Collection%2C+Nishatganj%2C+Lucknow%2C+Uttar+Pradesh" target="_blank" rel="noopener" aria-label="Directions to the shop">
+    <span class="fab-tip">Directions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10.5" r="2.6"/></svg></a>
+  <a class="fab call" href="tel:+919839134898" aria-label="Call us">
+    <span class="fab-tip">Call us</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 006.5 6.5l1.4-2 4 1.5v3a2 2 0 01-2.2 2A17 17 0 014.6 5.2 2 2 0 016.6 3z"/></svg></a>
+  <a class="fab wa" href="https://wa.me/919839134898?text=Hello%20Sangam%20Unique%20Collection%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20range." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <span class="fab-tip">WhatsApp</span><svg viewBox="0 0 32 32" aria-hidden="true" class="solid"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1016 3zm0 2.4A10.6 10.6 0 1110.5 25l-.5-.3-3.9 1 1-3.8-.3-.5A10.6 10.6 0 0116 5.4zm-4.6 5c-.2 0-.6.1-.9.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3.1 5 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3l-.6-.4-1.9-.9c-.3-.1-.5-.2-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8.6 8.6 0 01-2.5-1.6 9.6 9.6 0 01-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6.3-.6v-.5l-.9-2.1c-.2-.5-.4-.4-.6-.4h-.2z"/></svg></a>
+</div>
+<nav class="dock" aria-label="Quick links">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4 4 6 2 10.5l3 1.2L6.5 10v10h11V10l1.5 1.7 3-1.2L20 6l-4.5-2a3.6 3.6 0 0 1-7 0Z"/></svg>Shop</a>
+  <button type="button" class="findbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.7-4.7"/></svg>Search</button>
+  <button type="button" class="listbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 10.5h6M9 14h6M9 17.5h3.5"/></svg><span class="count-dot" hidden></span>My list</button>
+  <a href="https://wa.me/919839134898?text=Hello%20Sangam%20Unique%20Collection%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20range." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" class="solid"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1016 3zm0 2.4A10.6 10.6 0 1110.5 25l-.5-.3-3.9 1 1-3.8-.3-.5A10.6 10.6 0 0116 5.4zm-4.6 5c-.2 0-.6.1-.9.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3.1 5 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3l-.6-.4-1.9-.9c-.3-.1-.5-.2-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8.6 8.6 0 01-2.5-1.6 9.6 9.6 0 01-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6.3-.6v-.5l-.9-2.1c-.2-.5-.4-.4-.6-.4h-.2z"/></svg>WhatsApp</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/site.js?v=5dd7c120"></script>
+<script>
+/* ---------- The rail ---------- */
+const railEl = $('#rail'), hung = [...railEl.querySelectorAll('li')].map((li, i) => {
+  const a = $('a', li), id = new URL(a.href).searchParams.get('cats'), n = PRODUCTS.filter(p => p.c === id).length;
+  /* the colours the rail starts with: each one is a colour that category really comes in */
+  const hex = PALETTE[{tshirt:'wh', jacket:'bk', lower:'nv', shirt:'sk', hoodie:'mr', cargo:'ol', baggy:'pl', sweatshirt:'gy', short:'bg'}[id]][1];
+  a.innerHTML = `<span class="hang">${garmentSVG(id, hex)}</span><span class="hang-name">${a.textContent}<small>${styles(n)}</small></span>`;
+  li.style.setProperty('--i', i);
+  return {li, id, hex, svg: $('svg', a), angle: 0, speed: 0};
+});
+
+/* each one swings from its hook: pushed by the mouse, by sliding the rail or by scrolling */
+const swing = (() => {
+  let running = false;
+  const frame = () => {
+    running = false;
+    hung.forEach(h => {
+      h.speed += -h.angle * .022 - h.speed * .045;
+      h.angle = Math.max(-16, Math.min(16, h.angle + h.speed));
+      if(Math.abs(h.speed) + Math.abs(h.angle) < .03) h.angle = h.speed = 0;
+      else running = true;
+      h.svg.style.rotate = h.angle.toFixed(2) + 'deg';
+    });
+    if(running) requestAnimationFrame(frame);
+  };
+  return (h, push) => {
+    if(calm) return;
+    h.speed = Math.max(-2.2, Math.min(2.2, h.speed + push));
+    if(!running){ running = true; requestAnimationFrame(frame); }
+  };
+})();
+railEl.addEventListener('pointermove', e => {
+  if(e.pointerType !== 'mouse') return;
+  const h = hung.find(x => x.li.contains(e.target));
+  if(h) swing(h, e.movementX * -.028);
+}, {passive:true});
+let railX = 0, pageY = scrollY;
+railEl.addEventListener('scroll', () => {
+  const d = railEl.scrollLeft - railX; railX = railEl.scrollLeft;
+  hung.forEach(h => swing(h, d * .02));
+}, {passive:true});
+addEventListener('scroll', () => {
+  const d = scrollY - pageY; pageY = scrollY;
+  if(scrollY < 700) hung.forEach((h, i) => swing(h, d * .004 * (i % 2 ? 1 : -1)));
+}, {passive:true});
+if(!calm){
+  railEl.classList.add('arrive');                         // slides in along the bar, then settles
+  hung.forEach((h, i) => setTimeout(() => swing(h, -1.7), 380 + i * 55));
+}
+
+/* show everything in one colour, and say what really comes in it */
+const dyeEl = $('#dye'), say = $('#dyeSay');
+dyeEl.innerHTML = `<button type="button" class="sw mixed on" data-c="" aria-label="All colours" aria-pressed="true"></button>`
+  + ALL_COLORS.map(k => `<button type="button" class="sw" data-c="${k}" style="background:${PALETTE[k][1]}" title="${PALETTE[k][0]}" aria-label="${PALETTE[k][0]}" aria-pressed="false"></button>`).join('');
+function dye(key){
+  dyeEl.querySelectorAll('.sw').forEach(b => { const on = b.dataset.c === key; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const have = PRODUCTS.filter(p => p.colors.some(c => c.key === key));
+  hung.forEach((h, i) => setTimeout(() => {
+    h.svg.style.setProperty('--c', key ? PALETTE[key][1] : h.hex);
+    h.li.classList.toggle('none', !!key && !have.some(p => p.c === h.id));
+    swing(h, i % 2 ? .7 : -.7);
+  }, calm ? 0 : i * 45));
+  say.innerHTML = key
+    ? `<a class="link" href="shop.html?colors=${key}">See the ${styles(have.length)} in ${PALETTE[key][0]}</a>`
+    : 'Tap a colour to see what we have in it.';
+}
+dyeEl.onclick = e => { const b = e.target.closest('.sw'); if(b) dye(b.dataset.c); };
+say.textContent = 'Tap a colour to see what we have in it.';
+
+/* ---------- Styles ---------- */
+$('#seeAll').textContent = `See all ${styles(PRODUCTS.length)}`;
+$('#grid').innerHTML = CATS.map(c => PRODUCTS.find(p => p.c === c.id))
+  .sort((a, b) => (b.c === 'jacket') - (a.c === 'jacket')).map(cardHTML).join('');
+const seenHere = recent.list().slice(0, 6);
+if(seenHere.length){ $('#seen').hidden = false; $('#seenRow').innerHTML = seenHere.map(cardHTML).join(''); }
+
+/* ---------- The sample message is made by the same code that writes the real one ---------- */
+(function(){
+  const items = [{slug: 'oversized-baggy-tee', picks: {bk: {M: 10, L: 10}}}, {slug: 'zipper-hoodie', picks: {nv: {L: 6, XL: 4}}}];
+  const text = listMessage(items).split('\n').filter(l => !l.startsWith('http') && !l.startsWith('All photos'));
+  $('#sample').innerHTML = `<img src="${U(bySlug(items[0].slug).img, 600)}" alt="" loading="lazy" width="600" height="750">` + esc(text.join('\n').trim());
+})();
+
+/* ---------- Wholesale ---------- */
+const PILE = ['bk', 'iv', 'ol', 'nv', 'mr', 'sk', 'gy', 'pl', 'sn', 'rd'];
+$('#piles').innerHTML = SLABS.map((s, n) => `<div class="pile">
+  <div class="cloth" aria-hidden="true">${Array.from({length: [2, 4, 7, 10][n]}, (_, i) => `<i style="background:${PALETTE[PILE[i]][1]}"></i>`).join('')}</div>
+  <b class="big">${s.label}</b><div><b>${s.name}</b><p>${['Mix styles and sizes.', 'Tell us the size split you want.', 'Ask us about your own colours.', 'Ask us about your own label and packaging.'][n]}</p></div></div>`).join('');
+
+$('#enqCat').innerHTML = '<option value="">Choose a category</option>' + CATS.map(c => `<option value="${c.name}">${c.name}</option>`).join('')
+  + '<option value="Mixed lot">Mixed lot</option>';
+function sendEnq(e){
+  e.preventDefault();
+  const v = id => (document.getElementById(id).value || '').trim();
+  waSend([
+    'Wholesale enquiry for Sangam Unique Collection',
+    '',
+    `Name: ${v('hName')}`,
+    v('hShop') && `Business: ${v('hShop')}`,
+    `WhatsApp: ${v('hPhone')}`,
+    `City: ${v('hCity')}`,
+    `Interested in: ${v('enqCat')}`,
+    `Approx. quantity: ${v('hQty')}`,
+    v('hMsg') && `\nMessage: ${v('hMsg')}`
+  ].filter((l, i) => l || i === 1).join('\n'));
+  const ok = $('#enqOk');
+  ok.textContent = 'WhatsApp opened with your enquiry. Press send there. If nothing opened, message us on +91 98391 34898.';
+  ok.classList.add('show');
+  return false;
+}
+</script>
+</body>
+</html>

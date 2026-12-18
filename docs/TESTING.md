@@ -3,12 +3,10 @@
 Run this after every change, before committing:
 
 ```bash
-./build.sh
-python check.py
+python tools/build.py
 ```
 
-`check.py` finds broken links, missing files, repeated ids and files that were
-not rebuilt. It cannot see layout or clicks, so also check by hand, at phone
+It builds the site, then finds broken links, missing files and repeated ids. It cannot see layout or clicks, so also check by hand, at phone
 width and on a computer:
 
 - [ ] Menu opens and closes

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Made by tools/build.py from the product list
+Sitemap: {{SITE_URL}}/sitemap.xml

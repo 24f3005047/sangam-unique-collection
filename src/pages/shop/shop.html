@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{layout/head.html}}
+<title>All styles | Sangam Unique Collection</title>
+<meta name="description" content="Browse all 38 styles we stock - t-shirts, shirts, hoodies, sweatshirts, jackets, lowers, cargos and shorts. Filter by category, size and colour, then enquire on WhatsApp.">
+<link rel="canonical" href="{{SITE_URL}}/shop.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sangam Unique Collection">
+<meta property="og:title" content="All styles | Sangam Unique Collection">
+<meta property="og:description" content="Browse all 38 styles we stock - t-shirts, shirts, hoodies, sweatshirts, jackets, lowers, cargos and shorts. Filter by category, size and colour, then enquire on WhatsApp.">
+<meta property="og:url" content="{{SITE_URL}}/shop.html">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="{{SITE_URL}}/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sangam Unique Collection, clothing supplier, Lucknow">
+<meta name="twitter:image" content="{{SITE_URL}}/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="All styles | Sangam Unique Collection">
+<meta name="twitter:description" content="Browse all 38 styles we stock - t-shirts, shirts, hoodies, sweatshirts, jackets, lowers, cargos and shorts. Filter by category, size and colour, then enquire on WhatsApp.">
+<style>
+{{shop.css}}
+</style>
+</head>
+<body>
+{{layout/header.html}}
+
+  <main id="main">
+
+  <!-- ======= HEAD ======= -->
+  <div class="head">
+    <div class="crumb"><a href="index.html">Home</a><i>/</i><b id="crumbNow">All styles</b></div>
+    <h1 id="pageTitle">All styles</h1>
+    <p class="lead" id="pageSub">Every style we stock. The rate depends on how many you take, so choose your sizes and ask us on WhatsApp.</p>
+    <div class="chips cats" id="rail" data-glide role="group" aria-label="Categories"></div>
+  </div>
+
+  <!-- ======= BODY ======= -->
+  <div class="body">
+
+    <!-- sidebar -->
+    <aside id="sidebar"></aside>
+
+    <!-- results -->
+    <section class="results">
+      <div class="toolbar">
+        <button class="filterbtn" type="button" onclick="openFilters()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+          Filters <em id="fcount2" style="display:none">0</em>
+        </button>
+        <span class="tb-count" id="count" role="status"></span>
+        <div class="searchx" id="searchx" role="search">
+          <div class="sx-in">
+            <button type="button" aria-label="Search styles" aria-expanded="false" aria-controls="q">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.7-4.7"/></svg></button>
+            <input id="q" type="search" placeholder="Hoodie, linen, cargo…" aria-label="Search styles" autocomplete="off" enterkeyhint="search">
+          </div>
+        </div>
+        <select class="sortsel" id="sort" aria-label="Sort styles">
+          <option value="mix">Mixed</option>
+          <option value="az">Name A to Z</option>
+        </select>
+        <div class="viewtog" id="viewtog" data-glide role="group" aria-label="View">
+          <button class="on" data-v="grid" aria-label="Grid view">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </button>
+          <button data-v="list" aria-label="List view">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="pills" id="pills"></div>
+      <div class="grid" id="grid"></div>
+      <div class="pager" id="pager"></div>
+    </section>
+  </div>
+
+  <!-- ======= BANNER ======= -->
+  <div class="banner">
+    <div>
+      <h2>Can't find your style?</h2>
+      <p>Send us a photo on WhatsApp with the quantity you need, and we'll tell you if we can get it.</p>
+    </div>
+    <a class="btn" href="https://wa.me/{{WA_NUMBER}}?text=Hello%20Sangam%20Unique%20Collection%2C%20I%20am%20looking%20for%20this%20style%3A" target="_blank" rel="noopener">Send a photo</a>
+  </div>
+
+  </main>
+
+{{layout/footer.html}}
+<!-- ======= OVERLAYS ======= -->
+<div class="scrim" id="scrim" onclick="closeFilters()"></div>
+
+<aside class="fdrawer" id="fdrawer" role="dialog" aria-modal="true" aria-label="Filters" inert>
+  <div class="d-head"><b>Filters</b>
+    <button class="icon-btn" onclick="closeFilters()" aria-label="Close filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="fd-body" id="fdBody"></div>
+  <div class="fd-foot"><button class="btn" onclick="closeFilters()"><span id="fdCount">Show styles</span></button></div>
+</aside>
+<script>
+{{shop.js}}
+</script>
+</body>
+</html>

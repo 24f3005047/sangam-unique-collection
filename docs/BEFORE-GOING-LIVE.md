@@ -14,20 +14,20 @@ The owner's name, city, start year, phone and email are already real.
 
 ## 2. Right after the first deployment
 
-- [ ] Put the address Vercel gives you in `SITE_URL` in `_shared/site.js`. Until
+- [ ] Put the address Vercel gives you in `SITE_URL` in `src/data/business.js`. Until
       then, Google and the link previews of the main pages point to
       `www.sangamuniquecollection.com`, which is only a placeholder
-- [ ] Run `./build.sh` and `python check.py`, commit and push again
+- [ ] Run `python tools/build.py`, commit and push again
 - [ ] Do the phone checks at the end of [DEPLOYMENT.md](DEPLOYMENT.md)
 
 ## 3. Replace the samples
 
 - [ ] Product list: names, fabrics, colours, minimums. All 38 styles are samples
-      (`RAW` in `_shared/catalog.js`)
+      (`RAW` in `src/data/catalog.js`)
 - [ ] Product photos, at least one per style. All are stock photos, and some show
-      other brands' prints (`PHOTOS` in `_shared/catalog.js`, JPG files under
-      200 KB in `photos/`)
-- [ ] Sold-out styles or sizes, if any (`SOLD_OUT` in `_shared/catalog.js`)
+      other brands' prints (`PHOTOS` in `src/data/catalog.js`, JPG files under
+      200 KB in `src/static/photos/`)
+- [ ] Sold-out styles or sizes, if any (`SOLD_OUT` in `src/data/catalog.js`)
 
 ## 4. Owner to confirm, or the line must be changed
 

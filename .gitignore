@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+
+# Vercel command line tool
+.vercel
+
+# Personal editor and system files
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

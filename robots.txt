@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# Made by build.sh from the product list
-Sitemap: https://www.sangamuniquecollection.com/sitemap.xml

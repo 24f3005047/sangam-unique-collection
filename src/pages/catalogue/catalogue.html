@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{layout/head.html}}
+<title>Catalogue | Sangam Unique Collection</title>
+<meta name="description" content="The whole Sangam Unique Collection range on printable pages: fabric, colours, sizes and bulk minimum for every style. Save it as a PDF or print it.">
+<link rel="canonical" href="{{SITE_URL}}/catalogue.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sangam Unique Collection">
+<meta property="og:title" content="Catalogue | Sangam Unique Collection">
+<meta property="og:description" content="The whole Sangam Unique Collection range on printable pages: fabric, colours, sizes and bulk minimum for every style. Save it as a PDF or print it.">
+<meta property="og:url" content="{{SITE_URL}}/catalogue.html">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="{{SITE_URL}}/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sangam Unique Collection, clothing from Lucknow">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+{{catalogue.css}}
+</style>
+</head>
+<body>
+{{layout/header.html}}
+
+  <main id="main">
+  <div class="head">
+    <div class="crumb"><a href="index.html">Home</a><i>/</i><b>Catalogue</b></div>
+    <h1>Catalogue</h1>
+    <p class="lead">Every style with its fabric, colours, sizes and bulk minimum. Choose the categories you want, then save it as a PDF to print or forward.</p>
+  </div>
+  <div class="pickbar">
+    <div class="chips" id="cats" role="group" aria-label="Categories to include"></div>
+    <button type="button" class="btn" onclick="print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Save as PDF or print</button>
+  </div>
+  <div class="book">
+    <div class="cover"><div class="logo" data-notr>Sangam<small>Unique Collection</small></div>
+      <p data-notr>Nishatganj, Lucknow<br>WhatsApp and phone: {{PHONE}}<br><span id="made"></span></p></div>
+    <div id="book"></div>
+  </div>
+  </main>
+
+{{layout/footer.html}}
+<script>
+{{catalogue.js}}
+</script>
+</body>
+</html>

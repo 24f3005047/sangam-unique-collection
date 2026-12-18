@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{layout/head.html}}
+<title>Sangam Unique Collection | Wholesale &amp; Retail Clothing</title>
+<meta name="description" content="Sangam Unique Collection, Nishatganj, Lucknow. We supply lowers, sweatshirts, shirts, t-shirts, hoodies, jackets, cargos and shorts to shops, distributors and wholesalers across India. See the range and message us for rates.">
+<link rel="canonical" href="{{SITE_URL}}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sangam Unique Collection">
+<meta property="og:title" content="Sangam Unique Collection | Wholesale & Retail Clothing">
+<meta property="og:description" content="Sangam Unique Collection, Nishatganj, Lucknow. We supply lowers, sweatshirts, shirts, t-shirts, hoodies, jackets, cargos and shorts to shops, distributors and wholesalers across India. See the range and message us for rates.">
+<meta property="og:url" content="{{SITE_URL}}/">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="{{SITE_URL}}/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sangam Unique Collection, clothing supplier, Lucknow">
+<meta name="twitter:image" content="{{SITE_URL}}/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sangam Unique Collection | Wholesale & Retail Clothing">
+<meta name="twitter:description" content="Sangam Unique Collection, Nishatganj, Lucknow. We supply lowers, sweatshirts, shirts, t-shirts, hoodies, jackets, cargos and shorts to shops, distributors and wholesalers across India. See the range and message us for rates.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ClothingStore",
+  "@id": "{{SITE_URL}}/#business",
+  "name": "Sangam Unique Collection",
+  "description": "Clothing supplier in Lucknow. We source from garment factories and supply shops, distributors and wholesalers across India.",
+  "url": "{{SITE_URL}}/",
+  "telephone": "+{{WA_NUMBER}}",
+  "foundingDate": "2021",
+  "founder": { "@type": "Person", "name": "Manoj Verma" },
+  "priceRange": "Quoted per order",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Nishatganj",
+    "addressLocality": "Lucknow",
+    "addressRegion": "Uttar Pradesh",
+    "addressCountry": "IN"
+  },
+  "areaServed": "IN",
+  "makesOffer": {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "ProductCollection",
+      "name": "Lowers, sweatshirts, shirts, t-shirts, hoodies, jackets, cargos, shorts and baggy tees"
+    }
+  }
+}
+</script>
+<style>
+{{index.css}}
+</style>
+</head>
+<body>
+{{layout/header.html}}
+
+  <main id="main">
+
+  <!-- ===================== HERO: the rail ===================== -->
+  <div class="hero">
+    <div class="hero-top">
+      <h1>Pick the clothes.<br>Ask the rate.</h1>
+      <div>
+        <p class="lead">T-shirts to jackets, one piece or a full lot. Choose styles and sizes here, and Manoj Verma in Lucknow sends you the rate on WhatsApp.</p>
+        <div class="btns">
+          <a class="btn" href="shop.html" id="seeAll">See all styles</a>
+          <a class="btn ghost" href="#how">How it works</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="rail" id="rail" aria-label="Categories">
+      <ul>
+        <li><a href="shop.html?cats=tshirt">T-Shirts</a></li>
+        <li><a href="shop.html?cats=jacket">Jackets</a></li>
+        <li><a href="shop.html?cats=lower">Lowers</a></li>
+        <li><a href="shop.html?cats=shirt">Shirts</a></li>
+        <li><a href="shop.html?cats=hoodie">Hoodies</a></li>
+        <li><a href="shop.html?cats=cargo">Cargos</a></li>
+        <li><a href="shop.html?cats=baggy">Baggy T-Shirts</a></li>
+        <li><a href="shop.html?cats=sweatshirt">Sweatshirts</a></li>
+        <li><a href="shop.html?cats=short">Shorts</a></li>
+      </ul>
+    </nav>
+
+    <div class="dye">
+      <div class="dye-row" id="dye" role="group" aria-label="Show the rail in one colour"></div>
+      <p id="dyeSay" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- ===================== STYLES ===================== -->
+  <section id="shop">
+    <div class="sec-head side">
+      <h2>One from every category</h2>
+      <a class="btn ghost" href="shop.html">Open the shop</a>
+    </div>
+    <div class="grid mix" id="grid"></div>
+  </section>
+
+  <section id="seen" hidden>
+    <div class="sec-head"><h2>You looked at</h2></div>
+    <div class="row" id="seenRow"></div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="tint" id="how">
+    <div class="two how">
+      <div>
+        <h2>Your list becomes a WhatsApp message</h2>
+        <ol class="steps">
+          <li><div><b>Choose colours and sizes</b><p>Open any style and say how many of each size you want. One piece is fine.</p></div></li>
+          <li><div><b>Add more styles</b><p>Put everything on one list, so you ask once and not ten times.</p></div></li>
+          <li><div><b>Press send</b><p>WhatsApp opens with the message written, photos linked. We reply with the rate and what is in stock.</p></div></li>
+        </ol>
+        <a class="btn" href="shop.html">Start a list</a>
+      </div>
+      <div class="chat" aria-label="Example of the message we receive" role="img">
+        <div class="chat-top"><span>S</span><b data-notr>Sangam Unique Collection</b></div>
+        <div class="bubble" id="sample" data-notr></div>
+        <div class="typing"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHOLESALE ===================== -->
+  <section id="wholesale">
+    <div class="two">
+      <div>
+        <h2>The bigger the pile, the better the rate</h2>
+        <p class="lead" style="margin:18px 0 30px">Slabs count every piece on the order, so mix styles, sizes and colours to reach the next one. GST and freight are extra.</p>
+        <div class="piles" id="piles"></div>
+      </div>
+
+      <form class="form" id="enq" onsubmit="return sendEnq(event)">
+        <h3>Get a wholesale rate list</h3>
+        <p class="note">Fill this in and it opens WhatsApp with your enquiry written out, ready to send.</p>
+        <div class="row2">
+          <div class="field"><label for="hName">Your name *</label>
+            <input id="hName" maxlength="50" name="name" required autocomplete="name" placeholder="Om Sharma"></div>
+          <div class="field"><label for="hShop">Business or shop</label>
+            <input id="hShop" maxlength="60" name="organization" autocomplete="organization" placeholder="Sharma Garments"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="hPhone">WhatsApp number *</label>
+            <input id="hPhone" name="tel" required type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210"></div>
+          <div class="field"><label for="hCity">City *</label>
+            <input id="hCity" required maxlength="50" name="city" autocomplete="address-level2" placeholder="Kanpur"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="enqCat">Interested in *</label>
+            <select id="enqCat" required></select></div>
+          <div class="field"><label for="hQty">Approx. quantity *</label>
+            <select id="hQty" required>
+              <option value="">Choose quantity</option><option>1–19 pcs (retail)</option>
+              <option>20–49 pcs</option><option>50–149 pcs</option>
+              <option>150–499 pcs</option><option>500+ pcs</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="hMsg">Message</label>
+          <textarea id="hMsg" maxlength="500" placeholder="Sizes, colours, fabric or anything else you need"></textarea></div>
+        <button class="btn hold" type="submit"><span class="hold-t">Hold to send</span></button>
+        <p class="privacy">This website does not save what you type here. It only writes the WhatsApp message that you send to us.</p>
+        <div class="ok" id="enqOk" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== WHY US ===================== -->
+  <section class="tint">
+    <div class="points">
+      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5V10l5 3v-3l5 3v-3l5 3V4h3v16.5ZM7 17h2M12 17h2M17 17h1"/></svg>
+        <b>Bought from the makers</b><p>We buy direct from the units that sew these clothes, so there is one margin and not three.</p></div>
+      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 12 3.5 20.5 8v8.5L12 21l-8.5-4.5ZM3.5 8l8.5 4.5L20.5 8M12 12.5V21M7.7 5.8l8.5 4.5"/></svg>
+        <b>Bulk from 20 pieces</b><p>Mix sizes and colours inside the lot. Retail orders can be smaller.</p></div>
+      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6h11v10.5h-11ZM13.5 10h4l3.5 3.5v3h-7.5M6.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+        <b>Sent anywhere in India</b><p>Courier for small orders, transport for big lots. Freight is told to you first.</p></div>
+      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20.5c.5-4 3.5-6 7.5-6s7 2 7.5 6"/></svg>
+        <b>You talk to the owner</b><p>Manoj Verma answers you directly. If something is wrong with an order, send photos on WhatsApp.</p></div>
+    </div>
+  </section>
+
+  <div class="banner" style="margin-top:clamp(40px,5vw,72px)">
+    <div><h2>Take the range with you</h2><p>Every style with its fabric, colours, sizes and minimum, on pages you can save as a PDF, print or forward.</p></div>
+    <a class="btn" href="catalogue.html">Open the catalogue</a>
+  </div>
+
+  </main>
+
+{{layout/footer.html}}
+<script>
+{{index.js}}
+</script>
+</body>
+</html>
