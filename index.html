@@ -681,32 +681,33 @@ dialog[open]{animation:rise .24s cubic-bezier(.2,.8,.3,1)}
         <p class="note">Fill this in and it opens WhatsApp with your enquiry written out, ready to send.</p>
         <div class="row2">
           <div class="field"><label for="hName">Your name *</label>
-            <input id="hName" name="name" required autocomplete="name" placeholder="Om Sharma"></div>
+            <input id="hName" maxlength="50" name="name" required autocomplete="name" placeholder="Om Sharma"></div>
           <div class="field"><label for="hShop">Business / shop</label>
-            <input id="hShop" name="organization" autocomplete="organization" placeholder="Sharma Garments"></div>
+            <input id="hShop" maxlength="60" name="organization" autocomplete="organization" placeholder="Sharma Garments"></div>
         </div>
         <div class="row2">
           <div class="field"><label for="hPhone">WhatsApp number *</label>
             <input id="hPhone" name="tel" required type="tel" inputmode="tel" autocomplete="tel"
                    placeholder="+91 98765 43210"></div>
-          <div class="field"><label for="hCity">City</label>
-            <input id="hCity" name="city" autocomplete="address-level2" placeholder="Surat"></div>
+          <div class="field"><label for="hCity">City *</label>
+            <input id="hCity" required maxlength="50" name="city" autocomplete="address-level2" placeholder="Surat"></div>
         </div>
         <div class="row2">
           <div class="field">
-            <label for="enqCat">Interested in</label>
-            <select id="enqCat"></select>
+            <label for="enqCat">Interested in *</label>
+            <select id="enqCat" required></select>
           </div>
           <div class="field">
-            <label for="hQty">Approx. quantity</label>
-            <select id="hQty">
+            <label for="hQty">Approx. quantity *</label>
+            <select id="hQty" required>
+              <option value="">Choose quantity</option><option>1–19 pcs (retail)</option>
               <option>20–49 pcs</option><option>50–149 pcs</option>
               <option>150–499 pcs</option><option>500+ pcs</option>
             </select>
           </div>
         </div>
         <div class="field"><label for="hMsg">Message</label>
-          <textarea id="hMsg" placeholder="Sizes, colours, fabric or any customisation you need…"></textarea></div>
+          <textarea id="hMsg" maxlength="500" placeholder="Sizes, colours, fabric or any customisation you need…"></textarea></div>
         <button class="btn" type="submit">Send enquiry
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
@@ -996,17 +997,30 @@ function fieldProblem(kind, raw){
   if(kind === 'gstin'){
     return /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/i.test(v) ? '' : 'A GSTIN has 15 characters, like 09ABCDE1234F1Z5. Or leave it empty.';
   }
+  if(kind === 'organization'){
+    return (v.match(/\p{L}/gu) || []).length >= 2 ? '' : 'Please enter the shop name in words, or leave it empty.';
+  }
+  if(kind === 'email'){
+    return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) ? '' : 'Please enter a full email address, or leave it empty.';
+  }
+  if(kind === 'message'){
+    const letters = (v.match(/\p{L}/gu) || []).map(c => c.toLowerCase());
+    return new Set(letters).size >= 3 ? '' : 'Please write your message in words.';
+  }
   return '';
 }
 (function(){
-  const fields = document.querySelectorAll('form input[autocomplete="name"], form input[autocomplete="tel"], form input[autocomplete="address-level2"], #eGst');
+  const fields = document.querySelectorAll('form input[autocomplete="name"], form input[autocomplete="organization"], form input[autocomplete="tel"], form input[autocomplete="email"], form input[autocomplete="address-level2"], form textarea, #eGst');
   fields.forEach(el => {
-    const kind = el.id === 'eGst' ? 'gstin' : el.getAttribute('autocomplete');
+    const kind = el.id === 'eGst' ? 'gstin' : el.tagName === 'TEXTAREA' ? 'message' : el.getAttribute('autocomplete');
     const check = () => el.setCustomValidity(fieldProblem(kind, el.value));
     el.addEventListener('input', check);
     el.addEventListener('change', check);
     check();
   });
+  /* the "opening WhatsApp" note belongs to what was sent, not to later edits */
+  document.querySelectorAll('form .ok').forEach(ok =>
+    ok.closest('form').addEventListener('input', () => ok.classList.remove('show')));
 })();
 /*</shared:site.js>*/
 /*<shared:enquiry.js>*/
@@ -1182,7 +1196,8 @@ chipsEl.onclick = e => {
 
 // enquiry category dropdown mirrors the same list
 document.getElementById('enqCat').innerHTML =
-  CATS.map(c => `<option>${c.name}</option>`).join('')
+  '<option value="">Choose a category</option>'
+  + CATS.map(c => `<option>${c.name}</option>`).join('')
   + '<option>Mixed lot / everything</option>';
 
 /* ============================================================
@@ -1286,7 +1301,6 @@ function sendEnq(e){
   const ok = document.getElementById('enqOk');
   ok.innerHTML = 'Opening WhatsApp with your enquiry ready to send. If nothing opened, message us on <b>+91-9839134898</b> or tap the green button at the bottom right.';
   ok.classList.add('show');
-  e.target.querySelector('.btn[type=submit]').textContent = 'Sent to WhatsApp ✓';
   return false;
 }
 

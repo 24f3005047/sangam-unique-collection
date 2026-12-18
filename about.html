@@ -504,16 +504,16 @@ dialog[open]{animation:rise .24s cubic-bezier(.2,.8,.3,1)}
         </div>
 
         <div class="row2">
-          <div class="field"><label for="cName">Your name *</label><input id="cName" autocomplete="name" required placeholder="Om Sharma"></div>
+          <div class="field"><label for="cName">Your name *</label><input id="cName" maxlength="50" autocomplete="name" required placeholder="Om Sharma"></div>
           <div class="field"><label for="cPhone">Phone / WhatsApp *</label>
             <input id="cPhone" autocomplete="tel" required type="tel" inputmode="tel" placeholder="+91 98765 43210"></div>
         </div>
         <div class="row2">
           <div class="field"><label for="cEmail">Email</label><input id="cEmail" autocomplete="email" type="email" placeholder="you@example.com"></div>
-          <div class="field"><label for="cCity">City</label><input id="cCity" autocomplete="address-level2" placeholder="Surat"></div>
+          <div class="field"><label for="cCity">City *</label><input id="cCity" required maxlength="50" autocomplete="address-level2" placeholder="Surat"></div>
         </div>
         <div class="field"><label for="cMsg">Message *</label>
-          <textarea id="cMsg" required aria-describedby="cErr" placeholder="Tell us what you need…"></textarea>
+          <textarea id="cMsg" maxlength="500" required aria-describedby="cErr" placeholder="Tell us what you need…"></textarea>
           <div class="err" id="cErr" role="alert">Please add a few more details — at least 10 characters.</div></div>
 
         <button class="btn" type="submit">Send on WhatsApp
@@ -788,17 +788,30 @@ function fieldProblem(kind, raw){
   if(kind === 'gstin'){
     return /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/i.test(v) ? '' : 'A GSTIN has 15 characters, like 09ABCDE1234F1Z5. Or leave it empty.';
   }
+  if(kind === 'organization'){
+    return (v.match(/\p{L}/gu) || []).length >= 2 ? '' : 'Please enter the shop name in words, or leave it empty.';
+  }
+  if(kind === 'email'){
+    return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) ? '' : 'Please enter a full email address, or leave it empty.';
+  }
+  if(kind === 'message'){
+    const letters = (v.match(/\p{L}/gu) || []).map(c => c.toLowerCase());
+    return new Set(letters).size >= 3 ? '' : 'Please write your message in words.';
+  }
   return '';
 }
 (function(){
-  const fields = document.querySelectorAll('form input[autocomplete="name"], form input[autocomplete="tel"], form input[autocomplete="address-level2"], #eGst');
+  const fields = document.querySelectorAll('form input[autocomplete="name"], form input[autocomplete="organization"], form input[autocomplete="tel"], form input[autocomplete="email"], form input[autocomplete="address-level2"], form textarea, #eGst');
   fields.forEach(el => {
-    const kind = el.id === 'eGst' ? 'gstin' : el.getAttribute('autocomplete');
+    const kind = el.id === 'eGst' ? 'gstin' : el.tagName === 'TEXTAREA' ? 'message' : el.getAttribute('autocomplete');
     const check = () => el.setCustomValidity(fieldProblem(kind, el.value));
     el.addEventListener('input', check);
     el.addEventListener('change', check);
     check();
   });
+  /* the "opening WhatsApp" note belongs to what was sent, not to later edits */
+  document.querySelectorAll('form .ok').forEach(ok =>
+    ok.closest('form').addEventListener('input', () => ok.classList.remove('show')));
 })();
 /*</shared:site.js>*/
 
@@ -849,7 +862,6 @@ function sendMsg(e){
     <b>Goes to:</b> ${DEPTS[dSel][1]} · <b>Subject:</b> ${DEPTS[dSel][0]}<br>
     If nothing opened, tap the green button at the bottom right or call us directly.`;
   ok.classList.add('show');
-  e.target.querySelector('.btn[type=submit]').textContent = 'Sent to WhatsApp ✓';
   ok.scrollIntoView({behavior:'smooth', block:'center'});
   return false;
 }

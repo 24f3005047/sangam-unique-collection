@@ -789,17 +789,30 @@ function fieldProblem(kind, raw){
   if(kind === 'gstin'){
     return /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/i.test(v) ? '' : 'A GSTIN has 15 characters, like 09ABCDE1234F1Z5. Or leave it empty.';
   }
+  if(kind === 'organization'){
+    return (v.match(/\p{L}/gu) || []).length >= 2 ? '' : 'Please enter the shop name in words, or leave it empty.';
+  }
+  if(kind === 'email'){
+    return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) ? '' : 'Please enter a full email address, or leave it empty.';
+  }
+  if(kind === 'message'){
+    const letters = (v.match(/\p{L}/gu) || []).map(c => c.toLowerCase());
+    return new Set(letters).size >= 3 ? '' : 'Please write your message in words.';
+  }
   return '';
 }
 (function(){
-  const fields = document.querySelectorAll('form input[autocomplete="name"], form input[autocomplete="tel"], form input[autocomplete="address-level2"], #eGst');
+  const fields = document.querySelectorAll('form input[autocomplete="name"], form input[autocomplete="organization"], form input[autocomplete="tel"], form input[autocomplete="email"], form input[autocomplete="address-level2"], form textarea, #eGst');
   fields.forEach(el => {
-    const kind = el.id === 'eGst' ? 'gstin' : el.getAttribute('autocomplete');
+    const kind = el.id === 'eGst' ? 'gstin' : el.tagName === 'TEXTAREA' ? 'message' : el.getAttribute('autocomplete');
     const check = () => el.setCustomValidity(fieldProblem(kind, el.value));
     el.addEventListener('input', check);
     el.addEventListener('change', check);
     check();
   });
+  /* the "opening WhatsApp" note belongs to what was sent, not to later edits */
+  document.querySelectorAll('form .ok').forEach(ok =>
+    ok.closest('form').addEventListener('input', () => ok.classList.remove('show')));
 })();
 /*</shared:site.js>*/
 
