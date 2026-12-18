@@ -4,7 +4,8 @@
    Edit it in _shared/catalog.js and re-run build.sh to sync.
    ============================================================ */
 
-const U = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 700}&q=80`;
+/* an id is an Unsplash placeholder; anything with a "/" is our own file */
+const U = (id, w) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 700}&q=80`;
 
 /* photo pools, one per category ------------------------------------------ */
 const POOL = {
@@ -39,6 +40,14 @@ const PALETTE = {
   tn:['Tan','#8b5e3c'],  mr:['Maroon','#6d2434'], pl:['Plum','#7b3f6d'],
   bg:['Beige','#d9c7ae'], sk:['Sky','#a8c7e0'],   rd:['Rust','#b4552d'],
   mt:['Mint','#a9c9b4'],  ch:['Charcoal','#3a3a3e'], sn:['Sand','#e2d3bd']
+};
+
+/* real photos, one per colour ---------------------------------------------
+   Keyed by product slug, then colour key, everything in quotes:
+     'oversized-baggy-tee': {'ol':'photos/baggy-olive.jpg', 'bk':'photos/baggy-black.jpg'},
+   A style listed here uses these instead of the placeholder pool, and each
+   colour's enquiry link previews its own photo. Run ./build.sh after editing. */
+const PHOTOS = {
 };
 
 /* raw rows --------------------------------------------------------------- */
@@ -105,15 +114,20 @@ const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g
 const PRODUCTS = RAW.map((r, i) => {
   const [n, c, f, moq, pi, tag, pop, newRank, rate, revs, cols] = r;
   const pool = POOL[c];
-  const gallery = [pool[pi], ...pool.filter((_, j) => j !== pi)].slice(0, 4);
+  const slug = slugify(n);
+  const own = PHOTOS[slug] || {};
+  const gallery = Object.values(own).length
+    ? Object.values(own)
+    : [pool[pi], ...pool.filter((_, j) => j !== pi)].slice(0, 4);
   const sizeNames = BOTTOM_CATS.includes(c) ? BOTTOM_SIZES : TOP_SIZES;
   return {
     i,
-    slug: slugify(n),
+    slug,
+    code: 'SUC-' + c.slice(0,3).toUpperCase() + '-' + (1000 + i * 7),
     n, c, f, moq, tag, pop, newRank, rate, revs,
-    img: pool[pi],
+    img: gallery[0],
     gallery,
-    colors: cols.split(',').map(k => ({ key:k, name:PALETTE[k][0], hex:PALETTE[k][1] })),
+    colors: cols.split(',').map(k => ({ key:k, name:PALETTE[k][0], hex:PALETTE[k][1], photo:own[k] || null })),
     // the four slowest-moving styles are fully sold out, so the stock filter has something to do
     sizes: sizeNames.map((s, j) => ({ s, stock: pop <= 63 ? 0 : STOCK_CYCLE[(i + j) % 5] }))
   };

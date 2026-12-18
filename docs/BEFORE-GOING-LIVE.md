@@ -8,6 +8,13 @@ Work down the list. Anything marked **MUST** is not optional.
 
 ---
 
+## Start here (v0.11)
+
+Set the real domain as `SITE_URL` in `_shared/site.js`, run `./build.sh`, and
+after uploading (include the `p/` folder) send yourself one enquiry from a phone
+to check the message and photo preview. The number in the recipes below is the
+old placeholder; the current one is `919839134898`.
+
 ## 0. MUST — The domain, and the social preview image
 
 Added in v0.10, and both are wrong until you change them.

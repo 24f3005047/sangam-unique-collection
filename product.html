@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236d28d9'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='17' font-weight='700' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sangam Unique Collection">
-<meta property="og:title" content="Varsity Bomber Jacket — Sangam Unique Collection">
+<meta property="og:title" content="Style details — Sangam Unique Collection">
 <meta property="og:description" content="Style details from Sangam Unique Collection, Lucknow: fabric, GSM, colourways, size chart and minimum order quantity. Message us on WhatsApp for a rate.">
 <meta property="og:url" content="https://www.sangamuniquecollection.com/product.html">
 <meta property="og:locale" content="en_IN">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Sangam Unique Collection — clothing supplier, Lucknow">
 <meta name="twitter:image" content="https://www.sangamuniquecollection.com/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Varsity Bomber Jacket — Sangam Unique Collection">
+<meta name="twitter:title" content="Style details — Sangam Unique Collection">
 <meta name="twitter:description" content="Style details from Sangam Unique Collection, Lucknow: fabric, GSM, colourways, size chart and minimum order quantity. Message us on WhatsApp for a rate.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,31 +134,10 @@ img.ph{background:linear-gradient(135deg,#efe4ff,#ffe1ec 55%,#ffe9d9);min-height
 .wsnote b{display:block;font-size:12.5px;font-weight:800;margin-bottom:4px;color:var(--violet)}
 .wsnote p{margin:0;font-size:11.5px;line-height:1.6;color:var(--ink-2)}
 
-.swatches{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
-.sw{width:30px;height:30px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px var(--line) inset;transition:.2s}
-.sw.on{border-color:var(--ink);transform:scale(1.08)}
-.sw-name{font-weight:700;color:var(--ink);text-transform:none;letter-spacing:0;font-size:12px;margin-left:6px}
-
 .size-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
 .size-head .label{margin:0}
 .size-head button{font-size:11.5px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.sizes{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-.size{min-width:46px;padding:11px 13px;border-radius:13px;border:1.4px solid var(--line);font-size:13px;font-weight:700;color:var(--ink-2);transition:.2s;position:relative}
-.size:hover:not(.out){border-color:var(--ink-3)}
-.size.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.size.out{color:#c9c6c1;cursor:not-allowed;background:repeating-linear-gradient(135deg,#fff,#fff 5px,#faf9f7 5px,#faf9f7 10px)}
-.stockline{font-size:11.5px;font-weight:700;color:#c2410c;margin-bottom:22px}
-.stockline.ok{color:#1f6b3a}
-
-.qtyrow{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
-.stepper{display:flex;align-items:center;gap:4px;border:1.4px solid var(--line);border-radius:999px;padding:5px}
-.stepper button{width:34px;height:34px;border-radius:50%;font-size:17px;font-weight:700;color:var(--ink-2);transition:.2s;line-height:1}
-.stepper button:hover{background:var(--sand);color:var(--ink)}
-.stepper span{min-width:44px;text-align:center;font-size:14px;font-weight:800}
-.qty-hint{font-size:11.5px;color:var(--ink-3);font-weight:600}
-
-.cta{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:22px}
-.cta .btn{padding:17px 20px}
+.callbtn{width:100%;margin:10px 0 22px}
 
 /* pincode */
 .pin{border:1.4px solid var(--line);border-radius:var(--radius-md);padding:16px 18px;margin-bottom:22px}
@@ -340,7 +319,6 @@ tbody tr:hover{background:var(--sand)}
   .nav-right .icon-btn[title="Search"],.nav-right .icon-btn[title="Wishlist"],.avatar{display:none}
   .logo{font-size:24px}
   .logo small{font-size:7px;letter-spacing:.2em}
-    .cta{grid-template-columns:1fr}
   .perks{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr 1fr;gap:12px}
   .card-body{padding:12px}
@@ -387,6 +365,54 @@ tbody tr:hover{background:var(--sand)}
 .notfound{margin:14px 0 4px;padding:12px 16px;border-radius:14px;background:#fff4e8;
   border:1px solid #f5d5b0;color:#7a4b16;font-size:14px;line-height:1.5}
 .notfound a{color:inherit;font-weight:700;text-decoration:underline}
+/*<shared:site.css>*/
+/* ---------- Phone menu ---------- */
+.menu{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+  box-shadow:0 20px 30px -20px rgba(24,6,52,.35);display:flex;flex-direction:column;padding:6px 18px 12px}
+.menu[hidden]{display:none}
+.menu a{padding:13px 0;font-size:14px;font-weight:700;border-bottom:1px solid var(--line)}
+.menu a:last-child{border-bottom:0}
+.menu a[aria-current]{color:var(--violet)}
+@media (min-width:861px){ .menu{display:none} }
+
+/* the hidden toast must not peek up from the bottom edge on phones */
+.toast:not(.show){visibility:hidden}
+/*</shared:site.css>*/
+/*<shared:enquiry.css>*/
+/* ---------- Rate enquiry ---------- */
+.eq-label{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:11px}
+.eq-cname{font-size:12px;letter-spacing:0;text-transform:none;color:var(--ink);margin-left:6px}
+.eq-colours{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.eq-colours button{width:32px;height:32px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px #d6d2cb inset}
+.eq-colours button.on{border-color:var(--ink);transform:scale(1.1)}
+.eq-sizes{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.eq-size{display:flex;align-items:center;gap:6px}
+.eq-size span{flex:1;min-width:0;font-size:13px}
+.eq-size small{display:block;font-size:10.5px;font-weight:600;color:#c2410c}
+.eq-size button{width:36px;height:36px;border-radius:50%;background:var(--sand);font-size:17px;font-weight:700;line-height:1}
+.eq-size input{width:66px;height:36px;text-align:center;font-family:inherit;font-size:14px;font-weight:800;color:var(--ink);
+  border:1.4px solid var(--line);border-radius:11px;background:#fff;-moz-appearance:textfield}
+.eq-size input::-webkit-inner-spin-button{-webkit-appearance:none}
+.eq-summary{font-size:12.5px;line-height:1.7;margin-bottom:12px}
+.eq-summary:empty{display:none}
+.eq-total{font-weight:800}
+.eq-summary small{display:block;color:var(--ink-3);font-weight:600}
+.eq-error{margin:0 0 10px;font-size:12px;font-weight:700;color:#b1442a}
+.eq-send{width:100%;padding:16px 20px;border-radius:999px;background:#137a3f;color:#fff;font-size:14px;font-weight:800}
+.eq-send:hover{background:#0f6433}
+.eq-note{margin:8px 0 0;font-size:11.5px;color:var(--ink-3);text-align:center}
+.eq-box{width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+  padding:0;border:0;border-radius:var(--radius-md);color:var(--ink);overflow:auto}
+.eq-box::backdrop{background:rgba(12,4,26,.6)}
+.eq-inner{padding:20px}
+.eq-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px}
+.eq-head img{width:64px;height:78px;border-radius:11px;object-fit:cover;background:var(--sand)}
+.eq-head div{flex:1;min-width:0}
+.eq-head b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.eq-head small{display:block;font-size:11.5px;color:var(--ink-3);margin:2px 0 6px}
+.eq-head a{font-size:12px;font-weight:700;text-decoration:underline}
+.eq-x{font-size:24px;line-height:1;padding:0 4px}
+/*</shared:enquiry.css>*/
 </style>
 </head>
 <body>
@@ -406,7 +432,7 @@ tbody tr:hover{background:var(--sand)}
       <a class="nav-cta" href="wholesale.html#enquire">
         <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1016 3zm0 2.4A10.6 10.6 0 115.4 16c0-2 .6-3.9 1.6-5.5l.3-.5-1 3.7 3.8-1 .5.3c1.6 1 3.5 1.5 5.4 1.5A10.6 10.6 0 0116 5.4z"/></svg>
         <span>Enquire</span></a>
-      <button class="icon-btn burger" aria-label="Menu" onclick="location.href='shop.html'">
+      <button class="icon-btn burger" aria-label="Menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </header>
@@ -429,11 +455,9 @@ tbody tr:hover{background:var(--sand)}
 
     <!-- main image -->
     <div class="stage" onclick="openLb()">
-      <span class="badge-off" id="badgeOff">50% OFF</span>
+      <span class="badge-off" id="badgeOff">MADE IN LUDHIANA</span>
       <div class="stage-tools" onclick="event.stopPropagation()">
-        <button id="wishBtn" onclick="this.classList.toggle('on');toast(this.classList.contains('on')?'Added to wishlist':'Removed from wishlist')" title="Wishlist">
-          <svg viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 00-7.1 0L12 7.3l-1.7-1.7a5 5 0 10-7.1 7.1L12 21.5l8.8-8.8a5 5 0 000-7.1z"/></svg></button>
-        <button onclick="toast('Link copied to clipboard')" title="Share">
+        <button onclick="shareLink(siteUrl('p/' + PRODUCT.slug + '.html'), PRODUCT.name)" title="Share" aria-label="Share this style">
           <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
         <button onclick="openLb()" title="Zoom">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></button>
@@ -464,32 +488,12 @@ tbody tr:hover{background:var(--sand)}
         <p><span id="wsMoq">Minimum order 20 pieces per style for wholesale.</span> Mixed sizes and colours allowed within the same lot. GST and freight extra. Larger the lot, better the rate — tell us your quantity for an exact quotation.</p>
       </div>
 
-      <div class="label">Colour<span class="sw-name" id="cName">Black</span></div>
-      <div class="swatches" id="swatches" role="group" aria-label="Choose a colour"></div>
-
       <div class="size-head">
-        <div class="label">Select size</div>
+        <div class="label">Your enquiry</div>
         <button onclick="openModal()">Size guide</button>
       </div>
-      <div class="sizes" id="sizes"></div>
-      <div class="stockline" id="stockline">Only 6 left in size M</div>
-
-      <div class="qtyrow">
-        <div class="stepper">
-          <button onclick="stepQty(-1)">−</button>
-          <span id="qty">1</span>
-          <button onclick="stepQty(1)">+</button>
-        </div>
-        <span class="qty-hint" id="qtyHint">Pieces you need — we will quote for this quantity</span>
-      </div>
-
-      <div class="cta">
-        <button class="btn" onclick="enquire()">
-          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-12.4 7.4L3 21l2.2-5.4A8.4 8.4 0 1121 11.5z"/></svg>
-          <span id="addLabel">Enquire on WhatsApp</span>
-        </button>
-        <a class="btn ghost" id="buyBtn" href="tel:+919839134898">Call us</a>
-      </div>
+      <div id="enquiry"></div>
+      <a class="btn ghost callbtn" href="tel:+919839134898">Call us</a>
 
       <div class="pin">
         <b>Check delivery</b>
@@ -601,9 +605,9 @@ tbody tr:hover{background:var(--sand)}
         <p class="about">Clothing supplier for shops, distributors and wholesalers. Lowers, sweatshirts, shirts, t-shirts, hoodies, jackets, cargos, shorts and baggy tees — sourced from Indian factories, supplied anywhere in India.</p>
       </div>
       <div><h5>Shop</h5><ul>
-        <li><a href="index.html#shop">T-Shirts</a></li><li><a href="index.html#shop">Hoodies</a></li>
-        <li><a href="index.html#shop">Jackets</a></li><li><a href="index.html#shop">Cargos</a></li>
-        <li><a href="index.html#shop">Shorts</a></li></ul></div>
+        <li><a href="shop.html#tshirt">T-Shirts</a></li><li><a href="shop.html#hoodie">Hoodies</a></li>
+        <li><a href="shop.html#jacket">Jackets</a></li><li><a href="shop.html#cargo">Cargos</a></li>
+        <li><a href="shop.html#short">Shorts</a></li></ul></div>
       <div><h5>Company</h5><ul>
         <li><a href="wholesale.html">Wholesale</a></li><li><a href="size-guide.html">Size guide</a></li>
         <li><a href="about.html#contact">Store locator</a></li></ul></div>
@@ -634,7 +638,7 @@ tbody tr:hover{background:var(--sand)}
       <thead><tr id="sizeHead"></tr></thead>
       <tbody id="sizeTable"></tbody>
     </table>
-    <p class="sub" style="margin-top:16px">Model is 6'1" / 185 cm with a 40" chest and wears size M for a regular fit. For an oversized look, go one size up.</p>
+    <p class="sub" style="margin-top:16px" id="fitNote"></p>
   </div>
 </div>
 
@@ -658,7 +662,8 @@ tbody tr:hover{background:var(--sand)}
    Edit it in _shared/catalog.js and re-run build.sh to sync.
    ============================================================ */
 
-const U = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 700}&q=80`;
+/* an id is an Unsplash placeholder; anything with a "/" is our own file */
+const U = (id, w) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 700}&q=80`;
 
 /* photo pools, one per category ------------------------------------------ */
 const POOL = {
@@ -693,6 +698,14 @@ const PALETTE = {
   tn:['Tan','#8b5e3c'],  mr:['Maroon','#6d2434'], pl:['Plum','#7b3f6d'],
   bg:['Beige','#d9c7ae'], sk:['Sky','#a8c7e0'],   rd:['Rust','#b4552d'],
   mt:['Mint','#a9c9b4'],  ch:['Charcoal','#3a3a3e'], sn:['Sand','#e2d3bd']
+};
+
+/* real photos, one per colour ---------------------------------------------
+   Keyed by product slug, then colour key, everything in quotes:
+     'oversized-baggy-tee': {'ol':'photos/baggy-olive.jpg', 'bk':'photos/baggy-black.jpg'},
+   A style listed here uses these instead of the placeholder pool, and each
+   colour's enquiry link previews its own photo. Run ./build.sh after editing. */
+const PHOTOS = {
 };
 
 /* raw rows --------------------------------------------------------------- */
@@ -759,15 +772,20 @@ const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g
 const PRODUCTS = RAW.map((r, i) => {
   const [n, c, f, moq, pi, tag, pop, newRank, rate, revs, cols] = r;
   const pool = POOL[c];
-  const gallery = [pool[pi], ...pool.filter((_, j) => j !== pi)].slice(0, 4);
+  const slug = slugify(n);
+  const own = PHOTOS[slug] || {};
+  const gallery = Object.values(own).length
+    ? Object.values(own)
+    : [pool[pi], ...pool.filter((_, j) => j !== pi)].slice(0, 4);
   const sizeNames = BOTTOM_CATS.includes(c) ? BOTTOM_SIZES : TOP_SIZES;
   return {
     i,
-    slug: slugify(n),
+    slug,
+    code: 'SUC-' + c.slice(0,3).toUpperCase() + '-' + (1000 + i * 7),
     n, c, f, moq, tag, pop, newRank, rate, revs,
-    img: pool[pi],
+    img: gallery[0],
     gallery,
-    colors: cols.split(',').map(k => ({ key:k, name:PALETTE[k][0], hex:PALETTE[k][1] })),
+    colors: cols.split(',').map(k => ({ key:k, name:PALETTE[k][0], hex:PALETTE[k][1], photo:own[k] || null })),
     // the four slowest-moving styles are fully sold out, so the stock filter has something to do
     sizes: sizeNames.map((s, j) => ({ s, stock: pop <= 63 ? 0 : STOCK_CYCLE[(i + j) % 5] }))
   };
@@ -776,6 +794,227 @@ const PRODUCTS = RAW.map((r, i) => {
 const bySlug = s => PRODUCTS.find(p => p.slug === s);
 const ALL_SIZES  = [...TOP_SIZES, ...BOTTOM_SIZES];
 const ALL_COLORS = Object.keys(PALETTE).filter(k => PRODUCTS.some(p => p.colors.some(c => c.key === k)));
+
+/*<shared:site.js>*/
+/* Shared by all six pages. Edit _shared/site.js, then run ./build.sh. */
+const SITE_URL  = 'https://www.sangamuniquecollection.com';  // change once the domain is bought
+const WA_NUMBER = '919839134898';
+
+function waSend(msg){
+  window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+}
+
+/* Full web address of a page on this site. Uses wherever the site is being
+   served from; a double-clicked file has no web address, so it falls back. */
+function siteUrl(path){
+  return /^https?:$/.test(location.protocol) ? new URL(path, location.href).href : SITE_URL + '/' + path;
+}
+
+function shareLink(url, title){
+  if(navigator.share){ navigator.share({title, url}).catch(() => {}); return; }
+  const byHand = () => window.prompt('Copy this link', url);
+  if(navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('Link copied'), byHand);
+  else byHand();
+}
+
+/* phone menu behind the three-line button */
+(function(){
+  const btn = document.querySelector('.burger'), bar = document.querySelector('.topbar');
+  if(!btn || !bar) return;
+  const here = location.pathname.split('/').pop() || 'index.html';
+  const menu = document.createElement('nav');
+  menu.className = 'menu';
+  menu.setAttribute('aria-label', 'Menu');
+  menu.hidden = true;
+  menu.innerHTML = [['index.html','Home'], ['shop.html','Shop'], ['wholesale.html','Wholesale'],
+                    ['about.html','About & contact'], ['size-guide.html','Size guide']]
+    .map(([href, name]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${name}</a>`).join('');
+  bar.appendChild(menu);
+
+  const set = open => { menu.hidden = !open; btn.setAttribute('aria-expanded', open); };
+  btn.addEventListener('click', () => set(menu.hidden));
+  menu.addEventListener('click', e => { if(e.target.closest('a')) set(false); });
+  document.addEventListener('click', e => { if(!bar.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') set(false); });
+})();
+/*</shared:site.js>*/
+/*<shared:enquiry.js>*/
+/* The rate enquiry: pick a colour, say how many of each size, send it to
+   WhatsApp. Used on the product page and in the pop-up behind every Enquire
+   button. Edit _shared/enquiry.js, then run ./build.sh. */
+
+function enquiryMessage(product, lines){
+  const total = lines.reduce((sum, l) => sum + l.sizes.reduce((n, [, q]) => n + q, 0), 0);
+  /* a colour with its own photo gets its own link, so the preview matches */
+  const own = lines.length === 1 && lines[0].colour.photo ? '--' + lines[0].colour.key : '';
+  return [
+    'Hello Sangam Unique Collection, please send me the rate for:',
+    '',
+    `${product.n} (${product.code})`,
+    ...lines.map(l => `${l.colour.name}: ${l.sizes.map(([s, q]) => `size ${s} x ${q}`).join(', ')}`),
+    `Total: ${total} ${total === 1 ? 'piece' : 'pieces'}`,
+    '',
+    /* WhatsApp builds the photo preview from this link */
+    siteUrl(`p/${product.slug}${own}.html`)
+  ].join('\n');
+}
+
+function enquiryPicker(root, product, opts = {}){
+  const MAX = 9999;
+  const picks = {};                                    // colour key -> {size: qty}
+  let colour = product.colors.find(c => c.key === opts.colour) || product.colors[0];
+  if(product.sizes.some(s => s.s === opts.size)) picks[colour.key] = {[opts.size]: 1};
+
+  root.innerHTML = `
+    <div class="eq-label">Colour<b class="eq-cname"></b></div>
+    <div class="eq-colours" role="group" aria-label="Choose a colour">${product.colors.map(c =>
+      `<button type="button" data-c="${c.key}" style="background:${c.hex}" title="${c.name}" aria-label="Colour: ${c.name}"></button>`).join('')}</div>
+    <div class="eq-label">How many of each size</div>
+    <div class="eq-sizes">${product.sizes.map(s => `
+      <div class="eq-size">
+        <span><b>${s.s}</b>${s.stock ? '' : '<small>Out of stock, ask us</small>'}</span>
+        <button type="button" data-s="${s.s}" data-step="-1" aria-label="One less, size ${s.s}">−</button>
+        <input type="number" min="0" max="${MAX}" inputmode="numeric" data-s="${s.s}" aria-label="Quantity, size ${s.s}" placeholder="0">
+        <button type="button" data-s="${s.s}" data-step="1" aria-label="One more, size ${s.s}">+</button>
+      </div>`).join('')}</div>
+    <div class="eq-summary" aria-live="polite"></div>
+    <p class="eq-error" role="alert" hidden>Add a quantity for at least one size.</p>
+    <button type="button" class="eq-send">Ask rate on WhatsApp</button>
+    <p class="eq-note">WhatsApp opens with your list written out. Press send there.</p>`;
+
+  const lines = () => product.colors.map(c => ({
+    colour: c,
+    sizes: product.sizes.map(s => [s.s, (picks[c.key] || {})[s.s] || 0]).filter(([, q]) => q > 0)
+  })).filter(l => l.sizes.length);
+
+  function summary(){
+    const list = lines();
+    const total = list.reduce((sum, l) => sum + l.sizes.reduce((n, [, q]) => n + q, 0), 0);
+    root.querySelector('.eq-summary').innerHTML = total
+      ? list.map(l => `<div><b>${l.colour.name}</b> ${l.sizes.map(([s, q]) => `${s} × ${q}`).join(', ')}</div>`).join('')
+        + `<div class="eq-total">${total} ${total === 1 ? 'piece' : 'pieces'} in all</div>`
+        + (total < product.moq ? `<small>Wholesale starts at ${product.moq} pieces. Smaller retail orders are welcome.</small>` : '')
+      : '';
+    if(total) root.querySelector('.eq-error').hidden = true;
+  }
+
+  function set(size, value){
+    const qty = Math.min(MAX, Math.max(0, Math.floor(+value) || 0));
+    (picks[colour.key] = picks[colour.key] || {})[size] = qty;
+    summary();
+    return qty;
+  }
+
+  function show(){
+    root.querySelector('.eq-cname').textContent = colour.name;
+    root.querySelectorAll('[data-c]').forEach(b => {
+      const on = b.dataset.c === colour.key;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+    });
+    root.querySelectorAll('input').forEach(i => i.value = (picks[colour.key] || {})[i.dataset.s] || '');
+    if(opts.onColour) opts.onColour(colour);
+  }
+
+  root.onclick = e => {
+    const swatch = e.target.closest('[data-c]');
+    if(swatch){ colour = product.colors.find(c => c.key === swatch.dataset.c); show(); return; }
+
+    const step = e.target.closest('[data-step]');
+    if(step){
+      const input = root.querySelector(`input[data-s="${step.dataset.s}"]`);
+      input.value = set(step.dataset.s, (+input.value || 0) + +step.dataset.step) || '';
+      return;
+    }
+
+    if(e.target.closest('.eq-send')){
+      const list = lines();
+      if(!list.length){ root.querySelector('.eq-error').hidden = false; return; }
+      waSend(enquiryMessage(product, list));
+    }
+  };
+  root.oninput = e => {
+    if(!e.target.dataset.s) return;
+    const qty = set(e.target.dataset.s, e.target.value);
+    if(+e.target.value > MAX) e.target.value = qty;
+  };
+
+  /* tidy what was typed once the customer leaves the box: -5 or 2.5 -> what counted */
+  root.onchange = e => {
+    if(e.target.dataset.s) e.target.value = (picks[colour.key] || {})[e.target.dataset.s] || '';
+  };
+
+  show();
+  summary();
+}
+
+/* pop-up version, for product cards */
+function openEnquiry(slug, opts){
+  const product = bySlug(slug);
+  if(!product) return;
+  let box = document.getElementById('eqBox');
+  if(!box){
+    box = document.createElement('dialog');
+    box.id = 'eqBox';
+    box.className = 'eq-box';
+    box.setAttribute('aria-labelledby', 'eqTitle');
+    box.addEventListener('click', e => { if(e.target === box || e.target.closest('.eq-x')) box.close(); });
+    document.body.appendChild(box);
+  }
+  box.innerHTML = `
+    <div class="eq-inner">
+      <div class="eq-head">
+        <img src="${U(product.img, 200)}" alt="" onerror="this.style.visibility='hidden'">
+        <div><b id="eqTitle">${product.n}</b><small>${product.f}</small>
+          <a href="product.html?p=${product.slug}">See all photos</a></div>
+        <button type="button" class="eq-x" aria-label="Close">×</button>
+      </div>
+      <div class="eq-body"></div>
+    </div>`;
+  const picture = box.querySelector('img');
+  enquiryPicker(box.querySelector('.eq-body'), product, {
+    ...opts,
+    onColour: c => { if(c.photo) picture.src = U(c.photo, 200); }
+  });
+  box.showModal();
+}
+/*</shared:enquiry.js>*/
+/*<shared:sizes.js>*/
+/* Finished-garment measurements in inches, laid flat. Used by the size guide
+   and the product page. Edit _shared/sizes.js, then run ./build.sh. */
+
+/* base blocks by fit */
+const TOP_BLOCK = {
+  regular:  [['S',38,26,17,23.5],['M',40,27,17.5,24],['L',42,28,18.5,24.5],['XL',44,29,19.5,25],['XXL',46,30,20.5,25.5]],
+  relaxed:  [['S',40,26.5,18,23.5],['M',42,27.5,18.5,24],['L',44,28.5,19.5,24.5],['XL',46,29.5,20.5,25],['XXL',48,30.5,21.5,25.5]],
+  oversized:[['S',44,26,20,22],['M',46,27,21,22.5],['L',48,28,22,23],['XL',50,29,23,23.5],['XXL',52,30,24,24]]
+};
+const BOTTOM_BLOCK = {
+  full:  [['28',28,38,29,13.5],['30',30,40,29.5,14],['32',32,42,30,14.5],['34',34,44,30.5,15],['36',36,46,31,15.5]],
+  short: [['28',28,38,8,12.5],['30',30,40,8.5,13],['32',32,42,9,13.5],['34',34,44,9.5,14],['36',36,46,10,14.5]]
+};
+
+/* per category: which block, which columns, notes */
+const GUIDE = {
+  tshirt:    {block:'regular',   kind:'top',    fit:'Regular',   note:'Standard crew and polo block. If you like a looser tee, take one size up.'},
+  baggy:     {block:'oversized', kind:'top',    fit:'Oversized', note:'Dropped shoulder and a deliberately wide body. Size down if you want it less roomy.'},
+  shirt:     {block:'regular',   kind:'top',    fit:'Regular',   note:'Measured with the shirt buttoned. Sleeve is from the shoulder seam to the cuff edge.'},
+  hoodie:    {block:'relaxed',   kind:'top',    fit:'Relaxed',   note:'Cut to layer over a tee. Length is taken from the highest shoulder point, excluding the hood.'},
+  sweatshirt:{block:'relaxed',   kind:'top',    fit:'Relaxed',   note:'Same block as our hoodies without the hood, so sizes carry across.'},
+  jacket:    {block:'relaxed',   kind:'top',    fit:'Relaxed',   note:'Measured over a light layer. Bombers run slightly shorter in the body by design.'},
+  lower:     {block:'full',      kind:'bottom', fit:'Regular',   note:'Waist is relaxed, laid flat and doubled. Elastic stretches roughly 4 inches beyond this.'},
+  cargo:     {block:'full',      kind:'bottom', fit:'Regular',   note:'Sits at the natural waist. Parachute and relaxed cargos add about 2 inches at the hip.'},
+  short:     {block:'short',     kind:'bottom', fit:'Regular',   note:'Inseam is short by design. Lounge shorts run about half an inch longer than sports.'}
+};
+
+const TOP_COLS    = ['Size','Chest','Length','Shoulder','Sleeve'];
+const BOTTOM_COLS = ['Size','Waist','Hip','Inseam','Leg opening'];
+
+/* the fit for one style: its category's, except where a style is cut differently */
+const FIT_OF = p => p.slug === 'oversized-hoodie'
+  ? {...GUIDE.hoodie, block:'oversized', fit:'Oversized', note:'Dropped shoulder and a wide body. Size down if you want it less roomy.'}
+  : GUIDE[p.c];
+/*</shared:sizes.js>*/
 
 
 /* ---- which product? read ?p=slug, default to the varsity jacket ---- */
@@ -788,22 +1027,18 @@ const ITEM = bySlug(SLUG) || bySlug('varsity-bomber-jacket') || PRODUCTS[0];
 
 const PRODUCT = {
   slug:ITEM.slug, name:ITEM.n, cat:ITEM.c, catName:CATNAME(ITEM.c), fabric:ITEM.f,
-  code:'SUC-' + ITEM.c.slice(0,3).toUpperCase() + '-' + (1000 + ITEM.i * 7),
+  code:ITEM.code,
   moq:ITEM.moq, rate:ITEM.rate, revs:ITEM.revs, tag:ITEM.tag, pop:ITEM.pop,
   gallery:ITEM.gallery,
-  colors:ITEM.colors.map((c,i) => ({ name:c.name, hex:c.hex, img:ITEM.gallery[i % ITEM.gallery.length] })),
+  colors:ITEM.colors,
   sizes:ITEM.sizes
 };
 
 const IS_BOTTOM = ['lower','cargo','short'].includes(PRODUCT.cat);
 
-const SIZE_COLS = IS_BOTTOM
-  ? ['Size','Waist','Hip','Inseam','Leg opening']
-  : ['Size','Chest','Length','Shoulder','Sleeve'];
-
-const SIZE_TABLE = IS_BOTTOM
-  ? [['28',28,38,29,13.5],['30',30,40,29.5,14],['32',32,42,30,14.5],['34',34,44,30.5,15],['36',36,46,31,15.5]]
-  : [['S',38,26,17,23.5],['M',40,27,17.5,24],['L',42,28,18.5,24.5],['XL',44,29,19.5,25],['XXL',46,30,20.5,25.5]];
+const FIT = FIT_OF(ITEM);
+const SIZE_COLS  = FIT.kind === 'top' ? TOP_COLS : BOTTOM_COLS;
+const SIZE_TABLE = FIT.kind === 'top' ? TOP_BLOCK[FIT.block] : BOTTOM_BLOCK[FIT.block];
 
 /* related: same category first, topped up with popular styles */
 const RELATED = (() => {
@@ -830,8 +1065,7 @@ const REVIEWS = [
 /* ============================================================
    STATE
    ============================================================ */
-let colorI=0, qty=1, galleryI=0, unit='in';
-let sizeI = Math.max(0, PRODUCT.sizes.findIndex(s => s.stock > 0));
+let galleryI=0, unit='in';
 
 /* ============================================================
    GALLERY
@@ -858,85 +1092,12 @@ function lbStep(d){ event.stopPropagation();
   setImg(galleryI); document.getElementById('lbImg').src=U(PRODUCT.gallery[galleryI],1400); }
 
 /* ============================================================
-   COLOUR + SIZE
+   ENQUIRY  (colour + quantity per size, from _shared/enquiry.js)
    ============================================================ */
-const swEl=document.getElementById('swatches');
-swEl.innerHTML = PRODUCT.colors.map((c,i)=>
-  `<button class="sw${i===0?' on':''}" style="background:${c.hex}" title="${c.name}" aria-label="Colour: ${c.name}" aria-pressed="${i===0}" onclick="setColor(${i})"></button>`).join('');
-
-function setColor(i){
-  colorI=i;
-  [...swEl.children].forEach((b,j)=>{ b.classList.toggle('on',j===i); b.setAttribute('aria-pressed', j===i); });
-  document.getElementById('cName').textContent=PRODUCT.colors[i].name;
-  const g=PRODUCT.gallery.indexOf(PRODUCT.colors[i].img);
-  if(g>-1) setImg(g);
-}
-
-const sizesEl=document.getElementById('sizes');
-sizesEl.innerHTML = PRODUCT.sizes.map((s,i)=>
-  `<button class="size${i===sizeI?' on':''}${s.stock===0?' out':''}" ${s.stock===0?'disabled':''}
-     onclick="setSize(${i})" title="${s.stock===0?'Out of stock':s.stock+' in stock'}">${s.s}</button>`).join('');
-
-function setSize(i){
-  if(PRODUCT.sizes[i].stock===0) return;
-  sizeI=i;
-  [...sizesEl.children].forEach((b,j)=>b.classList.toggle('on',j===i));
-  qty = PRODUCT.moq;
-  paint();
-}
-
-/* ============================================================
-   QUANTITY
-   ============================================================ */
-function stepQty(d){
-  const step = PRODUCT.moq;
-  const min  = step;
-  const max  = 2000;
-  const next = qty + d*step;
-  if(next < min){ toast(`Minimum order is ${PRODUCT.moq} pieces`); return; }
-  if(next > max){ toast('Message us directly for orders above 2,000 pcs'); return; }
-  qty=next; paint();
-}
-
-/* ============================================================
-   PAINT
-   ============================================================ */
-function paint(){
-  const p=PRODUCT;
-
-  document.getElementById('pCut').textContent = `MOQ ${p.moq} pcs`;
-  document.getElementById('badgeOff').textContent = 'MADE IN LUDHIANA';
-  document.getElementById('wsMoq').textContent =
-      `Minimum order ${p.moq} pieces per style for wholesale.`;
-
-  const st=PRODUCT.sizes[sizeI], line=document.getElementById('stockline');
-  line.textContent = st.stock > 0
-      ? `In stock · size ${st.s} · ready to produce in bulk, 18–25 day lead time`
-      : `Size ${st.s} is made to order · 18–25 day lead time`;
-  line.classList.add('ok');
-
-  document.getElementById('qty').textContent = qty;
-  document.getElementById('qtyHint').textContent =
-      `Pieces you need · steps of ${p.moq} for wholesale`;
-
-  drawRelated();
-}
-
-
-/* ============================================================
-   WHATSAPP ENQUIRY
-   ============================================================ */
-const WA_NUMBER = '919839134898';
-function waEnquire(what){
-  const msg = what
-    ? `Hello Sangam Unique Collection, I would like to enquire about: ${what}. Please share details and rates.`
-    : 'Hello Sangam Unique Collection, I saw your website and would like to know more about your range.';
-  window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-}
-function enquire(){
-  const c = PRODUCT.colors[colorI], s = PRODUCT.sizes[sizeI].s;
-  waEnquire(`${PRODUCT.name} — ${c.name}, size ${s}, about ${qty} pcs`);
-}
+enquiryPicker(document.getElementById('enquiry'), ITEM, {
+  colour: new URLSearchParams(location.search).get('c'),
+  onColour(c){ const g = PRODUCT.gallery.indexOf(c.photo); if(g > -1) setImg(g); }
+});
 
 /* ============================================================
    SIZE GUIDE MODAL
@@ -963,7 +1124,7 @@ drawTable();
 function checkPin(){
   const v=document.getElementById('pinIn').value.trim(), out=document.getElementById('pinOut');
   out.classList.add('show');
-  if(!/^\d{6}$/.test(v)){
+  if(!/^[1-9]\d{5}$/.test(v)){
     out.className='pin-out show bad'; out.textContent='Please enter a valid 6-digit pincode.'; return;
   }
   out.className='pin-out show good';
@@ -1013,7 +1174,7 @@ function drawRelated(){
         <div class="price-row">
           <span class="moq">Wholesale MOQ ${p.moq} pcs</span>
         </div>
-        <a class="btn add" href="product.html?p=${p.slug}">View product</a>
+        <button class="btn add" onclick="openEnquiry('${p.slug}')">Enquire on WhatsApp</button>
       </div>
     </article>`).join('');
 }
@@ -1026,6 +1187,10 @@ function hydrate(){
   const full = Math.round(p.rate);
 
   document.title = `${p.name} — Sangam Unique Collection`;
+  /* each style is its own page to search engines, not all one jacket */
+  document.querySelector('link[rel=canonical]').href = SITE_URL + '/product.html?p=' + p.slug;
+  document.getElementById('pCut').textContent = `MOQ ${p.moq} pcs`;
+  document.getElementById('fitNote').textContent = `${FIT.fit} fit. ${FIT.note}`;
 
   /* structured data for the style that actually loaded */
   const ld = document.createElement('script');
@@ -1102,7 +1267,7 @@ function hydrate(){
       <li>${TRAITS[0]}</li>
       <li>${TRAITS[1]}</li>
       <li>Available in ${p.colors.length} colourways: ${p.colors.map(c=>c.name).join(', ')}</li>
-      <li>Sizes ${p.sizes[0].s}–${p.sizes[p.sizes.length-1].s}, regular fit — size up for a relaxed look</li>
+      <li>Sizes ${p.sizes[0].s}–${p.sizes[p.sizes.length-1].s}, ${FIT.fit.toLowerCase()} fit</li>
     </ul>`;
 
   document.getElementById('accFabric').innerHTML = `
@@ -1120,7 +1285,7 @@ function hydrate(){
     ['Style code', p.code],
     ['Category', p.catName],
     ['Fabric', p.fabric],
-    ['Fit', bottom ? 'Regular / mid-rise' : 'Regular'],
+    ['Fit', bottom ? 'Regular / mid-rise' : FIT.fit],
     ['Wash', 'Machine wash cold'],
     ['Country of origin', 'India']
   ]);
@@ -1151,8 +1316,7 @@ document.addEventListener('keydown', e=>{
 });
 
 hydrate();
-qty = PRODUCT.moq;
-paint();
+drawRelated();
 </script>
 <!-- ======= FLOATING CONTACT ACTIONS (identical on every page) ======= -->
 <div class="fabs" role="group" aria-label="Contact Sangam Unique Collection">

@@ -63,40 +63,37 @@ docs/                 Documentation (start with ARCHITECTURE.md)
 Six pages. `cart.html` and `checkout.html` were removed when the project became a
 presence site rather than a store.
 
-## The contact buttons
+## How a rate enquiry works
 
-The three round buttons sit fixed at the bottom-right of every page, in a column:
-directions (top), call (middle), WhatsApp (bottom, green). They are plain anchor
-tags — `wa.me`, `tel:` and a Google Maps search URL — with a tooltip on hover and
-no tooltip on mobile.
-
-To change the number or the address, edit `_shared/contact.html`, then find and
-replace the same block in each of the six pages (it is pasted identically into
-each one, just before `</body>`). The number also appears in the page footers and
-in the `WA_NUMBER` constant inside each page's script:
+Every Enquire button opens a picker: colour, then how many of each size (from 1
+piece). "Ask rate on WhatsApp" writes this message to the owner's number:
 
 ```
-+91 98765 43210   →   your number, in three places per page
-919876543210      →   the wa.me / WA_NUMBER form, no + and no spaces
+Oversized Baggy Tee (SUC-BAG-1035)
+Olive: size M x 10, size L x 10
+Total: 20 pieces
+<link to the product>
 ```
 
----
+A website cannot attach a picture to a WhatsApp chat. The photo comes from the
+link preview, so it only appears once the site is online. Each product has a
+small page in `p/` (made by `build.sh`) that carries its photo.
 
-## Editing products
+## Editing
 
-**All product data lives in one file: `_shared/catalog.js`.**
+| To change | Edit | Then |
+|---|---|---|
+| Products, or add real photos (`PHOTOS`) | `_shared/catalog.js` | `./build.sh` |
+| WhatsApp number (`WA_NUMBER`), domain (`SITE_URL`) | `_shared/site.js` | `./build.sh` |
+| The enquiry picker | `_shared/enquiry.js`, `enquiry.css` | `./build.sh` |
+| Size charts | `_shared/sizes.js` | `./build.sh` |
 
-```bash
-# 1. edit the RAW array in _shared/catalog.js
-# 2. push the change into every page
-./build.sh
-```
+`build.sh` copies the shared files into the pages; never edit a copy inside a
+page. The call and WhatsApp buttons and footer links still hold the number as
+plain links in all six pages, so a new number needs a find-and-replace too.
 
-`build.sh` copies the catalogue into all six pages. Skip it and your edit only
-exists in the source file.
-
-See [`docs/DATA-MODEL.md`](docs/DATA-MODEL.md) for the field-by-field format.
-The catalogue holds **no prices** — rates are quoted per enquiry.
+See [`docs/DATA-MODEL.md`](docs/DATA-MODEL.md) for the product format. The
+catalogue holds **no prices**.
 
 ---
 

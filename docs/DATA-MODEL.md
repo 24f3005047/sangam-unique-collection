@@ -9,8 +9,19 @@ Edit that file, run `./build.sh`, and all pages update.
 
 > Never edit product data inside an HTML file. `build.sh` overwrites it.
 
-The only exception is `index.html`, which still has its own separate product
-array — a known bug, documented in [ARCHITECTURE.md](ARCHITECTURE.md#known-debt).
+`index.html` uses the shared catalogue like every other page.
+
+## Real photos
+
+Add them to `PHOTOS` in `_shared/catalog.js`, by product slug and colour key:
+
+```js
+'oversized-baggy-tee': {'ol':'photos/baggy-olive.jpg', 'bk':'photos/baggy-black.jpg'},
+```
+
+Then run `./build.sh`. Picking a colour shows its photo, and its enquiry link
+previews it. Until a style is listed it uses placeholder photos, which do not
+change with the colour.
 
 ---
 

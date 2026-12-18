@@ -4,6 +4,24 @@ What was built, in order, with the reasoning where it matters.
 
 ---
 
+## v0.11 — Ask the rate with colour, sizes and photo
+
+- **One enquiry picker** behind every Enquire button and on the product page:
+  colour, quantity for each size, from 1 piece. The message carries the style
+  code, the quantities and a product link.
+- **Link pages in `p/`**, one per product, so WhatsApp previews the right photo.
+- **One place** for the WhatsApp number and domain (`_shared/site.js`) and for
+  size charts (`_shared/sizes.js`).
+- **Fixed:** shop page spacing, cut-off filter drawer, menu button (now opens a
+  menu), stray home page CSS, phone number validation, product size charts not
+  matching the fit, size guide stale results and height reading, fit card
+  figures, home footer links, filter groups reopening, idle toast peeking on
+  phones, About page directions.
+- **Removed** the wishlist hearts (nothing was saved) and the Tweet / Pin It
+  buttons. Share now shares or copies a real link.
+
+---
+
 ## v0.10 — One catalogue, a form that works, and a site that can be found
 
 Three things were true of v0.9 that shouldn't have been.
