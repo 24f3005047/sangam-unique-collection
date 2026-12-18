@@ -1,5 +1,9 @@
 # SEO
 
+> **Background note from an earlier version.** Parts of this describe a cart, prices,
+> reviews or business details the site no longer has. For the site as it is now, see
+> the [README](../README.md), [PAGES.md](PAGES.md) and [BEFORE-GOING-LIVE.md](BEFORE-GOING-LIVE.md).
+
 The business goal is reaching wholesale buyers, and wholesale buyers find
 manufacturers two ways: searching Google, and being sent a link on WhatsApp.
 

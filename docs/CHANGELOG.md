@@ -4,6 +4,46 @@ What was built, in order, with the reasoning where it matters.
 
 ---
 
+## v0.14 — Dark theme and modern touches
+
+- **Theme switch** at the top right of every page. It follows the visitor's
+  device until they choose, then remembers.
+- **Hold to send** on all three enquiry forms. Sends on letting go, because
+  phones only open WhatsApp at that moment. A second tap or the keyboard also
+  works, for anyone who cannot hold.
+- **Hearts** save styles on the visitor's device. The shop has a Saved list.
+- WhatsApp buttons turn into a progress ring while WhatsApp opens; the Enquire
+  button leans towards the mouse; the selected tab pill glides; the menu and the
+  enquiry box grow out of their buttons; the shop search opens from an icon;
+  photos fade in over a placeholder; cards tilt with the mouse or the scroll.
+- No libraries. Everything stays still for visitors who ask for reduced motion.
+- **Fixed:** an empty filter tag appeared on the shop page after a reload; small
+  orange text and style counts were too faint; the logo was off-centre.
+
+---
+
+## v0.13 — Honest content, checked forms, easier on a phone
+
+- **Removed** invented reviews, ratings, sales counts and company history. Real
+  owner, city and start year added.
+- **Removed** invented stock levels, "Hot", "New" and "Bestseller" labels, the
+  popularity order, and promises nobody had confirmed (dispatch days, claim
+  periods, customisation minimums, opening hours). Product pages mark stock
+  pictures as "Sample photo". The pincode box now asks on WhatsApp instead of
+  saying yes to every pincode.
+- **Forms** refuse fake names, numbers and junk text, and require a city. A note
+  says the website does not store the details.
+- **Shop** has a search box and remembers filters, page and search in the
+  address, so Back returns to the same list.
+- **Fixed:** sold-out photos and the home bestseller card were not clickable;
+  fabric names were lowercased; closed pop-ups could be reached by keyboard;
+  grey text was too faint; filter controls were too small for a finger; minimum
+  order wording disagreed with the catalogue.
+- **Added** `og-cover.jpg` and `check.py` (replaces `vcheck.js`, which only ran
+  on another computer).
+
+---
+
 ## v0.12 — Ready for Vercel
 
 - `vercel.json` and `.vercelignore`: plain static deployment that publishes the

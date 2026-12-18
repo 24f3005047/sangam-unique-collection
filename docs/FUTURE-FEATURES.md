@@ -1,179 +1,66 @@
-# Future features
+# Features to build
 
-Beyond the roadmap. Nothing here is committed — it's what becomes possible or
-sensible as the business grows, with an honest note on when each is worth doing.
+The site has one job: a customer looks at the clothes, picks colour, sizes and
+quantity, and asks the rate on WhatsApp. Everything here is judged by whether it
+helps that. All of it works on static hosting unless marked **needs a server**.
 
----
+## Already built
 
-## When the catalogue outgrows one file
+- Home, shop, product, wholesale, about, size guide and "not found" pages
+- 38 sample styles in 9 categories, with search, filters, sort and pages
+- Enquiry picker: colour, quantity per size, WhatsApp message with product link
+- Three checked enquiry forms, and delivery questions by pincode
+- WhatsApp, call and directions buttons on every page
+- Size charts and a fit finder
+- Light and dark theme, and saved styles (hearts) kept on the customer's phone
+- Photo previews for shared links, share buttons, search engine basics
 
-**Static product pages.** Right now every product shares `product.html?p=slug`.
-Search engines handle it, but real URLs rank better and share better:
+## 1. Needed before customers see it
 
-```
-/products/varsity-bomber-jacket/
-```
+| Feature | Why | Needs from the owner |
+|---|---|---|
+| Real product photos, at least one per colour | Customers decide by photo | Photos |
+| Real styles, fabrics, colours and minimums | The catalogue is a sample | Product list |
+| Live web address | WhatsApp photo previews need it | Vercel address or a domain |
+| Full shop address, map pin and opening hours | People check these before trusting a shop | Details |
+| Return, exchange and delivery terms page | The first question before paying a new seller | Decisions |
+| Privacy page | The forms ask for a name and number | Nothing |
 
-`build.sh` can generate one HTML file per product from the catalogue — still no
-framework, still static, but each page gets its own title, description, OG image
-and Product schema baked in rather than injected by JavaScript.
+## 2. Build next, most useful first
 
-*Worth doing when:* SEO becomes the main acquisition channel. Probably Phase 3–4.
+1. **Enquiry list.** Add several styles, then send one WhatsApp message for all
+   of them. Today each style needs its own message, which is slow for a shop
+   buying ten styles. The Saved list in the shop is the natural place for it.
+2. **Real photos of shop, owner and stock** on the About page.
+3. **Hindi version**, with a language switch.
+4. **Google Business Profile** with a link to the site, then real Google reviews
+   shown on the home page once there are some.
+5. **Fabric close-ups and short videos** on product pages.
+6. **New arrivals** section, using real "New" labels.
+7. **Recently viewed styles**, kept on the customer's phone.
+8. **Visitor counts**: which styles are viewed and how often WhatsApp is pressed.
 
-**A static site generator.** Eleventy is the right one here — it's plain HTML
-with includes and loops, no React, and would eliminate the header/footer
-duplication entirely. Astro if you eventually want interactive islands.
+## 3. Wholesale extras
 
-*Worth doing when:* you're maintaining more than ~15 pages, or the header
-duplication has caused a real bug.
+1. **Catalogue PDF** made from the product list, to forward in WhatsApp groups.
+2. **Size split helper**: enter total pieces, get a suggested S to XXL split.
+3. **Repeat last enquiry** with one tap, kept on the customer's phone.
+4. **Colour and size order sheet** for big lots, sent as one message.
 
-**A CMS.** So product edits don't require touching code. Best options for this
-setup:
-- **Decap CMS** (free, git-backed, lives in the repo, no server) — edits become
-  git commits, so nothing new to host
-- **Sanity** or **Contentful** free tier — nicer editing, external dependency
+## 4. Later, if the business needs it
 
-*Worth doing when:* someone other than a developer needs to add products.
+| Feature | When |
+|---|---|
+| Products managed from a Google Sheet | Stock or styles change every week |
+| A separate page per product with its own search listing | Google becomes a main source of customers |
+| WhatsApp Business catalogue and quick replies | More than a few enquiries a day |
+| Admin page to add products and photos. **Needs a server** | Someone other than the developer adds products |
+| Saved enquiries list for the owner. **Needs a server** | Enquiries get lost in chat |
+| Online payment and order tracking. **Needs a server** | Retail orders become regular |
 
----
+## Not worth building
 
-## Commerce, if it ever needs to be real
-
-**Payment gateway.** Razorpay is the standard in India — UPI, cards, netbanking,
-EMI, and it settles to a normal current account. Requires a small backend to
-create orders and verify signatures (a serverless function is enough), plus the
-four legal pages live on your domain.
-
-*Worth doing when:* retail becomes more than a trickle. For wholesale, bank
-transfer stays better — no gateway fee on a ₹40,000 order.
-
-**Real inventory.** A Google Sheet as the source of truth is genuinely
-underrated: your team edits a familiar spreadsheet, a build step pulls it into
-`catalog.js`. No CMS, no database, no monthly fee.
-
-*Worth doing when:* stock levels change often enough that hardcoding them lies to
-customers.
-
-**Order storage.** Even without payments, orders placed via WhatsApp could be
-logged — Netlify Forms, Airtable, or a Google Sheet via Apps Script.
-
-*Worth doing when:* you lose track of an order.
-
----
-
-## Wholesale-specific ideas
-
-These serve the actual business goal better than most generic e-commerce
-features.
-
-**Downloadable rate card PDF.** Indian B2B buyers ask for one constantly and
-forward it in WhatsApp groups. Generate it from the catalogue so it's never out
-of date. **This is probably the single highest-value future feature on this list.**
-
-**Buyer-specific pricing.** A link like `?buyer=sharma-garments` that shows
-negotiated rates. No login — just an unguessable URL, which is how this trade
-already works informally.
-
-**Order history by phone number.** A buyer enters their number and sees past
-lots, so a repeat order is one tap. Needs a backend, but a thin one.
-
-**Tech pack downloads.** Per-product PDF with measurements, tolerances and fabric
-specs. The size guide already contains most of this content.
-
-**Size ratio calculator.** Buyer enters total pieces and market type, gets a
-suggested S/M/L/XL/XXL split. Small feature, genuinely useful, and the FAQ
-already gives the advice manually.
-
-**Live production status.** "Your order 1042 is in stitching, dispatch expected
-14 Sept." Removes the most common phone call you get.
-
----
-
-## Content that earns search traffic
-
-The rate card already works as SEO because it answers a question competitors
-hide. More in that direction:
-
-- **A journal** — fabric explainers, GSM guides, "how to choose a manufacturer",
-  factory posts. Ranks for the questions buyers ask before they're ready to buy.
-- **Lookbook / campaign pages** — full-bleed photography, seasonal ranges. Makes
-  you look like a brand rather than a supplier.
-- **Case studies** — "we produced 2,000 hoodies for X". Powerful social proof
-  once you have permission to name buyers.
-- **Comparison content** — "cotton vs poly-cotton for Indian summers". High
-  intent, low competition.
-
----
-
-## Technical, when justified
-
-**PWA.** Installable, works offline, an icon on the buyer's home screen. Cheap to
-add — a manifest and a service worker. *Worth doing when:* buyers browse
-repeatedly. Adds cache-invalidation complexity, so not before.
-
-**Image CDN.** Cloudinary or ImageKit handle resizing, WebP conversion and
-delivery automatically. *Worth doing when:* managing three sizes per product by
-hand becomes tedious — around 100+ products.
-
-**Search.** Fuse.js gives fuzzy client-side search over 38 products in about 10 KB.
-The header already has the button. *Worth doing:* soon, it's cheap.
-
-**Multi-language.** Hindi and Punjabi. The typeface choice in the redesign already
-prepares for it. *Worth doing when:* you see real demand — Indian B2B online is
-largely English, so this is likely never.
-
-**Dark mode.** Every colour is already a token, so it's one alternate block under
-`prefers-color-scheme`. *Worth doing:* Phase 7, cheap.
-
----
-
-## Marketing plumbing
-
-- **WhatsApp Business API** — automated replies, catalogue sync, broadcast lists.
-  Worth it past roughly 50 enquiries a week.
-- **Email capture** — a simple "get the rate card" form. Rate cards are a great
-  lead magnet in this trade.
-- **Instagram feed embed** — clothing sells visually; a live feed keeps the site
-  fresh with zero effort.
-- **Review collection** — a post-delivery WhatsApp asking for a Google review.
-  This is how you replace the fake testimonials with real ones.
-
----
-
-## Ideas worth being sceptical about
-
-Common suggestions that would probably be mistakes here.
-
-**A chatbot.** Your buyers want WhatsApp with a person, not a bot on a website.
-
-**Infinite scroll.** Pagination is better for a catalogue people compare across.
-
-**A carousel/slider hero.** Nobody clicks past slide one, and it hurts LCP.
-
-**Popups.** Exit-intent, newsletter, spin-to-win — they'd undercut the credibility
-this design has.
-
-**AI product descriptions.** They read generic, and specificity is what sells a
-manufacturer. "320 GSM cotton fleece, PU sleeves, made in our own unit" beats any
-generated paragraph.
-
-**Migrating to React.** Would add weight, dependencies and a build step to solve
-problems this site does not have.
-
----
-
-## If it becomes the main sales channel
-
-At that point, revisit properly:
-
-- Eleventy or Astro, with the catalogue as data
-- Generated static product pages with full schema
-- Decap CMS for non-technical editing
-- Razorpay for retail, WhatsApp kept for wholesale
-- A rate-card PDF generated on every build
-- Real inventory from a sheet or a small database
-- Buyer-specific pricing links
-- Plausible analytics with WhatsApp click tracking as the primary conversion
-
-None of that is needed today. The current setup handles this business's actual
-volume comfortably, and every dependency added is a thing that can break at 2am.
+- **Prices on the site.** Rates depend on the quantity.
+- **Login or sign-up.** It stops people before they ask the rate.
+- **Chatbot.** Customers want the owner on WhatsApp.
+- **Pop-ups, countdowns, "5 people are viewing this".** They make a shop look fake.

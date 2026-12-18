@@ -7,16 +7,16 @@
 .eq-sizes{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
 .eq-size{display:flex;align-items:center;gap:6px}
 .eq-size span{flex:1;min-width:0;font-size:13px}
-.eq-size small{display:block;font-size:10.5px;font-weight:600;color:#c2410c}
+.eq-size small{display:block;font-size:10.5px;font-weight:600;color:var(--bad)}
 .eq-size button{width:36px;height:36px;border-radius:50%;background:var(--sand);font-size:17px;font-weight:700;line-height:1}
 .eq-size input{width:66px;height:36px;text-align:center;font-family:inherit;font-size:14px;font-weight:800;color:var(--ink);
-  border:1.4px solid var(--line);border-radius:11px;background:#fff;-moz-appearance:textfield}
+  border:1.4px solid var(--line);border-radius:11px;background:var(--paper);-moz-appearance:textfield}
 .eq-size input::-webkit-inner-spin-button{-webkit-appearance:none}
 .eq-summary{font-size:12.5px;line-height:1.7;margin-bottom:12px}
 .eq-summary:empty{display:none}
 .eq-total{font-weight:800}
 .eq-summary small{display:block;color:var(--ink-3);font-weight:600}
-.eq-error{margin:0 0 10px;font-size:12px;font-weight:700;color:#b1442a}
+.eq-error{margin:0 0 10px;font-size:12px;font-weight:700;color:var(--bad)}
 .eq-send{width:100%;padding:16px 20px;border-radius:999px;background:#137a3f;color:#fff;font-size:14px;font-weight:800}
 .eq-send:hover{background:#0f6433}
 .eq-note{margin:8px 0 0;font-size:11.5px;color:var(--ink-3);text-align:center}

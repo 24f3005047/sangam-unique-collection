@@ -136,4 +136,8 @@ function openEnquiry(slug, opts){
     onColour: c => { if(c.photo) picture.src = U(c.photo, 200); }
   });
   box.showModal();
+  /* open from where the pressed button is */
+  const from = pressed?.getBoundingClientRect();
+  if(from) box.style.transformOrigin =
+    `${from.left + from.width / 2 - (innerWidth - box.offsetWidth) / 2}px ${from.top + from.height / 2 - (innerHeight - box.offsetHeight) / 2}px`;
 }

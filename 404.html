@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Page not found — Sangam Unique Collection</title>
+<script>
+(function(){
+  let t = null;
+  try { t = localStorage.getItem('suc-theme'); } catch(e){}
+  if(t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
+})();
+</script>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;box-sizing:border-box;
   font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
@@ -16,6 +23,12 @@ a{display:block;padding:14px 20px;border-radius:999px;font-weight:700;font-size:
 .shop{background:#0e0e10;color:#fff}
 .wa{background:#137a3f;color:#fff}
 .home{color:#0e0e10;border:1.5px solid #ebe8e3}
+[data-theme="dark"]{color-scheme:dark}
+[data-theme="dark"] body{color:#f5f2fa;background:linear-gradient(150deg,#0d0719,#1c0b30 45%,#260b27)}
+[data-theme="dark"] main{background:#15121c}
+[data-theme="dark"] p{color:#cfc9da}
+[data-theme="dark"] .shop{background:#f5f2fa;color:#15121c}
+[data-theme="dark"] .home{color:#f5f2fa;border-color:#352f43}
 </style>
 </head>
 <body>

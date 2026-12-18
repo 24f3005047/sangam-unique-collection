@@ -1,7 +1,7 @@
 # Deployment (Vercel)
 
 The site is plain static files. There is no build step on the host: run
-`./build.sh` on your computer, commit the result, and push.
+`./build.sh` and `python check.py` on your computer, commit the result, and push.
 
 ## Read this first: the free plan
 

@@ -3,4 +3,4 @@ docs
 _shared
 README.md
 build.sh
-vcheck.js
+check.py

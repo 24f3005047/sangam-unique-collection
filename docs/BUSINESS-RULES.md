@@ -1,5 +1,9 @@
 # Business rules
 
+> **Background note from an earlier version.** Parts of this describe a cart, prices,
+> reviews or business details the site no longer has. For the site as it is now, see
+> the [README](../README.md), [PAGES.md](PAGES.md) and [BEFORE-GOING-LIVE.md](BEFORE-GOING-LIVE.md).
+
 > **Status: historical.** As of v0.9 the site shows no prices and has no cart or
 > checkout, so none of the pricing, coupon, GST or shipping logic below is live in
 > any page. It is kept because the maths is correct and hand-verified, and because

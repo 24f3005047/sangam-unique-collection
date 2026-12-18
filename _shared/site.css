@@ -1,11 +1,15 @@
 /* ---------- Phone menu ---------- */
-.menu{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
-  box-shadow:0 20px 30px -20px rgba(24,6,52,.35);display:flex;flex-direction:column;padding:6px 18px 12px}
-.menu[hidden]{display:none}
-.menu a{padding:13px 0;font-size:14px;font-weight:700;border-bottom:1px solid var(--line)}
-.menu a:last-child{border-bottom:0}
+/* it grows out of the three-line button; --ox is where that button sits */
+.menu{position:absolute;top:calc(100% - 6px);right:14px;width:min(250px,calc(100% - 28px));padding:8px;border:1px solid var(--line);border-radius:22px;
+  background:var(--paper);box-shadow:0 26px 50px -18px rgba(14,4,32,.5);display:flex;flex-direction:column;transform-origin:var(--ox,90%) 0;
+  scale:.35;opacity:0;visibility:hidden;transition:scale .2s ease-in,opacity .16s,visibility 0s .2s}
+.menu.open{scale:1;opacity:1;visibility:visible;transition:scale .34s cubic-bezier(.25,1.35,.4,1),opacity .14s}
+.menu a{padding:13px 14px;font-size:14px;font-weight:700;border-radius:14px}
+.menu a:hover,.menu a[aria-current]{background:var(--violet-soft)}
 .menu a[aria-current]{color:var(--violet)}
-@media (min-width:861px){ .menu{display:none} }
+.burger path{transition:d .28s ease}
+.burger[aria-expanded="true"] path{d:path("M6 6L18 18M12 12L12 12M6 18L18 6")}
+@media (min-width:861px){ .menu{display:none} .nav-left,.nav-right{flex:1} .nav-right{justify-content:flex-end;gap:18px} }
 
 /* the hidden toast must not peek up from the bottom edge on phones */
 .toast:not(.show){visibility:hidden}
@@ -29,4 +33,9 @@ dialog[open]{animation:rise .24s cubic-bezier(.2,.8,.3,1)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
-.field input:user-invalid{border-color:#c2410c}
+.field input:user-invalid{border-color:var(--bad)}
+.privacy{margin:12px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink-3)}
+
+/* a colour dot can be tapped a little outside its edge */
+.eq-colours button{position:relative}
+.sw::after,.eq-colours button::after{content:"";position:absolute;inset:-7px -4px}

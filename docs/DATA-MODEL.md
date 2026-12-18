@@ -31,9 +31,9 @@ Products are defined as compact arrays in `RAW`, then expanded into full objects
 One row:
 
 ```js
-// [ name, cat, fabric, moq, poolIndex, tag, pop, newRank, colourKeys ]
+// [ name, cat, fabric, moq, poolIndex, tag, colourKeys ]
 ['Varsity Bomber Jacket', 'jacket', 'Fleece body, PU sleeves',
-  20, 0, 'Hot', 100, 1, 'bk,iv,tn,ol,pl'],
+  20, 0, '', 'bk,iv,tn,ol,pl'],
 ```
 
 | Field | Type | Meaning |
@@ -43,9 +43,7 @@ One row:
 | `fabric` | string | The one-line spec shown under the name |
 | `moq` | number | Minimum order quantity for wholesale |
 | `poolIndex` | number | Which photo from the category's pool is the primary image |
-| `tag` | string | `'New'`, `'Bestseller'`, `'Hot'` or `''`. Drives the badge and the Collection filter |
-| `pop` | number | Popularity 0–100. Sorts "Most popular" — **and anything ≤ 63 is treated as sold out** |
-| `newRank` | number | Lower is newer. Sorts "Newest first" |
+| `tag` | string | `'New'`, `'Bestseller'`, `'Hot'` or `''`. Drives the badge and the Collection filter. Use one only when it is true |
 | `colourKeys` | string | Comma-separated keys from `PALETTE` |
 
 **There are no price columns, on purpose.** Rates depend on the size of the lot
@@ -87,18 +85,17 @@ has saved. If you must rename, keep the old slug working by adding an alias.
 Bottoms (`lower`, `cargo`, `short`) get waist sizes `28 30 32 34 36`.
 Everything else gets `S M L XL XXL`.
 
-Stock is generated, not real:
+Everything counts as available unless it is listed in `SOLD_OUT`:
 
 ```js
-const STOCK_CYCLE = [14, 6, 20, 9, 0];
-stock = pop <= 63 ? 0 : STOCK_CYCLE[(i + j) % 5]
+const SOLD_OUT = {
+  'denim-shorts': 'all',
+  'zipper-hoodie': ['M','L'],
+};
 ```
 
-So each product has a rotating stock pattern including one sold-out size, and the
-four lowest-popularity styles are entirely sold out — which gives the "In stock
-only" filter and the "Sold out" overlay something real to do.
-
-**Replace this with actual stock numbers before launch.**
+Customers can still ask for a sold-out size. The "In stock only" filter appears
+only when something is listed.
 
 ---
 
@@ -148,7 +145,7 @@ POOL = {
 These are currently **Unsplash photo IDs**, assembled into URLs by:
 
 ```js
-const U = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w||700}&q=80`;
+const U = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w||700}&q=65`;
 ```
 
 ### Swapping in your own photos
@@ -174,7 +171,7 @@ wide, then compressed (see [PERFORMANCE.md](PERFORMANCE.md) for target sizes).
 ```js
 // in _shared/catalog.js, inside RAW
 ['Terry Half Zip', 'sweatshirt', '340 GSM cotton terry',
-  20, 1, 'New', 82, 1, 'nv,bk,sn'],
+  20, 1, 'New', 'nv,bk,sn'],
 ```
 
 Then `./build.sh`. It now appears in the shop grid, the category counts, the
@@ -184,7 +181,7 @@ product page at `product.html?p=terry-half-zip`.
 Checks before you add:
 - `moq` is a realistic minimum for that style
 - `poolIndex` exists in that category's pool
-- `pop` above 63, unless you actually want it sold out
+- The slug in `SOLD_OUT` only if it really is sold out
 - every colour key exists in `PALETTE`
 
 ---
@@ -204,14 +201,10 @@ Not everything is in the catalogue. If you're hunting for something:
 
 | Data | Where |
 |---|---|
-| Quantity slabs and discounts | `SLABS` in `wholesale.html`, `cart.html`, `checkout.html` |
-| Coupon codes | `COUPONS` in `cart.html` and `checkout.html` |
-| Shipping thresholds and rates | Constants at the top of `cart.html` / `checkout.html` |
-| Size charts and fit blocks | `TOP_BLOCK`, `BOTTOM_BLOCK`, `GUIDE` in `size-guide.html` |
-| Pincode → city lookup | `PIN` in `checkout.html` |
-| Factory specs, team, timeline | `FACTORY`, `TEAM`, `STORY` in `about.html` |
-| Customisation services, FAQs | Inline in `wholesale.html` |
+| WhatsApp number, domain, form checks | `_shared/site.js` |
+| Size charts and fit blocks | `_shared/sizes.js` |
+| The enquiry picker and its message | `_shared/enquiry.js` |
+| Quantity slabs, customisation services, FAQs | Inline in `wholesale.html` |
+| Contact form topics | `DEPTS` in `about.html` |
 
-That these constants are duplicated across pages is deliberate for now — it keeps
-each page standalone — but it means **a slab or coupon change must be made in all
-three files**. Consolidating them is part of the foundation refactor.
+After changing anything in `_shared/`, run `./build.sh`.

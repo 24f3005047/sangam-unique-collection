@@ -4,6 +4,7 @@ const WA_NUMBER = '919839134898';
 
 function waSend(msg){
   window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  buttonProgress();
 }
 
 /* Full web address of a page on this site. Uses wherever the site is being
@@ -27,17 +28,22 @@ function shareLink(url, title){
   const menu = document.createElement('nav');
   menu.className = 'menu';
   menu.setAttribute('aria-label', 'Menu');
-  menu.hidden = true;
   menu.innerHTML = [['index.html','Home'], ['shop.html','Shop'], ['wholesale.html','Wholesale'],
-                    ['about.html','About & contact'], ['size-guide.html','Size guide']]
+                    ['about.html','About & contact'], ['size-guide.html','Size guide'],
+                    ['shop.html?saved=1','Saved styles']]
     .map(([href, name]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${name}</a>`).join('');
   bar.appendChild(menu);
 
-  const set = open => { menu.hidden = !open; btn.setAttribute('aria-expanded', open); };
-  btn.addEventListener('click', () => set(menu.hidden));
+  const isOpen = () => menu.classList.contains('open');
+  const set = open => {
+    menu.style.setProperty('--ox', btn.offsetLeft + btn.offsetWidth / 2 - menu.offsetLeft + 'px');
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  };
+  btn.addEventListener('click', () => set(!isOpen()));
   menu.addEventListener('click', e => { if(e.target.closest('a')) set(false); });
-  document.addEventListener('click', e => { if(!bar.contains(e.target)) set(false); });
-  document.addEventListener('keydown', e => { if(e.key === 'Escape') set(false); });
+  document.addEventListener('click', e => { if(isOpen() && !bar.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && isOpen()){ set(false); btn.focus(); } });
 })();
 
 /* fetch the next page as soon as a finger or pointer lands on its link */
@@ -102,3 +108,17 @@ function fieldProblem(kind, raw){
   document.querySelectorAll('form .ok').forEach(ok =>
     ok.closest('form').addEventListener('input', () => ok.classList.remove('show')));
 })();
+
+/* Pop-up panels. While one is closed it is inert, so the keyboard and screen
+   readers skip it; while one is open, everything behind it is. */
+function setPanel(id, open){
+  const el = document.getElementById(id);
+  if(open === el.classList.contains('show')) return;
+  el.classList.toggle('show', open);
+  el.inert = !open;
+  if(open) el.returnTo = document.activeElement;
+  document.querySelectorAll('.shell, .fabs').forEach(x => { x.inert = open; });
+  if(open){
+    el.querySelector('button').focus({preventScroll:true});
+  } else el.returnTo?.focus({preventScroll:true});
+}

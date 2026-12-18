@@ -1,5 +1,9 @@
 # Performance
 
+> **Background note from an earlier version.** Parts of this describe a cart, prices,
+> reviews or business details the site no longer has. For the site as it is now, see
+> the [README](../README.md), [PAGES.md](PAGES.md) and [BEFORE-GOING-LIVE.md](BEFORE-GOING-LIVE.md).
+
 Your buyers are shop owners on phones, often on patchy 4G in a market. Speed is
 not a vanity metric here — it decides whether the page is seen at all.
 

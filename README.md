@@ -11,15 +11,15 @@ size of the lot, so every order is quoted individually. Every page carries three
 fixed round buttons in the bottom-right corner: **WhatsApp, call, and directions.**
 Those are the order channels.
 
-> **Status: prototype.** No backend, no database, no payments. Business details,
-> product photos, reviews and factory figures are placeholders.
+> **Status: nearly ready.** No backend, no database, no payments. The product
+> list, its photos and the web address are still placeholders.
 > **Read [`docs/BEFORE-GOING-LIVE.md`](docs/BEFORE-GOING-LIVE.md) before publishing.**
 
 ---
 
 ## Quick start
 
-No build step, no dependencies, no server required.
+Nothing to install and no server required.
 
 ```bash
 # just open it
@@ -48,16 +48,24 @@ index.html            Home — hero showcase, category selector, product grid
 shop.html             Catalogue — 38 styles, sidebar filters, sort, pagination
 product.html          Product detail — loads any style via ?p=slug
 wholesale.html        B2B — capability, quantity slabs, process, enquiry form
-about.html            Story, factory, stores, contact
+about.html            About the business, contact form
 size-guide.html       Measurements, fit finder, tolerances
 
 _shared/catalog.js    Single source of truth for products, categories, colours
 _shared/contact.html  The floating WhatsApp / call / directions buttons
 _shared/contact.css   Styles for those buttons
-build.sh              Injects the catalogue into all six pages
+_shared/site.js, .css WhatsApp number, domain, menu, form checks, common styles
+_shared/theme.js      Picks light or dark before the page is drawn
+_shared/ui.css, .js   Dark colours, theme switch, hearts and the button effects
+_shared/enquiry.js    The colour and size picker behind every Enquire button
+_shared/sizes.js      Size charts
+p/                    One small page per product, for WhatsApp photo previews
+og-cover.jpg          Picture shown when a page link is shared
+build.sh              Copies _shared/ into the pages and makes p/
+check.py              Finds broken links and out-of-date pages before publishing
 sitemap.xml           The six pages, for search engines
 robots.txt            Allows everything, points at the sitemap
-docs/                 Documentation (start with ARCHITECTURE.md)
+docs/                 Documentation (start with PAGES.md)
 ```
 
 Six pages. `cart.html` and `checkout.html` were removed when the project became a
@@ -87,6 +95,7 @@ small page in `p/` (made by `build.sh`) that carries its photo.
 | WhatsApp number (`WA_NUMBER`), domain (`SITE_URL`) | `_shared/site.js` | `./build.sh` |
 | The enquiry picker | `_shared/enquiry.js`, `enquiry.css` | `./build.sh` |
 | Size charts | `_shared/sizes.js` | `./build.sh` |
+| Dark theme colours and button effects | `_shared/ui.css`, `ui.js` | `./build.sh` |
 
 `build.sh` copies the shared files into the pages; never edit a copy inside a
 page. The call and WhatsApp buttons and footer links still hold the number as
@@ -100,7 +109,7 @@ catalogue holds **no prices**.
 ## Hosting
 
 Static files, hosted on Vercel with no build step on the server: run
-`./build.sh`, commit and push. Note that Vercel's free plan is limited to
+`./build.sh` and `python check.py`, commit and push. Note that Vercel's free plan is limited to
 non-commercial use. Steps and details: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ---
@@ -109,22 +118,16 @@ non-commercial use. Steps and details: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md
 
 | Document | What's in it |
 |---|---|
-| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the site is put together and why |
-| [DATA-MODEL.md](docs/DATA-MODEL.md) | Product catalogue format, adding products |
-| [BUSINESS-RULES.md](docs/BUSINESS-RULES.md) | Every price, discount, tax and stock rule |
-| [DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md) | Colours, type, components, the planned redesign |
 | [PAGES.md](docs/PAGES.md) | Page-by-page reference with URL parameters |
-| [BEFORE-GOING-LIVE.md](docs/BEFORE-GOING-LIVE.md) | **Every placeholder that must be replaced** |
-| [ROADMAP.md](docs/ROADMAP.md) | Phased plan for what's next |
-| [SEO.md](docs/SEO.md) | Meta tags, schema, keywords, local search |
-| [ACCESSIBILITY.md](docs/ACCESSIBILITY.md) | Audit results and the fix plan |
-| [PERFORMANCE.md](docs/PERFORMANCE.md) | Load speed, images, Core Web Vitals |
-| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Domain, hosting, DNS, going live |
-| [WHATSAPP-INTEGRATION.md](docs/WHATSAPP-INTEGRATION.md) | Wiring the forms to WhatsApp |
-| [TESTING.md](docs/TESTING.md) | How every page was verified, how to re-run |
-| [CODE-CONVENTIONS.md](docs/CODE-CONVENTIONS.md) | Naming and structure rules |
-| [FUTURE-FEATURES.md](docs/FUTURE-FEATURES.md) | Longer-term ideas, sized and prioritised |
+| [DATA-MODEL.md](docs/DATA-MODEL.md) | Product catalogue format, adding products and photos |
+| [BEFORE-GOING-LIVE.md](docs/BEFORE-GOING-LIVE.md) | **Everything still to be replaced or confirmed** |
+| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Vercel, domain, going live |
+| [TESTING.md](docs/TESTING.md) | What to check after a change |
+| [FUTURE-FEATURES.md](docs/FUTURE-FEATURES.md) | Features to build, in order |
 | [CHANGELOG.md](docs/CHANGELOG.md) | What was built, in order |
+
+The other files in `docs/` are background notes from earlier versions, when the
+site had a cart and prices. Each says so at the top.
 
 ---
 
@@ -136,7 +139,8 @@ non-commercial use. Steps and details: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md
 - All three forms (home rate-list, wholesale enquiry, contact) compose a
   formatted WhatsApp message from what was typed and open the chat — no
   backend needed
-- Browsing all 38 styles — same catalogue on every page — with filters for category, size, colour, stock and collection
+- Browsing all 38 styles — same catalogue on every page — with search and filters for category, size and colour. The address remembers
+  the filters, so Back returns to the same list
 - Product pages for any style via `product.html?p=slug`
 - A size guide with a fit finder that recommends a size and explains why
 - Quantity slabs explained without numbers, so nothing on the page can go stale
@@ -155,9 +159,9 @@ non-commercial use. Steps and details: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md
 
 ## Tech
 
-Plain HTML, CSS and JavaScript. No framework, no build tooling, no npm
-dependencies for the site itself. Playwright is used only for testing.
+Plain HTML, CSS and JavaScript. No framework and no npm dependencies. `build.sh`
+and `check.py` need only Python 3.
 
 This was a deliberate choice: the site is small, the hosting is free and static,
-and a manufacturer's website should still work in five years without anyone
+and a clothing supplier's website should still work in five years without anyone
 having to update a dependency tree.

@@ -1,5 +1,9 @@
 # WhatsApp integration
 
+> **Background note from an earlier version.** Parts of this describe a cart, prices,
+> reviews or business details the site no longer has. For the site as it is now, see
+> the [README](../README.md), [PAGES.md](PAGES.md) and [BEFORE-GOING-LIVE.md](BEFORE-GOING-LIVE.md).
+
 > **Status: built.** As of v0.9 all of this is live. Every page carries
 > `WA_NUMBER`, `waSend()` and `waEnquire()`; the floating buttons are on all six
 > pages; the card, hero and product-page Enquire buttons all compose a message;

@@ -1,5 +1,9 @@
 # Accessibility
 
+> **Background note from an earlier version.** Parts of this describe a cart, prices,
+> reviews or business details the site no longer has. For the site as it is now, see
+> the [README](../README.md), [PAGES.md](PAGES.md) and [BEFORE-GOING-LIVE.md](BEFORE-GOING-LIVE.md).
+
 Current state, measured — not estimated — plus what to fix and how.
 
 **Target: WCAG 2.1 Level AA.**

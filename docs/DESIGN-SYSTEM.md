@@ -1,5 +1,9 @@
 # Design system
 
+> **Background note from an earlier version.** Parts of this describe a cart, prices,
+> reviews or business details the site no longer has. For the site as it is now, see
+> the [README](../README.md), [PAGES.md](PAGES.md) and [BEFORE-GOING-LIVE.md](BEFORE-GOING-LIVE.md).
+
 The visual language of the site — what it is now, and where it's going.
 
 ---
@@ -32,7 +36,7 @@ Every page declares the same custom properties. These are the source of truth.
   /* ink — text and solid surfaces */
   --ink:      #0e0e10;   /* headings, primary buttons, active states */
   --ink-2:    #3d3d42;   /* body copy */
-  --ink-3:    #7a7a82;   /* secondary, captions, placeholders */
+  --ink-3:    #65656d;   /* secondary, captions, placeholders */
 
   /* surfaces */
   --paper:    #ffffff;   /* cards, the shell */
