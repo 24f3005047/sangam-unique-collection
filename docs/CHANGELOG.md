@@ -4,6 +4,17 @@ What was built, in order, with the reasoning where it matters.
 
 ---
 
+## v0.12 — Ready for Vercel
+
+- `vercel.json` and `.vercelignore`: plain static deployment that publishes the
+  website only, not the docs or build files.
+- A `404.html` page.
+- Changing `SITE_URL` and running `./build.sh` now moves every page, the sitemap
+  and `robots.txt` to the new address.
+- Product link pages no longer depend on the domain.
+
+---
+
 ## v0.11 — Ask the rate with colour, sizes and photo
 
 - **One enquiry picker** behind every Enquire button and on the product page:

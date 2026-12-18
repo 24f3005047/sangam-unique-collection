@@ -1,172 +1,61 @@
-# Deployment
+# Deployment (Vercel)
 
-Getting the site from a folder on your machine to a real address, for free.
+The site is plain static files. There is no build step on the host: run
+`./build.sh` on your computer, commit the result, and push.
 
----
+## Read this first: the free plan
 
-## Domain
+Vercel's [Terms of Service](https://vercel.com/legal/terms) (section 4) limit
+the free Hobby plan to "personal or non-commercial use", and say Vercel may
+disable Hobby deployments without notice. A clothing business's catalogue is
+likely commercial, even with no payments on it. (Checked 2026-12-19.)
 
-**Recommended: `sangamunique.com`**, with `sangamcollection.in` bought
-defensively and redirected to it.
+The site does not depend on Vercel, so it can move to another static host by
+uploading the same files. Check that host's terms before choosing it, and add
+the headers from `vercel.json` in its own format.
 
-Reasoning: `.com` reads as established to a buyer who doesn't know you; `.in` is
-cheap, trusted in Indian B2B and worth owning so a competitor can't take it.
-Avoid `sangamuniquecollection.com` — too long to say over the phone, which
-matters when a shop owner is writing it on a delivery note.
+## First deployment
 
-**Where to buy.** Cloudflare Registrar sells at wholesale cost with no renewal
-markup — the cheapest honest option, though you must move DNS to Cloudflare
-first. Namecheap is straightforward and fairly priced. I'd avoid GoDaddy: cheap
-first year, steep renewals, and constant upsells.
+1. Push the repository to GitHub.
+2. At vercel.com, sign in with GitHub, then **Add New → Project** and import
+   the repository.
+3. Leave the framework preset as **Other** and the build and output settings
+   empty. Press **Deploy**.
+4. Note the address Vercel gives you (`something.vercel.app`).
+5. Put it in `SITE_URL` in `_shared/site.js`, run `./build.sh`, commit, push.
 
-Buy for **at least 3 years** if you can. Domain age is a small but real trust
-signal, and it saves you from forgetting to renew.
+After that, every push to `main` publishes itself.
 
-> I haven't checked availability or current pricing — check before you commit.
+## Using your own domain later
 
----
+A `.vercel.app` address is free. A custom domain costs money to register but
+can be added under **Project → Settings → Domains**. Then change `SITE_URL`
+again, run `./build.sh`, commit and push.
 
-## Hosting
+## What gets published
 
-Any of these will host this site free, permanently, with HTTPS and a global CDN.
-Ranked for this project:
+| File | Purpose |
+|---|---|
+| `vercel.json` | Plain static site, plus three security headers |
+| `.vercelignore` | Keeps docs, `_shared/`, the build and test scripts off the website |
+| `404.html` | Shown for a wrong address |
+| `p/` | Product link pages. They must be committed, or photo previews break |
 
-**1. Cloudflare Pages** — fastest network in India specifically, unlimited
-bandwidth on the free plan, and if the domain is already at Cloudflare the DNS is
-one click. Best choice.
+Real product photos go in a `photos/` folder, committed with the rest.
 
-**2. Netlify** — the friendliest to set up. Drag the folder onto their dashboard
-and it's live in thirty seconds. 100 GB/month bandwidth free, which is plenty.
-Form handling included, which is genuinely useful here.
+## Free plan limits
 
-**3. GitHub Pages** — free and reliable, but no built-in form handling and
-slightly slower from India. Fine if you're already using git.
+100 GB of data transfer and 1 million requests a month. Photos are loaded from
+Unsplash for now; your own photos will count towards the transfer limit, so keep
+each under about 200 KB.
 
-**Avoid** shared cPanel hosting sold with the domain. You'd pay monthly for
-something slower than the free options.
+## After each deployment, on a real phone
 
----
+- [ ] Home, shop, a product and the menu open
+- [ ] Send one enquiry and check the message and photo preview
+- [ ] The call, WhatsApp and directions buttons work
+- [ ] A wrong address shows the "Page not found" page
+- [ ] `/docs/ROADMAP.md` shows "Page not found"
 
-## Getting it live — the fast way
-
-**Netlify, no git required, about two minutes:**
-
-1. Sign up at netlify.com
-2. Drag the project folder onto the "Deploy" area
-3. You get a live URL like `sangam-abc123.netlify.app` immediately
-4. Site settings → Domain management → Add custom domain
-5. Follow their DNS instructions at your registrar
-6. HTTPS turns on automatically within an hour
-
-To update: drag the folder again. That's the whole workflow.
-
----
-
-## Getting it live — the proper way
-
-Worth the extra half hour because you get version history and one-command deploys.
-
-```bash
-cd /path/to/sangam
-git init
-git add .
-git commit -m "Sangam storefront"
-git branch -M main
-git remote add origin https://github.com/YOURNAME/sangam-site.git
-git push -u origin main
-```
-
-Then in Cloudflare Pages or Netlify: connect the repo, and set
-
-- **Build command:** `bash build.sh`
-- **Output directory:** `.` (the root — there's no build output folder)
-
-Now every `git push` deploys automatically, and every deploy is revertible.
-
-Add a `.gitignore`:
-
-```
-node_modules/
-*.png
-!assets/**/*.png
-audit.js
-*check*.js
-final.js
-m.js
-k2.js
-```
-
-(The `*check*.js` files are the Playwright test scripts — keep them locally, or
-move them to a `tests/` folder and commit them properly. See
-[TESTING.md](TESTING.md).)
-
----
-
-## DNS
-
-At your registrar, for a Netlify or Cloudflare Pages site:
-
-| Type | Name | Value |
-|---|---|---|
-| CNAME | `www` | `your-site.pages.dev` *(or `.netlify.app`)* |
-| A / ALIAS | `@` | as your host instructs |
-
-Prefer whichever host's own instructions say — they differ slightly and both
-handle the apex-domain case for you.
-
-**Pick one canonical version** — `https://sangamunique.com` *or*
-`https://www.sangamunique.com` — and 301-redirect the other. Serving both
-splits your SEO signal in half. Both hosts do this in one setting.
-
-DNS takes anywhere from ten minutes to a few hours to propagate. HTTPS
-certificates issue automatically once DNS resolves.
-
----
-
-## Before you flip the switch
-
-- [ ] Work through **[BEFORE-GOING-LIVE.md](BEFORE-GOING-LIVE.md)** completely
-- [ ] Real business details everywhere — phone, address, email, GSTIN
-- [ ] Fake testimonials removed or replaced
-- [ ] Real product photos in place
-- [ ] The four policy pages exist
-- [ ] "Demo storefront" removed from every footer
-- [ ] The checkout demo banner removed or the checkout disabled
-- [ ] SEO head tags and OG images on every page ([SEO.md](SEO.md))
-- [ ] Favicon in place
-- [ ] `robots.txt` and `sitemap.xml`
-- [ ] Every form goes somewhere real ([WHATSAPP-INTEGRATION.md](WHATSAPP-INTEGRATION.md))
-- [ ] Tested on a real phone on mobile data, not just a desktop browser
-- [ ] Lighthouse mobile run
-
----
-
-## After launch
-
-**Analytics.** Skip Google Analytics — it's heavy, needs a cookie banner under
-Indian data rules, and gives you more than you need. Use **Cloudflare Web
-Analytics** (free, no cookies, no banner required, one script tag) or **Plausible**
-(paid, excellent). What you actually want to know: which pages wholesale buyers
-land on, and where they leave.
-
-**Search Console.** Add the property, submit the sitemap, and check it monthly
-for what people searched to find you. This is the closest thing to free market
-research you'll get.
-
-**Backups.** If it's in git, it's backed up. If you deployed by dragging a folder,
-keep a copy somewhere that isn't your laptop.
-
----
-
-## Costs
-
-| | Free | Paid |
-|---|---|---|
-| Hosting | Cloudflare Pages / Netlify | — |
-| HTTPS | Included | — |
-| CDN | Included | — |
-| Analytics | Cloudflare Web Analytics | Plausible |
-| Domain | — | ~₹800–1,500/year |
-| Email at your domain | — | Zoho Mail has a free tier for one domain |
-
-The realistic running cost of this site is the domain and nothing else.
+Before telling customers about the site, work through
+[BEFORE-GOING-LIVE.md](BEFORE-GOING-LIVE.md).

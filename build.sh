@@ -46,14 +46,24 @@ for f in PAGES:
     p.write_text(src, encoding='utf8')
     print('updated  ->', f)
 
-# ---------- one link page per product ----------
+# ---------- one place for the domain ----------
+# Whatever address the sitemap currently holds is swapped for SITE_URL everywhere.
 def block(pattern):
     return re.search(pattern, cat, re.S).group(1)
 
 def slugify(name):
     return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
 
-site = re.search(r"SITE_URL\s*=\s*'([^']+)'", pathlib.Path('_shared/site.js').read_text(encoding='utf8')).group(1)
+site = re.search(r"SITE_URL\s*=\s*'([^']+)'", pathlib.Path('_shared/site.js').read_text(encoding='utf8')).group(1).rstrip('/')
+old = re.search(r'<loc>(https?://[^/<]+)', pathlib.Path('sitemap.xml').read_text(encoding='utf8')).group(1)
+if old != site:
+    for f in PAGES + ['sitemap.xml', 'robots.txt']:
+        p = pathlib.Path(f)
+        text = p.read_text(encoding='utf8')
+        p.write_text(re.sub(re.escape(old) + r'(?![\w.-])', lambda m: site, text), encoding='utf8')
+    print('domain   ->', old, 'changed to', site)
+
+# ---------- one link page per product ----------
 pools = {k: ast.literal_eval(v) for k, v in re.findall(r'(\w+):\s*(\[.*?\])', block(r'const POOL = \{(.*?)\n\};'))}
 rows = ast.literal_eval('[' + block(r'const RAW = \[\n(.*?)\n\];') + ']')
 photos = ast.literal_eval('{' + block(r'const PHOTOS = \{(.*?)\n\};') + '}')
@@ -87,7 +97,6 @@ def link_page(filename, title, text, photo, target):
 <meta property="og:site_name" content="Sangam Unique Collection">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(text)}">
-<meta property="og:url" content="{e(site)}/p/{filename}">
 <meta property="og:image" content="{e(photo_url(photo))}">
 <meta name="twitter:card" content="summary_large_image">
 <script>location.replace('{target}');</script>

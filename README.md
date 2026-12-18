@@ -97,6 +97,14 @@ catalogue holds **no prices**.
 
 ---
 
+## Hosting
+
+Static files, hosted on Vercel with no build step on the server: run
+`./build.sh`, commit and push. Note that Vercel's free plan is limited to
+non-commercial use. Steps and details: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+
+---
+
 ## Documentation
 
 | Document | What's in it |

@@ -1,0 +1,6 @@
+# Working files. Kept in git, but not published on the website.
+docs
+_shared
+README.md
+build.sh
+vcheck.js
