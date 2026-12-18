@@ -1,6 +1,6 @@
 # Sangam Unique Collection — Website
 
-A frontend storefront for a Ludhiana-based clothing manufacturer selling **wholesale
+A frontend storefront for a Lucknow clothing supplier (owner Manoj Verma, started 2021) selling **wholesale
 and retail**: lowers, sweatshirts, shirts, t-shirts, hoodies, jackets, cargos,
 shorts and baggy tees.
 

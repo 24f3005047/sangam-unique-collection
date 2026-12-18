@@ -31,9 +31,9 @@ Products are defined as compact arrays in `RAW`, then expanded into full objects
 One row:
 
 ```js
-// [ name, cat, fabric, moq, poolIndex, tag, pop, newRank, rating, reviews, colourKeys ]
+// [ name, cat, fabric, moq, poolIndex, tag, pop, newRank, colourKeys ]
 ['Varsity Bomber Jacket', 'jacket', 'Fleece body, PU sleeves',
-  20, 0, 'Hot', 100, 1, 4.7, 128, 'bk,iv,tn,ol,pl'],
+  20, 0, 'Hot', 100, 1, 'bk,iv,tn,ol,pl'],
 ```
 
 | Field | Type | Meaning |
@@ -46,8 +46,6 @@ One row:
 | `tag` | string | `'New'`, `'Bestseller'`, `'Hot'` or `''`. Drives the badge and the Collection filter |
 | `pop` | number | Popularity 0–100. Sorts "Most popular" — **and anything ≤ 63 is treated as sold out** |
 | `newRank` | number | Lower is newer. Sorts "Newest first" |
-| `rating` | number | 1–5, one decimal |
-| `reviews` | number | Review count |
 | `colourKeys` | string | Comma-separated keys from `PALETTE` |
 
 **There are no price columns, on purpose.** Rates depend on the size of the lot
@@ -176,7 +174,7 @@ wide, then compressed (see [PERFORMANCE.md](PERFORMANCE.md) for target sizes).
 ```js
 // in _shared/catalog.js, inside RAW
 ['Terry Half Zip', 'sweatshirt', '340 GSM cotton terry',
-  1349, 2499, 690, 20, 1, 'New', 82, 1, 4.5, 0, 'nv,bk,sn'],
+  20, 1, 'New', 82, 1, 'nv,bk,sn'],
 ```
 
 Then `./build.sh`. It now appears in the shop grid, the category counts, the

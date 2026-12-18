@@ -26,7 +26,9 @@
 <meta name="twitter:description" content="Who we are: a Lucknow clothing supplier stocking shops, distributors and wholesalers across India. How we work, what we stock, and how to reach us.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet"></noscript>
 <style>
 /* ============================================================
    SANGAM — ABOUT / CONTACT PAGE
@@ -355,6 +357,27 @@ footer ul a:hover{color:#fff}
 
 /* the hidden toast must not peek up from the bottom edge on phones */
 .toast:not(.show){visibility:hidden}
+
+/* ---------- Smoothness and touch ---------- */
+@view-transition{navigation:auto}                      /* soft cross-fade between pages */
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2.5px solid var(--violet);outline-offset:2px}
+.btn:active,.chip:active,.rchip:active,.eq-send:active,.eq-size button:active,.eq-colours button:active{transform:scale(.96)}
+dialog[open]{animation:rise .24s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media (hover:none){ .card:hover{transform:none;box-shadow:none} .card:hover .thumb img{transform:none} }
+@media (max-width:860px){
+  .hero > .stage{order:-1;min-height:300px}            /* clothes first on a phone */
+}
+@media (max-width:520px){
+  .eq-box{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0}   /* bottom sheet */
+}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+.field input:user-invalid{border-color:#c2410c}
 /*</shared:site.css>*/
 </style>
 <script type="application/ld+json">
@@ -366,6 +389,8 @@ footer ul a:hover{color:#fff}
   "description": "Clothing supplier in Lucknow. We source from garment factories and supply shops, distributors and wholesalers across India.",
   "url": "https://www.sangamuniquecollection.com/",
   "telephone": "+91-9839134898",
+  "foundingDate": "2021",
+  "founder": { "@type": "Person", "name": "Manoj Verma" },
   "priceRange": "Quoted per order",
   "address": {
     "@type": "PostalAddress",
@@ -412,121 +437,26 @@ footer ul a:hover{color:#fff}
   <!-- ======= HERO ======= -->
   <div class="hero">
     <div>
-      <span class="eyebrow">Our story</span>
-      <h1>Two machines,<br>a rented shed,<br>and <em>stubbornness.</em></h1>
-      <p>Sangam started in 1998 in a shed off the Gill Road in Ludhiana, with two second-hand machines and an order for forty pairs of lowers. My father stitched, my mother checked, and I delivered on a cycle.</p>
-      <p>Twenty-eight years later we run our own unit, make our own fabric and ship to shops in more than 180 towns. What hasn't changed is the rule we started with: charge the shopkeeper and the walk-in customer a price you'd be happy to pay yourself.</p>
+      <span class="eyebrow">About us</span>
+      <h1>Clothing from<br>Lucknow,<br><em>since 2021.</em></h1>
+      <p>Sangam Unique Collection was started in 2021 by Manoj Verma in Lucknow, Uttar Pradesh.</p>
+      <p>We supply lowers, sweatshirts, shirts, t-shirts, hoodies, jackets, cargos, shorts and baggy tees to retail customers, shops and wholesalers. Pick a style, choose your sizes and ask us for the rate on WhatsApp.</p>
       <div class="sign">
         <div>
-          <div class="nm">Rajinder Singh</div>
-          <small>Founder</small>
+          <div class="nm">Manoj Verma</div>
+          <small>Owner</small>
         </div>
       </div>
     </div>
     <div class="collage">
-      <div><img width="700" height="875" loading="lazy" decoding="async" alt="Our unit in Ludhiana" onerror="this.classList.add('ph');this.alt=''"
-        src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=80"></div>
+      <div><img width="700" height="875" loading="lazy" decoding="async" alt="Sweatshirts" onerror="this.classList.add('ph');this.alt=''"
+        src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=65"></div>
       <div><img width="700" height="875" loading="lazy" decoding="async" alt="Finished stock" onerror="this.classList.add('ph');this.alt=''"
-        src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"></div>
-      <div><img width="700" height="875" loading="lazy" decoding="async" alt="Cutting table" onerror="this.classList.add('ph');this.alt=''"
-        src="https://images.unsplash.com/photo-1548883354-7622d03aca27?auto=format&fit=crop&w=600&q=80"></div>
+        src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=65"></div>
+      <div><img width="700" height="875" loading="lazy" decoding="async" alt="Cargo trousers" onerror="this.classList.add('ph');this.alt=''"
+        src="https://images.unsplash.com/photo-1548883354-7622d03aca27?auto=format&fit=crop&w=600&q=65"></div>
     </div>
   </div>
-
-  <!-- ======= NUMBERS ======= -->
-  <div class="nums">
-    <div><b>1998</b><span>Year we started</span></div>
-    <div><b>62</b><span>People employed</span></div>
-    <div><b>25k</b><span>Pieces a month</span></div>
-    <div><b>180+</b><span>Towns supplied</span></div>
-    <div><b>1,400</b><span>Repeat buyers</span></div>
-  </div>
-
-  <!-- ======= TIMELINE ======= -->
-  <section id="story">
-    <div class="sec-head">
-      <span class="eyebrow">How we got here</span>
-      <h2>Twenty-eight years,<br>one street at a time</h2>
-      <p>No investors, no shortcuts. Every machine on the floor was bought out of what the last year earned.</p>
-    </div>
-    <div class="tl">
-      <div class="tl-years" id="tlYears"></div>
-      <div class="tl-panel" id="tlPanel"></div>
-    </div>
-  </section>
-
-  <!-- ======= VALUES ======= -->
-  <section>
-    <div class="sec-head">
-      <span class="eyebrow">What we hold to</span>
-      <h2>Four rules we don't bend</h2>
-    </div>
-    <div class="vals">
-      <div class="val"><span class="em">⚖️</span><b>One honest price</b>
-        <p>The rate we quote a first-time buyer is the rate we quote our oldest customer. No inflated MRP to discount from later.</p></div>
-      <div class="val"><span class="em">✂️</span><b>Nothing job-worked out</b>
-        <p>Cutting, stitching, checking and packing all happen here. If something goes wrong we can name the table it went wrong on.</p></div>
-      <div class="val"><span class="em">🤝</span><b>Small orders welcome</b>
-        <p>Twenty pieces gets you the same fabric and finishing as two thousand. Everyone starts somewhere.</p></div>
-      <div class="val"><span class="em">🧑‍🏭</span><b>Paid on the first</b>
-        <p>Wages go out on the first of the month, every month, including the months business was bad. It has never once slipped.</p></div>
-    </div>
-  </section>
-
-  <!-- ======= FACTORY ======= -->
-  <section id="factory">
-    <div class="sec-head">
-      <span class="eyebrow">Inside the unit</span>
-      <h2>What we can actually make</h2>
-      <p>12,000 sq ft across two floors on Industrial Area B. Come and see it — most of our biggest buyers did before they placed a first order.</p>
-    </div>
-    <div class="tabs" id="facTabs"></div>
-    <div class="tabpanel" id="facPanel"></div>
-  </section>
-
-  <!-- ======= TEAM ======= -->
-  <section>
-    <div class="sec-head">
-      <span class="eyebrow">Who you'll deal with</span>
-      <h2>The people on the phone</h2>
-      <p>Small team, direct lines. You won't be handed between four departments to change a size ratio.</p>
-    </div>
-    <div class="team" id="team"></div>
-  </section>
-
-  <!-- ======= VOICES ======= -->
-  <section id="voices">
-    <div class="sec-head">
-      <span class="eyebrow">In their words</span>
-      <h2>What buyers tell us</h2>
-    </div>
-    <div class="quotes" id="quotes"></div>
-  </section>
-
-  <!-- ======= STORES ======= -->
-  <section>
-    <div class="sec-head">
-      <span class="eyebrow">Find us</span>
-      <h2>Three places to meet</h2>
-      <p>Pick one to see it on the map. Walk-ins are fine at the outlet and the bazaar counter; the unit prefers an appointment.</p>
-    </div>
-    <div class="stores">
-      <div class="storelist" id="storeList"></div>
-      <div class="mapcard">
-        <div class="mapbox" id="mapbox">
-          <div class="road r1"></div><div class="road r2"></div><div class="road r3"></div>
-          <div class="blk" style="left:8%;top:12%;width:34%;height:24%"></div>
-          <div class="blk" style="left:64%;top:14%;width:26%;height:20%"></div>
-          <div class="blk" style="left:12%;top:56%;width:28%;height:22%"></div>
-          <div class="blk" style="left:66%;top:60%;width:24%;height:26%"></div>
-        </div>
-        <div class="mapfoot">
-          <div><b id="mapName">Factory &amp; head office</b><small id="mapAddr">Plot 44, Industrial Area B, Ludhiana</small></div>
-          <button class="btn ghost" style="padding:11px 18px" onclick="openDirections()">Directions</button>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ======= CONTACT ======= -->
   <section id="contact">
@@ -551,10 +481,10 @@ footer ul a:hover{color:#fff}
           <div class="copyrow"><button onclick="copyIt('manojomshivbtc@gmail.com', this)">Copy email</button></div>
         </div>
         <div class="ccard">
-          <div class="lbl">Head office &amp; unit</div>
-          <b>Plot 44, Industrial Area B</b>
-          <p>Ludhiana, Punjab 141003, India<br>GSTIN 03ABCDE1234F1Z5</p>
-          <div class="copyrow"><button onclick="copyIt('Plot 44, Industrial Area B, Ludhiana, Punjab 141003', this)">Copy address</button></div>
+          <div class="lbl">Location</div>
+          <b>Nishatganj, Lucknow</b>
+          <p>Uttar Pradesh, India</p>
+          <div class="copyrow"><button onclick="copyIt('Nishatganj, Lucknow, Uttar Pradesh', this)">Copy address</button></div>
         </div>
         <div class="ccard">
           <div class="lbl">Response times</div>
@@ -576,7 +506,7 @@ footer ul a:hover{color:#fff}
         <div class="row2">
           <div class="field"><label for="cName">Your name *</label><input id="cName" autocomplete="name" required placeholder="Om Sharma"></div>
           <div class="field"><label for="cPhone">Phone / WhatsApp *</label>
-            <input id="cPhone" autocomplete="tel" required type="tel" inputmode="tel" pattern="(?=(?:\D*\d){10})[0-9 +\-\(\)]{10,18}" placeholder="+91 98765 43210"></div>
+            <input id="cPhone" autocomplete="tel" required type="tel" inputmode="tel" placeholder="+91 98765 43210"></div>
         </div>
         <div class="row2">
           <div class="field"><label for="cEmail">Email</label><input id="cEmail" autocomplete="email" type="email" placeholder="you@example.com"></div>
@@ -596,8 +526,8 @@ footer ul a:hover{color:#fff}
   <!-- ======= RANGE ======= -->
   <section>
     <div class="sec-head">
-      <span class="eyebrow">What we make</span>
-      <h2>Nine categories, one floor</h2>
+      <span class="eyebrow">What we stock</span>
+      <h2>Nine categories</h2>
     </div>
     <div class="range" id="range"></div>
   </section>
@@ -605,8 +535,8 @@ footer ul a:hover{color:#fff}
   <!-- ======= BANNER ======= -->
   <div class="banner">
     <div>
-      <h2>Come see the unit.</h2>
-      <p>Most of our biggest buyers walked the floor before they placed a first order. Tell us when you're in Ludhiana and we'll keep an hour free.</p>
+      <h2>Visiting Lucknow?</h2>
+      <p>Message or call us before you come, so someone is free to show you the stock.</p>
     </div>
     <a class="btn" href="#contact">Book a visit
       <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -623,14 +553,14 @@ footer ul a:hover{color:#fff}
       </div>
       <div><h5>Shop</h5><ul id="fShop"></ul></div>
       <div><h5>Company</h5><ul>
-        <li><a href="#story">Our story</a></li><li><a href="#factory">The unit</a></li>
+        <li><a href="shop.html">Shop</a></li><li><a href="size-guide.html">Size guide</a></li>
         <li><a href="wholesale.html">Wholesale</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h5>Contact</h5><ul>
         <li><a href="tel:+919839134898">+91-9839134898</a></li><li><a href="mailto:manojomshivbtc@gmail.com">manojomshivbtc@gmail.com</a></li>
         <li><a href="https://wa.me/919839134898?text=Hello%20Sangam%20Unique%20Collection%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20range." target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
     </div>
     <div class="f-bot">
-      <span>© 2026 Sangam Unique Collection. Product photos and business details are placeholders for now.</span>
+      <span>© 2026 Sangam Unique Collection. Photos are for illustration. Ask us for actual product photos on WhatsApp.</span>
       <span>Nishatganj, Lucknow · Wholesale supply</span>
     </div>
   </footer>
@@ -646,7 +576,7 @@ footer ul a:hover{color:#fff}
    ============================================================ */
 
 /* an id is an Unsplash placeholder; anything with a "/" is our own file */
-const U = (id, w) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 700}&q=80`;
+const U = (id, w) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 700}&q=65`;
 
 /* photo pools, one per category ------------------------------------------ */
 const POOL = {
@@ -692,55 +622,55 @@ const PHOTOS = {
 };
 
 /* raw rows --------------------------------------------------------------- */
-/* [ name, cat, fabric, moq, poolIndex, tag, pop, newRank, rating, reviews, colourKeys ]
+/* [ name, cat, fabric, moq, poolIndex, tag, pop, newRank, colourKeys ]
    No prices live here on purpose: rates depend on the lot and are quoted per enquiry. */
 const RAW = [
-  ['Essential Cotton Tee',    'tshirt',     '180 GSM combed cotton',     20, 0, 'Bestseller',  98,  4, 4.6, 214, 'bk,wh,nv,gy,ol'],
-  ['Pique Polo Tee',          'tshirt',     '220 GSM matty pique',       20, 1, '',            74,  9, 4.4,  86, 'nv,wh,mr,bk'],
-  ['Acid Wash Crew Tee',      'tshirt',     '190 GSM garment dyed',      24, 2, 'New',         81,  1, 4.5,  62, 'ch,rd,ol,sk'],
-  ['Henley Full Sleeve Tee',  'tshirt',     '200 GSM slub cotton',       20, 3, '',            61, 14, 4.3,  41, 'bg,bk,nv'],
-  ['Striped Ringer Tee',      'tshirt',     '180 GSM bio-washed',        24, 4, '',            58, 16, 4.2,  37, 'wh,sk,mr'],
+  ['Essential Cotton Tee',    'tshirt',     '180 GSM combed cotton',     20, 0, 'Bestseller',  98,  4, 'bk,wh,nv,gy,ol'],
+  ['Pique Polo Tee',          'tshirt',     '220 GSM matty pique',       20, 1, '',            74,  9, 'nv,wh,mr,bk'],
+  ['Acid Wash Crew Tee',      'tshirt',     '190 GSM garment dyed',      24, 2, 'New',         81,  1, 'ch,rd,ol,sk'],
+  ['Henley Full Sleeve Tee',  'tshirt',     '200 GSM slub cotton',       20, 3, '',            61, 14, 'bg,bk,nv'],
+  ['Striped Ringer Tee',      'tshirt',     '180 GSM bio-washed',        24, 4, '',            58, 16, 'wh,sk,mr'],
 
-  ['Oversized Baggy Tee',     'baggy',      '240 GSM drop shoulder',     20, 0, 'Hot',         99,  2, 4.8, 176, 'bk,iv,ol,pl,gy'],
-  ['Street Graphic Baggy',    'baggy',      '240 GSM puff print',        20, 1, '',            88,  5, 4.6, 121, 'bk,wh,ch'],
-  ['Boxy Fit Heavy Tee',      'baggy',      '260 GSM loop knit',         24, 2, 'New',         70,  1, 4.5,  54, 'sn,bk,mt'],
-  ['Acid Wash Baggy Tee',     'baggy',      '250 GSM garment dyed',      24, 3, '',            72, 11, 4.4,  48, 'ch,pl,rd'],
+  ['Oversized Baggy Tee',     'baggy',      '240 GSM drop shoulder',     20, 0, 'Hot',         99,  2, 'bk,iv,ol,pl,gy'],
+  ['Street Graphic Baggy',    'baggy',      '240 GSM puff print',        20, 1, '',            88,  5, 'bk,wh,ch'],
+  ['Boxy Fit Heavy Tee',      'baggy',      '260 GSM loop knit',         24, 2, 'New',         70,  1, 'sn,bk,mt'],
+  ['Acid Wash Baggy Tee',     'baggy',      '250 GSM garment dyed',      24, 3, '',            72, 11, 'ch,pl,rd'],
 
-  ['Oxford Casual Shirt',     'shirt',      'Yarn dyed cotton oxford',   20, 0, '',            76,  7, 4.5,  93, 'sk,wh,nv,bg'],
-  ['Linen Blend Shirt',       'shirt',      '55% linen 45% cotton',      20, 1, 'Bestseller',  91,  3, 4.7, 138, 'iv,sn,ol,sk'],
-  ['Flannel Check Shirt',     'shirt',      'Brushed twill flannel',     24, 2, '',            66, 11, 4.3,  57, 'mr,ol,ch'],
-  ['Corduroy Overshirt',      'shirt',      '8-wale cotton corduroy',    20, 3, 'New',         69,  1, 4.6,  44, 'tn,ol,ch'],
-  ['Half Sleeve Cuban Shirt', 'shirt',      'Rayon viscose blend',       24, 4, '',            63, 13, 4.2,  39, 'iv,sk,mt'],
+  ['Oxford Casual Shirt',     'shirt',      'Yarn dyed cotton oxford',   20, 0, '',            76,  7, 'sk,wh,nv,bg'],
+  ['Linen Blend Shirt',       'shirt',      '55% linen 45% cotton',      20, 1, 'Bestseller',  91,  3, 'iv,sn,ol,sk'],
+  ['Flannel Check Shirt',     'shirt',      'Brushed twill flannel',     24, 2, '',            66, 11, 'mr,ol,ch'],
+  ['Corduroy Overshirt',      'shirt',      '8-wale cotton corduroy',    20, 3, 'New',         69,  1, 'tn,ol,ch'],
+  ['Half Sleeve Cuban Shirt', 'shirt',      'Rayon viscose blend',       24, 4, '',            63, 13, 'iv,sk,mt'],
 
-  ['Fleece Pullover Hoodie',  'hoodie',     '330 GSM brushed fleece',    20, 0, 'Hot',         96,  2, 4.8, 189, 'bk,gy,nv,ol,mr'],
-  ['Zipper Hoodie',           'hoodie',     '340 GSM with YKK zip',      20, 1, '',            84,  6, 4.6, 112, 'ch,nv,bk'],
-  ['Oversized Hoodie',        'hoodie',     '380 GSM heavy loopback',    24, 2, 'New',         79,  1, 4.7,  68, 'sn,bk,pl,mt'],
-  ['Sherpa Lined Hoodie',     'hoodie',     '400 GSM with sherpa inner', 24, 3, '',            73, 10, 4.5,  51, 'bg,ch,ol'],
+  ['Fleece Pullover Hoodie',  'hoodie',     '330 GSM brushed fleece',    20, 0, 'Hot',         96,  2, 'bk,gy,nv,ol,mr'],
+  ['Zipper Hoodie',           'hoodie',     '340 GSM with YKK zip',      20, 1, '',            84,  6, 'ch,nv,bk'],
+  ['Oversized Hoodie',        'hoodie',     '380 GSM heavy loopback',    24, 2, 'New',         79,  1, 'sn,bk,pl,mt'],
+  ['Sherpa Lined Hoodie',     'hoodie',     '400 GSM with sherpa inner', 24, 3, '',            73, 10, 'bg,ch,ol'],
 
-  ['Crew Neck Sweatshirt',    'sweatshirt', '320 GSM fleece',            20, 0, '',            80,  8, 4.5,  97, 'gy,bk,nv,mr'],
-  ['Colour Block Sweatshirt', 'sweatshirt', '340 GSM cut & sew',         24, 1, 'Bestseller',  87,  4, 4.6, 104, 'nv,rd,ol'],
-  ['Embroidered Sweatshirt',  'sweatshirt', '330 GSM chest embroidery',  24, 2, '',            68, 10, 4.4,  46, 'bk,bg,pl'],
-  ['Half Zip Sweatshirt',     'sweatshirt', '350 GSM with stand collar', 20, 3, 'New',         71,  1, 4.5,  38, 'sn,ch,mt'],
+  ['Crew Neck Sweatshirt',    'sweatshirt', '320 GSM fleece',            20, 0, '',            80,  8, 'gy,bk,nv,mr'],
+  ['Colour Block Sweatshirt', 'sweatshirt', '340 GSM cut & sew',         24, 1, 'Bestseller',  87,  4, 'nv,rd,ol'],
+  ['Embroidered Sweatshirt',  'sweatshirt', '330 GSM chest embroidery',  24, 2, '',            68, 10, 'bk,bg,pl'],
+  ['Half Zip Sweatshirt',     'sweatshirt', '350 GSM with stand collar', 20, 3, 'New',         71,  1, 'sn,ch,mt'],
 
-  ['Varsity Bomber Jacket',   'jacket',     'Fleece body, PU sleeves',   20, 0, 'Hot',        100,  1, 4.7, 128, 'bk,iv,tn,ol,pl'],
-  ['Puffer Jacket',           'jacket',     'Quilted poly fill',         20, 1, '',            83,  6, 4.6,  91, 'bk,nv,ol'],
-  ['Denim Trucker Jacket',    'jacket',     '12 oz washed denim',        20, 2, 'New',         77,  2, 4.5,  63, 'sk,ch,iv'],
-  ['Windcheater Jacket',      'jacket',     'Nylon with mesh lining',    24, 3, '',            65, 12, 4.3,  42, 'bk,rd,nv'],
+  ['Varsity Bomber Jacket',   'jacket',     'Fleece body, PU sleeves',   20, 0, 'Hot',        100,  1, 'bk,iv,tn,ol,pl'],
+  ['Puffer Jacket',           'jacket',     'Quilted poly fill',         20, 1, '',            83,  6, 'bk,nv,ol'],
+  ['Denim Trucker Jacket',    'jacket',     '12 oz washed denim',        20, 2, 'New',         77,  2, 'sk,ch,iv'],
+  ['Windcheater Jacket',      'jacket',     'Nylon with mesh lining',    24, 3, '',            65, 12, 'bk,rd,nv'],
 
-  ['Cotton Jogger Lower',     'lower',      '240 GSM with rib cuff',     20, 0, 'Bestseller',  93,  3, 4.6, 156, 'bk,gy,nv,ol'],
-  ['Fleece Track Lower',      'lower',      '300 GSM brushed inner',     20, 1, '',            72,  9, 4.4,  74, 'ch,bk,mr'],
-  ['Slim Fit NS Lower',       'lower',      '4-way stretch lycra',       24, 2, '',            64, 12, 4.2,  58, 'bk,nv,gy'],
-  ['Wide Leg Sweat Pant',     'lower',      '320 GSM loopback',          24, 3, 'New',         75,  1, 4.5,  40, 'sn,bk,mt'],
+  ['Cotton Jogger Lower',     'lower',      '240 GSM with rib cuff',     20, 0, 'Bestseller',  93,  3, 'bk,gy,nv,ol'],
+  ['Fleece Track Lower',      'lower',      '300 GSM brushed inner',     20, 1, '',            72,  9, 'ch,bk,mr'],
+  ['Slim Fit NS Lower',       'lower',      '4-way stretch lycra',       24, 2, '',            64, 12, 'bk,nv,gy'],
+  ['Wide Leg Sweat Pant',     'lower',      '320 GSM loopback',          24, 3, 'New',         75,  1, 'sn,bk,mt'],
 
-  ['Six Pocket Cargo',        'cargo',      'Cotton twill, 8 oz',        20, 0, 'Hot',         95,  2, 4.7, 142, 'ol,bk,bg,ch'],
-  ['Relaxed Cargo Pant',      'cargo',      'Ripstop cotton blend',      20, 1, '',            85,  5, 4.5,  88, 'bk,sn,ol'],
-  ['Cargo Jogger',            'cargo',      'Twill with elastic hem',    24, 2, 'New',         75,  1, 4.4,  53, 'ch,ol,bk'],
-  ['Parachute Cargo Pant',    'cargo',      'Lightweight nylon twill',   24, 3, '',            78,  8, 4.3,  47, 'bg,bk,mt'],
+  ['Six Pocket Cargo',        'cargo',      'Cotton twill, 8 oz',        20, 0, 'Hot',         95,  2, 'ol,bk,bg,ch'],
+  ['Relaxed Cargo Pant',      'cargo',      'Ripstop cotton blend',      20, 1, '',            85,  5, 'bk,sn,ol'],
+  ['Cargo Jogger',            'cargo',      'Twill with elastic hem',    24, 2, 'New',         75,  1, 'ch,ol,bk'],
+  ['Parachute Cargo Pant',    'cargo',      'Lightweight nylon twill',   24, 3, '',            78,  8, 'bg,bk,mt'],
 
-  ['Cotton Lounge Shorts',    'short',      '220 GSM single jersey',     20, 0, '',            78,  7, 4.4,  82, 'bk,gy,nv,ol'],
-  ['Cargo Shorts',            'short',      'Twill with side pockets',   20, 1, 'Bestseller',  86,  4, 4.6,  96, 'ol,bg,bk'],
-  ['Sports Dry-Fit Shorts',   'short',      'Poly micro mesh',           24, 2, 'New',         69,  1, 4.3,  45, 'bk,nv,rd'],
-  ['Denim Shorts',            'short',      '10 oz washed denim',        24, 3, '',            62, 15, 4.2,  33, 'sk,ch,iv']
+  ['Cotton Lounge Shorts',    'short',      '220 GSM single jersey',     20, 0, '',            78,  7, 'bk,gy,nv,ol'],
+  ['Cargo Shorts',            'short',      'Twill with side pockets',   20, 1, 'Bestseller',  86,  4, 'ol,bg,bk'],
+  ['Sports Dry-Fit Shorts',   'short',      'Poly micro mesh',           24, 2, 'New',         69,  1, 'bk,nv,rd'],
+  ['Denim Shorts',            'short',      '10 oz washed denim',        24, 3, '',            62, 15, 'sk,ch,iv']
 ];
 
 /* sizes ------------------------------------------------------------------ */
@@ -753,7 +683,7 @@ const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g
 
 /* expand ----------------------------------------------------------------- */
 const PRODUCTS = RAW.map((r, i) => {
-  const [n, c, f, moq, pi, tag, pop, newRank, rate, revs, cols] = r;
+  const [n, c, f, moq, pi, tag, pop, newRank, cols] = r;
   const pool = POOL[c];
   const slug = slugify(n);
   const own = PHOTOS[slug] || {};
@@ -765,7 +695,7 @@ const PRODUCTS = RAW.map((r, i) => {
     i,
     slug,
     code: 'SUC-' + c.slice(0,3).toUpperCase() + '-' + (1000 + i * 7),
-    n, c, f, moq, tag, pop, newRank, rate, revs,
+    n, c, f, moq, tag, pop, newRank,
     img: gallery[0],
     gallery,
     colors: cols.split(',').map(k => ({ key:k, name:PALETTE[k][0], hex:PALETTE[k][1], photo:own[k] || null })),
@@ -820,186 +750,58 @@ function shareLink(url, title){
   document.addEventListener('click', e => { if(!bar.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape') set(false); });
 })();
+
+/* fetch the next page as soon as a finger or pointer lands on its link */
+(function(){
+  if(!/^https?:$/.test(location.protocol) || navigator.connection?.saveData) return;
+  const seen = new Set();
+  const warm = e => {
+    const a = e.target.closest?.('a[href]');
+    if(!a || a.origin !== location.origin || a.pathname === location.pathname || seen.has(a.pathname)) return;
+    seen.add(a.pathname);
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.href = a.href;
+    document.head.appendChild(link);
+  };
+  document.addEventListener('pointerover', warm, {passive:true});
+  document.addEventListener('touchstart', warm, {passive:true});
+})();
+
+/* Enquiry form checks. A message here stops the form from being sent; an empty
+   string lets it through (empty required fields are left to the browser). */
+function fieldProblem(kind, raw){
+  const v = raw.trim();
+  if(!raw) return '';
+  if(kind === 'name' || kind === 'address-level2'){
+    const what = kind === 'name' ? 'your name' : 'your city';
+    const letters = v.match(/\p{L}/gu) || [];
+    const ok = /^\p{L}[\p{L}\p{M} .'-]{1,49}$/u.test(v)
+      && letters.length >= 2 && new Set(letters.map(c => c.toLowerCase())).size > 1;
+    return ok ? '' : `Please enter ${what} using letters only.`;
+  }
+  if(kind === 'tel'){
+    const digits = v.replace(/[\s\-()]/g, '').replace(/^(\+91|91(?=\d{10}$)|0(?=\d{10}$))/, '');
+    const ok = /^[6-9]\d{9}$/.test(digits) && !/^(\d)\1{9}$/.test(digits);
+    return ok ? '' : 'Please enter a real 10-digit mobile number, starting with 6, 7, 8 or 9.';
+  }
+  if(kind === 'gstin'){
+    return /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/i.test(v) ? '' : 'A GSTIN has 15 characters, like 09ABCDE1234F1Z5. Or leave it empty.';
+  }
+  return '';
+}
+(function(){
+  const fields = document.querySelectorAll('form input[autocomplete="name"], form input[autocomplete="tel"], form input[autocomplete="address-level2"], #eGst');
+  fields.forEach(el => {
+    const kind = el.id === 'eGst' ? 'gstin' : el.getAttribute('autocomplete');
+    const check = () => el.setCustomValidity(fieldProblem(kind, el.value));
+    el.addEventListener('input', check);
+    el.addEventListener('change', check);
+    check();
+  });
+})();
 /*</shared:site.js>*/
 
-
-/* ============================================================
-   TIMELINE
-   ============================================================ */
-const STORY = [
-  {y:'1998', t:'Two machines and forty lowers',
-   note:'Gill Road, Ludhiana',
-   p:['We rented a shed for ₹800 a month and bought two second-hand single-needle machines. The first order was forty pairs of cotton lowers for a shop in Chaura Bazaar, at ₹42 a piece.',
-      'My father stitched, my mother checked every piece, and I delivered them on a bicycle. That order paid for the third machine.']},
-  {y:'2004', t:'The first hundred-piece order',
-   note:'Moved to 1,200 sq ft',
-   p:['A retailer in Delhi ordered a hundred pieces after seeing our lowers in a Ludhiana shop. We had eleven machines by then and it still took three weeks.',
-      'We moved into a proper 1,200 sq ft unit that year and hired our first four tailors. Two of them are still with us.']},
-  {y:'2011', t:'We stopped buying fabric',
-   note:'Added knitting and dyeing',
-   p:['Fabric was the thing we could never control — the shade would come different, the GSM would come light, and we would be the ones apologising to the buyer.',
-      'So we bought a circular knitting machine and started making our own. It was the most expensive decision we ever made and the one that fixed everything else.']},
-  {y:'2016', t:'The retail counter opened',
-   note:'Selling single pieces',
-   p:['People kept walking into the unit asking to buy one piece. For years we sent them away because we only did bulk.',
-      'We opened a counter at the front instead. It turned out to be the best market research we ever had — you learn very fast which fits people actually want.']},
-  {y:'2020', t:'The line switched to masks',
-   note:'Lockdown',
-   p:['Orders stopped in March. Instead of shutting the line we switched to three-layer masks and PPE gowns for the district hospital, at cost.',
-      'Nobody was laid off and no wage was late. We came out of that year smaller but with the whole team intact, which is why 2021 was possible at all.']},
-  {y:'2023', t:'Nine categories, 25,000 pieces a month',
-   note:'180+ towns',
-   p:['Lowers, sweatshirts, shirts, tees, hoodies, jackets, cargos, shorts and baggy tees — all running on the same floor with 62 people.',
-      'We added a second cutting table and the 12-head embroidery machine, which is what let us start doing private label properly.']},
-  {y:'2026', t:'Online, at the same rates',
-   note:'This website',
-   p:['Everything we sell at the counter and everything we quote a wholesaler is now on one site, at the same price, with the slabs written down instead of negotiated.',
-      'If you have been buying from us for twenty years, nothing changes. If you are finding us today, you get the same rate as they do.']}
-];
-
-let sY = STORY.length - 1;
-document.getElementById('tlYears').innerHTML = STORY.map((s,i) =>
-  `<button class="${i===sY?'on':''}" onclick="setYear(${i})">${s.y}<small>${s.note}</small></button>`).join('');
-
-function setYear(i){
-  sY = i;
-  [...document.getElementById('tlYears').children].forEach((b,j)=>b.classList.toggle('on', j===i));
-  const s = STORY[i];
-  document.getElementById('tlPanel').innerHTML =
-    `<div class="yr">${s.y}</div><h3>${s.t}</h3>${s.p.map(x=>`<p>${x}</p>`).join('')}
-     <span class="mark">📍 ${s.note}</span>`;
-}
-setYear(sY);
-
-/* ============================================================
-   FACTORY TABS
-   ============================================================ */
-const FACTORY = [
-  {k:'Stitching floor',
-   h:'48 machines, two shifts',
-   p:'The main floor runs single-needle lockstitch for construction, overlock for seams and flatlock for the athletic styles. Lines are set per style, so a hoodie run and a cargo run never share a table.',
-   rows:[['Single-needle lockstitch','48'],['Overlock (3 & 5 thread)','12'],['Flatlock','6'],['Bartack','2'],
-         ['Kansai / waistband','3'],['Buttonhole & button attach','2'],['Operators','44'],['Shifts','2 × 8 hrs']]},
-  {k:'Cutting & fabric',
-   h:'We make the fabric too',
-   p:'Circular knitting and dyeing in-house means we control shade and GSM instead of arguing with a supplier about them. Cutting is CAD-planned so the marker waste stays under 6%.',
-   rows:[['Circular knitting machines','4'],['Fabric made in-house','82% of orders'],['Dyeing capacity','900 kg / day'],
-         ['CAD cutting tables','2'],['Straight-knife cutters','5'],['Average marker waste','5.8%'],
-         ['Fabric GSM range','160–400'],['Shade matching','Lab dip approval']]},
-  {k:'Print & embroidery',
-   h:'Branding without sending it out',
-   p:'Screen, puff, high-density and DTF printing plus a 12-head embroidery machine. Doing it here is why a private-label order still ships in 18–25 days instead of six weeks.',
-   rows:[['Embroidery heads','12'],['Max stitch count','15,000'],['Screen print table','8 colour'],
-         ['Print types','Screen · Puff · HD · DTF'],['DTF capacity','1,200 pcs / day'],
-         ['Digitising','Free on first order'],['Curing tunnels','2'],['Artwork turnaround','24–48 hrs']]},
-  {k:'Quality & packing',
-   h:'Checked twice before it leaves',
-   p:'Every piece is checked at the table and again at packing, with measurements pulled at random against the tech pack. Nothing ships on a "close enough".',
-   rows:[['Inline checkers','4'],['Final inspection','100% of pieces'],['Measurement audit','8 pcs per 100'],
-         ['Tolerance','± 0.5 inch'],['Defect rate (2025)','0.9%'],['Steam press stations','6'],
-         ['Packing','Poly bag + carton'],['Claims window','72 hrs from delivery']]}
-];
-
-let fT = 0;
-document.getElementById('facTabs').innerHTML = FACTORY.map((f,i) =>
-  `<button class="${i===0?'on':''}" onclick="setFac(${i})">${f.k}</button>`).join('');
-
-function setFac(i){
-  fT = i;
-  [...document.getElementById('facTabs').children].forEach((b,j)=>b.classList.toggle('on', j===i));
-  const f = FACTORY[i];
-  document.getElementById('facPanel').innerHTML =
-    `<div><h3>${f.h}</h3><p>${f.p}</p>
-       <a class="btn ghost" href="#contact">Book a floor visit</a></div>
-     <div class="speclist">${f.rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>`;
-}
-setFac(0);
-
-/* ============================================================
-   TEAM
-   ============================================================ */
-const TEAM = [
-  {n:'Rajinder Singh', r:'Founder', img:'1507003211169-0a1dd7228f2d',
-   p:'Started the company in 1998. Still walks the cutting floor every morning before anyone else arrives.'},
-  {n:'Harpreet Kaur', r:'Production head', img:'1573496359142-b8d87734a5a2',
-   p:'Runs the line and the schedule. If your order has a date on it, she is the reason it holds.'},
-  {n:'Vikram Sethi', r:'Quality & sampling', img:'1568602471122-7832951cc4c5',
-   p:'Approves every sample before it goes out and every lot before it gets packed. Famously hard to please.'},
-  {n:'Simran Bedi', r:'Wholesale & accounts', img:'1580489944761-15a19d654956',
-   p:'Your first call for rate cards, slabs and proforma invoices. Replies faster than anyone here.'}
-];
-document.getElementById('team').innerHTML = TEAM.map(m =>
-  `<div class="member">
-     <div class="pic"><img width="700" height="875" loading="lazy" decoding="async" alt="${m.n}" onerror="this.classList.add('ph');this.alt=''"
-       src="${U(m.img, 500)}"></div>
-     <b>${m.n}</b><div class="role">${m.r}</div><p>${m.p}</p>
-   </div>`).join('');
-
-/* ============================================================
-   VOICES
-   ============================================================ */
-const VOICES = [
-  {t:'I have been lifting from Sangam since 2009. The rate has gone up with the market, never above it, and the finishing has only got better. That is rarer than it sounds in this trade.',
-   n:'Sunil Chaudhary', w:'Sunil Traders · Surat', img:11},
-  {t:'We started with one lot of 60 hoodies just to test them. Three years on we do our entire winter range with them, private label. They have never missed a dispatch date on us.',
-   n:'Ayesha Khan', w:'Nomad Street Co · Mumbai', img:32},
-  {t:'What I appreciate is that they will take a 20-piece order without making you feel small about it. That is how we started, and now we buy in hundreds.',
-   n:'Deepak Verma', w:'Verma Garments · Lucknow', img:52}
-];
-document.getElementById('quotes').innerHTML = VOICES.map(v =>
-  `<div class="quote"><div class="mark">“</div><p>${v.t}</p>
-     <div class="who">
-       <img width="80" height="80" loading="lazy" decoding="async" alt="" onerror="this.classList.add('ph')" src="https://i.pravatar.cc/80?img=${v.img}">
-       <div><b>${v.n}</b><small>${v.w}</small></div>
-     </div></div>`).join('');
-
-/* ============================================================
-   STORES + MAP
-   ============================================================ */
-const STORES = [
-  {n:'Factory &amp; head office', k:'By appointment',
-   a:'Plot 44, Industrial Area B, Ludhiana, Punjab 141003',
-   h:'Mon–Sat · 9:30am – 6:30pm', x:26, y:34,
-   d:'The unit itself. Wholesale meetings, sampling and floor visits happen here — call ahead so someone is free to show you around.'},
-  {n:'Factory outlet', k:'Walk in',
-   a:'Ground floor, Plot 44, Industrial Area B, Ludhiana',
-   h:'Mon–Sun · 10am – 8pm', x:72, y:26,
-   d:'Retail counter at the front of the unit. Full range, single pieces, same prices as this website. Card and UPI accepted.'},
-  {n:'Chaura Bazaar counter', k:'Walk in',
-   a:'Shop 118, Chaura Bazaar, Ludhiana, Punjab 141008',
-   h:'Mon–Sat · 11am – 9pm', x:34, y:76,
-   d:'Our oldest address, opened in 2006. Smaller range but the staff there know the fits better than anyone.'}
-];
-
-let sSel = 0;
-function drawStores(){
-  document.getElementById('storeList').innerHTML = STORES.map((s,i) =>
-    `<div class="store${i===sSel?' on':''}" onclick="pickStore(${i})">
-       <div class="top"><b>${s.n}</b><span class="kind">${s.k}</span></div>
-       <p>${s.d}</p>
-       <p>${s.a}</p>
-       <div class="hrs">${s.h}</div>
-     </div>`).join('');
-
-  const box = document.getElementById('mapbox');
-  box.querySelectorAll('.pin').forEach(p => p.remove());
-  STORES.forEach((s,i) => {
-    const el = document.createElement('div');
-    el.className = 'pin' + (i===sSel ? ' on' : '');
-    el.style.left = s.x + '%'; el.style.top = s.y + '%';
-    el.innerHTML = `<div class="dot"></div><span>${s.n.replace('&amp;','&')}</span>`;
-    el.onclick = () => pickStore(i);
-    box.appendChild(el);
-  });
-
-  document.getElementById('mapName').innerHTML = STORES[sSel].n;
-  document.getElementById('mapAddr').textContent = STORES[sSel].a;
-}
-function pickStore(i){ sSel = i; drawStores(); }
-function openDirections(){
-  window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(STORES[sSel].a), '_blank', 'noopener');
-}
-drawStores();
 
 /* ============================================================
    CONTACT FORM
@@ -1008,7 +810,7 @@ const DEPTS = [
   ['Retail order',    'manojomshivbtc@gmail.com',     'Order status, sizes, returns and exchanges'],
   ['Wholesale',       'manojomshivbtc@gmail.com', 'Rate cards, slabs, MOQ and proforma invoices'],
   ['Private label',   'manojomshivbtc@gmail.com', 'Label swap, custom colour, print and packaging'],
-  ['Complaint',       'manojomshivbtc@gmail.com',  'Goes straight to the founder, not a queue'],
+  ['Complaint',       'manojomshivbtc@gmail.com',  'Goes straight to the owner'],
   ['Something else',  'manojomshivbtc@gmail.com',     'Anything that does not fit the boxes above']
 ];
 let dSel = 0;
@@ -1076,11 +878,6 @@ document.getElementById('range').innerHTML = CATS.map(c => {
 
 document.getElementById('fShop').innerHTML = CATS.slice(0,5).map(c =>
   `<li><a href="shop.html#${c.id}">${c.name}</a></li>`).join('');
-
-/* live counts in the numbers strip */
-document.querySelectorAll('.nums b')[2].textContent = '25k';
-
-
 
 /* ============================================================
    MISC

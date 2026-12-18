@@ -39,3 +39,53 @@ function shareLink(url, title){
   document.addEventListener('click', e => { if(!bar.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape') set(false); });
 })();
+
+/* fetch the next page as soon as a finger or pointer lands on its link */
+(function(){
+  if(!/^https?:$/.test(location.protocol) || navigator.connection?.saveData) return;
+  const seen = new Set();
+  const warm = e => {
+    const a = e.target.closest?.('a[href]');
+    if(!a || a.origin !== location.origin || a.pathname === location.pathname || seen.has(a.pathname)) return;
+    seen.add(a.pathname);
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.href = a.href;
+    document.head.appendChild(link);
+  };
+  document.addEventListener('pointerover', warm, {passive:true});
+  document.addEventListener('touchstart', warm, {passive:true});
+})();
+
+/* Enquiry form checks. A message here stops the form from being sent; an empty
+   string lets it through (empty required fields are left to the browser). */
+function fieldProblem(kind, raw){
+  const v = raw.trim();
+  if(!raw) return '';
+  if(kind === 'name' || kind === 'address-level2'){
+    const what = kind === 'name' ? 'your name' : 'your city';
+    const letters = v.match(/\p{L}/gu) || [];
+    const ok = /^\p{L}[\p{L}\p{M} .'-]{1,49}$/u.test(v)
+      && letters.length >= 2 && new Set(letters.map(c => c.toLowerCase())).size > 1;
+    return ok ? '' : `Please enter ${what} using letters only.`;
+  }
+  if(kind === 'tel'){
+    const digits = v.replace(/[\s\-()]/g, '').replace(/^(\+91|91(?=\d{10}$)|0(?=\d{10}$))/, '');
+    const ok = /^[6-9]\d{9}$/.test(digits) && !/^(\d)\1{9}$/.test(digits);
+    return ok ? '' : 'Please enter a real 10-digit mobile number, starting with 6, 7, 8 or 9.';
+  }
+  if(kind === 'gstin'){
+    return /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/i.test(v) ? '' : 'A GSTIN has 15 characters, like 09ABCDE1234F1Z5. Or leave it empty.';
+  }
+  return '';
+}
+(function(){
+  const fields = document.querySelectorAll('form input[autocomplete="name"], form input[autocomplete="tel"], form input[autocomplete="address-level2"], #eGst');
+  fields.forEach(el => {
+    const kind = el.id === 'eGst' ? 'gstin' : el.getAttribute('autocomplete');
+    const check = () => el.setCustomValidity(fieldProblem(kind, el.value));
+    el.addEventListener('input', check);
+    el.addEventListener('change', check);
+    check();
+  });
+})();

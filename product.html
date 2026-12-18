@@ -26,7 +26,9 @@
 <meta name="twitter:description" content="Style details from Sangam Unique Collection, Lucknow: fabric, GSM, colourways, size chart and minimum order quantity. Message us on WhatsApp for a rate.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet"></noscript>
 <style>
 /* ============================================================
    SANGAM — PRODUCT DETAIL PAGE
@@ -59,7 +61,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 a{color:inherit;text-decoration:none}
 img.ph{background:linear-gradient(135deg,#efe4ff,#ffe1ec 55%,#ffe9d9);min-height:100px}
 .avatar.ph{min-height:0;width:34px;height:34px}
-.rev-h img.ph,.line img.ph,.thumbs img.ph{min-height:0}
+.line img.ph,.thumbs img.ph{min-height:0}
 
 .shell{max-width:1240px;margin:0 auto;background:var(--paper);border-radius:var(--radius-xl);box-shadow:var(--shadow);overflow:hidden}
 
@@ -119,9 +121,6 @@ img.ph{background:linear-gradient(135deg,#efe4ff,#ffe1ec 55%,#ffe9d9);min-height
 /* info column */
 .info h1{font-size:clamp(30px,3.4vw,44px);line-height:1;font-weight:800;letter-spacing:-.035em;margin:6px 0 12px}
 .kicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--violet)}
-.rating{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink-3);font-weight:600;margin-bottom:20px}
-.stars{color:#f5a524;letter-spacing:1px;font-size:13px}
-.rating a{text-decoration:underline;text-underline-offset:3px}
 
 .pricebox{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .pricebox .now{font-size:32px;font-weight:800;letter-spacing:-.035em}
@@ -180,25 +179,6 @@ section{padding:52px 34px}
 .spec span{color:var(--ink-3);font-weight:600}
 .spec b{font-weight:700;text-align:right}
 
-/* reviews */
-.rev-top{display:grid;grid-template-columns:210px 1fr;gap:34px;align-items:start;margin-bottom:30px}
-.score{text-align:center;background:var(--sand);border-radius:var(--radius-md);padding:24px 18px}
-.score b{display:block;font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1}
-.score .stars{font-size:15px;margin:8px 0 4px;display:block}
-.score small{font-size:11.5px;color:var(--ink-3);font-weight:600}
-.bars{display:flex;flex-direction:column;gap:9px}
-.bar{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:700;color:var(--ink-3)}
-.bar .track{flex:1;height:7px;background:var(--sand);border-radius:99px;overflow:hidden}
-.bar .fill{height:100%;background:#f5a524;border-radius:99px}
-.rev-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.rev{border:1px solid var(--line);border-radius:var(--radius-md);padding:20px}
-.rev-h{display:flex;align-items:center;gap:11px;margin-bottom:11px}
-.rev-h img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--sand)}
-.rev-h b{font-size:12.5px;font-weight:700;display:block}
-.rev-h small{font-size:10.5px;color:var(--ink-3);font-weight:600}
-.rev .stars{font-size:12px;margin-bottom:8px;display:block}
-.rev p{margin:0;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
-.rev .meta{margin-top:11px;font-size:10.5px;color:var(--ink-3);font-weight:600}
 
 /* related */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
@@ -307,7 +287,6 @@ tbody tr:hover{background:var(--sand)}
   .stage{order:1}
   .info{order:3}
   section{padding:38px 18px}
-  .rev-top{grid-template-columns:1fr;gap:20px}
   .banner{margin:0 18px 36px;padding:30px 24px}
   .f-grid{grid-template-columns:1fr 1fr}
   footer{padding:36px 18px 24px}
@@ -377,6 +356,27 @@ tbody tr:hover{background:var(--sand)}
 
 /* the hidden toast must not peek up from the bottom edge on phones */
 .toast:not(.show){visibility:hidden}
+
+/* ---------- Smoothness and touch ---------- */
+@view-transition{navigation:auto}                      /* soft cross-fade between pages */
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2.5px solid var(--violet);outline-offset:2px}
+.btn:active,.chip:active,.rchip:active,.eq-send:active,.eq-size button:active,.eq-colours button:active{transform:scale(.96)}
+dialog[open]{animation:rise .24s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media (hover:none){ .card:hover{transform:none;box-shadow:none} .card:hover .thumb img{transform:none} }
+@media (max-width:860px){
+  .hero > .stage{order:-1;min-height:300px}            /* clothes first on a phone */
+}
+@media (max-width:520px){
+  .eq-box{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0}   /* bottom sheet */
+}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+.field input:user-invalid{border-color:#c2410c}
 /*</shared:site.css>*/
 /*<shared:enquiry.css>*/
 /* ---------- Rate enquiry ---------- */
@@ -413,6 +413,15 @@ tbody tr:hover{background:var(--sand)}
 .eq-head a{font-size:12px;font-weight:700;text-decoration:underline}
 .eq-x{font-size:24px;line-height:1;padding:0 4px}
 /*</shared:enquiry.css>*/
+/* phone: a way to the size picker that is always within reach */
+.askbar{display:none}
+#enquiry{scroll-margin-top:90px}
+@media (max-width:860px){
+  .askbar{display:block;position:fixed;left:14px;right:76px;bottom:14px;z-index:110;text-align:center;background:#137a3f;color:#fff;
+    font-size:13.5px;font-weight:800;padding:15px 12px;border-radius:999px;box-shadow:0 10px 26px rgba(20,10,40,.3);transition:opacity .2s,visibility .2s}
+  .askbar.away{opacity:0;visibility:hidden}
+  footer{padding-bottom:90px}
+}
 </style>
 </head>
 <body>
@@ -455,7 +464,7 @@ tbody tr:hover{background:var(--sand)}
 
     <!-- main image -->
     <div class="stage" onclick="openLb()">
-      <span class="badge-off" id="badgeOff">MADE IN LUDHIANA</span>
+      <span class="badge-off" id="badgeOff">FROM LUCKNOW</span>
       <div class="stage-tools" onclick="event.stopPropagation()">
         <button onclick="shareLink(siteUrl('p/' + PRODUCT.slug + '.html'), PRODUCT.name)" title="Share" aria-label="Share this style">
           <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
@@ -469,13 +478,6 @@ tbody tr:hover{background:var(--sand)}
     <div class="info">
       <span class="kicker" id="kicker">Jackets · Winter '26</span>
       <h1 id="pName">Varsity Bomber Jacket</h1>
-
-      <div class="rating">
-        <span class="stars" id="pStars">★★★★★</span>
-        <span id="pRate">4.7</span><i>·</i>
-        <a href="#reviews" id="pRevs">128 reviews</a><i>·</i>
-        <span id="pSold">1,240 sold</span>
-      </div>
 
       <div class="pricebox">
         <span class="now">Rates on enquiry</span>
@@ -493,6 +495,7 @@ tbody tr:hover{background:var(--sand)}
         <button onclick="openModal()">Size guide</button>
       </div>
       <div id="enquiry"></div>
+      <a class="askbar" href="#enquiry">Choose sizes and ask the rate</a>
       <a class="btn ghost callbtn" href="tel:+919839134898">Call us</a>
 
       <div class="pin">
@@ -559,23 +562,6 @@ tbody tr:hover{background:var(--sand)}
     </div>
   </section>
 
-  <!-- ======= REVIEWS ======= -->
-  <section id="reviews">
-    <div class="sec-head">
-      <h2>What buyers say</h2>
-      <p id="revSub">Verified reviews from retail customers and shop owners who've stocked this style.</p>
-    </div>
-    <div class="rev-top">
-      <div class="score">
-        <b id="scoreN">4.7</b>
-        <span class="stars" id="scoreStars">★★★★★</span>
-        <small id="scoreSub">Based on 128 reviews</small>
-      </div>
-      <div class="bars" id="bars"></div>
-    </div>
-    <div class="rev-list" id="revList"></div>
-  </section>
-
   <!-- ======= RELATED ======= -->
   <section style="background:var(--sand)">
     <div class="sec-head">
@@ -616,7 +602,7 @@ tbody tr:hover{background:var(--sand)}
         <li><a href="https://wa.me/919839134898?text=Hello%20Sangam%20Unique%20Collection%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20range." target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
     </div>
     <div class="f-bot">
-      <span>© 2026 Sangam Unique Collection. Product photos and business details are placeholders for now.</span>
+      <span>© 2026 Sangam Unique Collection. Photos are for illustration. Ask us for actual product photos on WhatsApp.</span>
       <span>Nishatganj, Lucknow · Wholesale supply</span>
     </div>
   </footer>
@@ -663,7 +649,7 @@ tbody tr:hover{background:var(--sand)}
    ============================================================ */
 
 /* an id is an Unsplash placeholder; anything with a "/" is our own file */
-const U = (id, w) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 700}&q=80`;
+const U = (id, w) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 700}&q=65`;
 
 /* photo pools, one per category ------------------------------------------ */
 const POOL = {
@@ -709,55 +695,55 @@ const PHOTOS = {
 };
 
 /* raw rows --------------------------------------------------------------- */
-/* [ name, cat, fabric, moq, poolIndex, tag, pop, newRank, rating, reviews, colourKeys ]
+/* [ name, cat, fabric, moq, poolIndex, tag, pop, newRank, colourKeys ]
    No prices live here on purpose: rates depend on the lot and are quoted per enquiry. */
 const RAW = [
-  ['Essential Cotton Tee',    'tshirt',     '180 GSM combed cotton',     20, 0, 'Bestseller',  98,  4, 4.6, 214, 'bk,wh,nv,gy,ol'],
-  ['Pique Polo Tee',          'tshirt',     '220 GSM matty pique',       20, 1, '',            74,  9, 4.4,  86, 'nv,wh,mr,bk'],
-  ['Acid Wash Crew Tee',      'tshirt',     '190 GSM garment dyed',      24, 2, 'New',         81,  1, 4.5,  62, 'ch,rd,ol,sk'],
-  ['Henley Full Sleeve Tee',  'tshirt',     '200 GSM slub cotton',       20, 3, '',            61, 14, 4.3,  41, 'bg,bk,nv'],
-  ['Striped Ringer Tee',      'tshirt',     '180 GSM bio-washed',        24, 4, '',            58, 16, 4.2,  37, 'wh,sk,mr'],
+  ['Essential Cotton Tee',    'tshirt',     '180 GSM combed cotton',     20, 0, 'Bestseller',  98,  4, 'bk,wh,nv,gy,ol'],
+  ['Pique Polo Tee',          'tshirt',     '220 GSM matty pique',       20, 1, '',            74,  9, 'nv,wh,mr,bk'],
+  ['Acid Wash Crew Tee',      'tshirt',     '190 GSM garment dyed',      24, 2, 'New',         81,  1, 'ch,rd,ol,sk'],
+  ['Henley Full Sleeve Tee',  'tshirt',     '200 GSM slub cotton',       20, 3, '',            61, 14, 'bg,bk,nv'],
+  ['Striped Ringer Tee',      'tshirt',     '180 GSM bio-washed',        24, 4, '',            58, 16, 'wh,sk,mr'],
 
-  ['Oversized Baggy Tee',     'baggy',      '240 GSM drop shoulder',     20, 0, 'Hot',         99,  2, 4.8, 176, 'bk,iv,ol,pl,gy'],
-  ['Street Graphic Baggy',    'baggy',      '240 GSM puff print',        20, 1, '',            88,  5, 4.6, 121, 'bk,wh,ch'],
-  ['Boxy Fit Heavy Tee',      'baggy',      '260 GSM loop knit',         24, 2, 'New',         70,  1, 4.5,  54, 'sn,bk,mt'],
-  ['Acid Wash Baggy Tee',     'baggy',      '250 GSM garment dyed',      24, 3, '',            72, 11, 4.4,  48, 'ch,pl,rd'],
+  ['Oversized Baggy Tee',     'baggy',      '240 GSM drop shoulder',     20, 0, 'Hot',         99,  2, 'bk,iv,ol,pl,gy'],
+  ['Street Graphic Baggy',    'baggy',      '240 GSM puff print',        20, 1, '',            88,  5, 'bk,wh,ch'],
+  ['Boxy Fit Heavy Tee',      'baggy',      '260 GSM loop knit',         24, 2, 'New',         70,  1, 'sn,bk,mt'],
+  ['Acid Wash Baggy Tee',     'baggy',      '250 GSM garment dyed',      24, 3, '',            72, 11, 'ch,pl,rd'],
 
-  ['Oxford Casual Shirt',     'shirt',      'Yarn dyed cotton oxford',   20, 0, '',            76,  7, 4.5,  93, 'sk,wh,nv,bg'],
-  ['Linen Blend Shirt',       'shirt',      '55% linen 45% cotton',      20, 1, 'Bestseller',  91,  3, 4.7, 138, 'iv,sn,ol,sk'],
-  ['Flannel Check Shirt',     'shirt',      'Brushed twill flannel',     24, 2, '',            66, 11, 4.3,  57, 'mr,ol,ch'],
-  ['Corduroy Overshirt',      'shirt',      '8-wale cotton corduroy',    20, 3, 'New',         69,  1, 4.6,  44, 'tn,ol,ch'],
-  ['Half Sleeve Cuban Shirt', 'shirt',      'Rayon viscose blend',       24, 4, '',            63, 13, 4.2,  39, 'iv,sk,mt'],
+  ['Oxford Casual Shirt',     'shirt',      'Yarn dyed cotton oxford',   20, 0, '',            76,  7, 'sk,wh,nv,bg'],
+  ['Linen Blend Shirt',       'shirt',      '55% linen 45% cotton',      20, 1, 'Bestseller',  91,  3, 'iv,sn,ol,sk'],
+  ['Flannel Check Shirt',     'shirt',      'Brushed twill flannel',     24, 2, '',            66, 11, 'mr,ol,ch'],
+  ['Corduroy Overshirt',      'shirt',      '8-wale cotton corduroy',    20, 3, 'New',         69,  1, 'tn,ol,ch'],
+  ['Half Sleeve Cuban Shirt', 'shirt',      'Rayon viscose blend',       24, 4, '',            63, 13, 'iv,sk,mt'],
 
-  ['Fleece Pullover Hoodie',  'hoodie',     '330 GSM brushed fleece',    20, 0, 'Hot',         96,  2, 4.8, 189, 'bk,gy,nv,ol,mr'],
-  ['Zipper Hoodie',           'hoodie',     '340 GSM with YKK zip',      20, 1, '',            84,  6, 4.6, 112, 'ch,nv,bk'],
-  ['Oversized Hoodie',        'hoodie',     '380 GSM heavy loopback',    24, 2, 'New',         79,  1, 4.7,  68, 'sn,bk,pl,mt'],
-  ['Sherpa Lined Hoodie',     'hoodie',     '400 GSM with sherpa inner', 24, 3, '',            73, 10, 4.5,  51, 'bg,ch,ol'],
+  ['Fleece Pullover Hoodie',  'hoodie',     '330 GSM brushed fleece',    20, 0, 'Hot',         96,  2, 'bk,gy,nv,ol,mr'],
+  ['Zipper Hoodie',           'hoodie',     '340 GSM with YKK zip',      20, 1, '',            84,  6, 'ch,nv,bk'],
+  ['Oversized Hoodie',        'hoodie',     '380 GSM heavy loopback',    24, 2, 'New',         79,  1, 'sn,bk,pl,mt'],
+  ['Sherpa Lined Hoodie',     'hoodie',     '400 GSM with sherpa inner', 24, 3, '',            73, 10, 'bg,ch,ol'],
 
-  ['Crew Neck Sweatshirt',    'sweatshirt', '320 GSM fleece',            20, 0, '',            80,  8, 4.5,  97, 'gy,bk,nv,mr'],
-  ['Colour Block Sweatshirt', 'sweatshirt', '340 GSM cut & sew',         24, 1, 'Bestseller',  87,  4, 4.6, 104, 'nv,rd,ol'],
-  ['Embroidered Sweatshirt',  'sweatshirt', '330 GSM chest embroidery',  24, 2, '',            68, 10, 4.4,  46, 'bk,bg,pl'],
-  ['Half Zip Sweatshirt',     'sweatshirt', '350 GSM with stand collar', 20, 3, 'New',         71,  1, 4.5,  38, 'sn,ch,mt'],
+  ['Crew Neck Sweatshirt',    'sweatshirt', '320 GSM fleece',            20, 0, '',            80,  8, 'gy,bk,nv,mr'],
+  ['Colour Block Sweatshirt', 'sweatshirt', '340 GSM cut & sew',         24, 1, 'Bestseller',  87,  4, 'nv,rd,ol'],
+  ['Embroidered Sweatshirt',  'sweatshirt', '330 GSM chest embroidery',  24, 2, '',            68, 10, 'bk,bg,pl'],
+  ['Half Zip Sweatshirt',     'sweatshirt', '350 GSM with stand collar', 20, 3, 'New',         71,  1, 'sn,ch,mt'],
 
-  ['Varsity Bomber Jacket',   'jacket',     'Fleece body, PU sleeves',   20, 0, 'Hot',        100,  1, 4.7, 128, 'bk,iv,tn,ol,pl'],
-  ['Puffer Jacket',           'jacket',     'Quilted poly fill',         20, 1, '',            83,  6, 4.6,  91, 'bk,nv,ol'],
-  ['Denim Trucker Jacket',    'jacket',     '12 oz washed denim',        20, 2, 'New',         77,  2, 4.5,  63, 'sk,ch,iv'],
-  ['Windcheater Jacket',      'jacket',     'Nylon with mesh lining',    24, 3, '',            65, 12, 4.3,  42, 'bk,rd,nv'],
+  ['Varsity Bomber Jacket',   'jacket',     'Fleece body, PU sleeves',   20, 0, 'Hot',        100,  1, 'bk,iv,tn,ol,pl'],
+  ['Puffer Jacket',           'jacket',     'Quilted poly fill',         20, 1, '',            83,  6, 'bk,nv,ol'],
+  ['Denim Trucker Jacket',    'jacket',     '12 oz washed denim',        20, 2, 'New',         77,  2, 'sk,ch,iv'],
+  ['Windcheater Jacket',      'jacket',     'Nylon with mesh lining',    24, 3, '',            65, 12, 'bk,rd,nv'],
 
-  ['Cotton Jogger Lower',     'lower',      '240 GSM with rib cuff',     20, 0, 'Bestseller',  93,  3, 4.6, 156, 'bk,gy,nv,ol'],
-  ['Fleece Track Lower',      'lower',      '300 GSM brushed inner',     20, 1, '',            72,  9, 4.4,  74, 'ch,bk,mr'],
-  ['Slim Fit NS Lower',       'lower',      '4-way stretch lycra',       24, 2, '',            64, 12, 4.2,  58, 'bk,nv,gy'],
-  ['Wide Leg Sweat Pant',     'lower',      '320 GSM loopback',          24, 3, 'New',         75,  1, 4.5,  40, 'sn,bk,mt'],
+  ['Cotton Jogger Lower',     'lower',      '240 GSM with rib cuff',     20, 0, 'Bestseller',  93,  3, 'bk,gy,nv,ol'],
+  ['Fleece Track Lower',      'lower',      '300 GSM brushed inner',     20, 1, '',            72,  9, 'ch,bk,mr'],
+  ['Slim Fit NS Lower',       'lower',      '4-way stretch lycra',       24, 2, '',            64, 12, 'bk,nv,gy'],
+  ['Wide Leg Sweat Pant',     'lower',      '320 GSM loopback',          24, 3, 'New',         75,  1, 'sn,bk,mt'],
 
-  ['Six Pocket Cargo',        'cargo',      'Cotton twill, 8 oz',        20, 0, 'Hot',         95,  2, 4.7, 142, 'ol,bk,bg,ch'],
-  ['Relaxed Cargo Pant',      'cargo',      'Ripstop cotton blend',      20, 1, '',            85,  5, 4.5,  88, 'bk,sn,ol'],
-  ['Cargo Jogger',            'cargo',      'Twill with elastic hem',    24, 2, 'New',         75,  1, 4.4,  53, 'ch,ol,bk'],
-  ['Parachute Cargo Pant',    'cargo',      'Lightweight nylon twill',   24, 3, '',            78,  8, 4.3,  47, 'bg,bk,mt'],
+  ['Six Pocket Cargo',        'cargo',      'Cotton twill, 8 oz',        20, 0, 'Hot',         95,  2, 'ol,bk,bg,ch'],
+  ['Relaxed Cargo Pant',      'cargo',      'Ripstop cotton blend',      20, 1, '',            85,  5, 'bk,sn,ol'],
+  ['Cargo Jogger',            'cargo',      'Twill with elastic hem',    24, 2, 'New',         75,  1, 'ch,ol,bk'],
+  ['Parachute Cargo Pant',    'cargo',      'Lightweight nylon twill',   24, 3, '',            78,  8, 'bg,bk,mt'],
 
-  ['Cotton Lounge Shorts',    'short',      '220 GSM single jersey',     20, 0, '',            78,  7, 4.4,  82, 'bk,gy,nv,ol'],
-  ['Cargo Shorts',            'short',      'Twill with side pockets',   20, 1, 'Bestseller',  86,  4, 4.6,  96, 'ol,bg,bk'],
-  ['Sports Dry-Fit Shorts',   'short',      'Poly micro mesh',           24, 2, 'New',         69,  1, 4.3,  45, 'bk,nv,rd'],
-  ['Denim Shorts',            'short',      '10 oz washed denim',        24, 3, '',            62, 15, 4.2,  33, 'sk,ch,iv']
+  ['Cotton Lounge Shorts',    'short',      '220 GSM single jersey',     20, 0, '',            78,  7, 'bk,gy,nv,ol'],
+  ['Cargo Shorts',            'short',      'Twill with side pockets',   20, 1, 'Bestseller',  86,  4, 'ol,bg,bk'],
+  ['Sports Dry-Fit Shorts',   'short',      'Poly micro mesh',           24, 2, 'New',         69,  1, 'bk,nv,rd'],
+  ['Denim Shorts',            'short',      '10 oz washed denim',        24, 3, '',            62, 15, 'sk,ch,iv']
 ];
 
 /* sizes ------------------------------------------------------------------ */
@@ -770,7 +756,7 @@ const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g
 
 /* expand ----------------------------------------------------------------- */
 const PRODUCTS = RAW.map((r, i) => {
-  const [n, c, f, moq, pi, tag, pop, newRank, rate, revs, cols] = r;
+  const [n, c, f, moq, pi, tag, pop, newRank, cols] = r;
   const pool = POOL[c];
   const slug = slugify(n);
   const own = PHOTOS[slug] || {};
@@ -782,7 +768,7 @@ const PRODUCTS = RAW.map((r, i) => {
     i,
     slug,
     code: 'SUC-' + c.slice(0,3).toUpperCase() + '-' + (1000 + i * 7),
-    n, c, f, moq, tag, pop, newRank, rate, revs,
+    n, c, f, moq, tag, pop, newRank,
     img: gallery[0],
     gallery,
     colors: cols.split(',').map(k => ({ key:k, name:PALETTE[k][0], hex:PALETTE[k][1], photo:own[k] || null })),
@@ -836,6 +822,56 @@ function shareLink(url, title){
   menu.addEventListener('click', e => { if(e.target.closest('a')) set(false); });
   document.addEventListener('click', e => { if(!bar.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape') set(false); });
+})();
+
+/* fetch the next page as soon as a finger or pointer lands on its link */
+(function(){
+  if(!/^https?:$/.test(location.protocol) || navigator.connection?.saveData) return;
+  const seen = new Set();
+  const warm = e => {
+    const a = e.target.closest?.('a[href]');
+    if(!a || a.origin !== location.origin || a.pathname === location.pathname || seen.has(a.pathname)) return;
+    seen.add(a.pathname);
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.href = a.href;
+    document.head.appendChild(link);
+  };
+  document.addEventListener('pointerover', warm, {passive:true});
+  document.addEventListener('touchstart', warm, {passive:true});
+})();
+
+/* Enquiry form checks. A message here stops the form from being sent; an empty
+   string lets it through (empty required fields are left to the browser). */
+function fieldProblem(kind, raw){
+  const v = raw.trim();
+  if(!raw) return '';
+  if(kind === 'name' || kind === 'address-level2'){
+    const what = kind === 'name' ? 'your name' : 'your city';
+    const letters = v.match(/\p{L}/gu) || [];
+    const ok = /^\p{L}[\p{L}\p{M} .'-]{1,49}$/u.test(v)
+      && letters.length >= 2 && new Set(letters.map(c => c.toLowerCase())).size > 1;
+    return ok ? '' : `Please enter ${what} using letters only.`;
+  }
+  if(kind === 'tel'){
+    const digits = v.replace(/[\s\-()]/g, '').replace(/^(\+91|91(?=\d{10}$)|0(?=\d{10}$))/, '');
+    const ok = /^[6-9]\d{9}$/.test(digits) && !/^(\d)\1{9}$/.test(digits);
+    return ok ? '' : 'Please enter a real 10-digit mobile number, starting with 6, 7, 8 or 9.';
+  }
+  if(kind === 'gstin'){
+    return /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/i.test(v) ? '' : 'A GSTIN has 15 characters, like 09ABCDE1234F1Z5. Or leave it empty.';
+  }
+  return '';
+}
+(function(){
+  const fields = document.querySelectorAll('form input[autocomplete="name"], form input[autocomplete="tel"], form input[autocomplete="address-level2"], #eGst');
+  fields.forEach(el => {
+    const kind = el.id === 'eGst' ? 'gstin' : el.getAttribute('autocomplete');
+    const check = () => el.setCustomValidity(fieldProblem(kind, el.value));
+    el.addEventListener('input', check);
+    el.addEventListener('change', check);
+    check();
+  });
 })();
 /*</shared:site.js>*/
 /*<shared:enquiry.js>*/
@@ -1028,7 +1064,7 @@ const ITEM = bySlug(SLUG) || bySlug('varsity-bomber-jacket') || PRODUCTS[0];
 const PRODUCT = {
   slug:ITEM.slug, name:ITEM.n, cat:ITEM.c, catName:CATNAME(ITEM.c), fabric:ITEM.f,
   code:ITEM.code,
-  moq:ITEM.moq, rate:ITEM.rate, revs:ITEM.revs, tag:ITEM.tag, pop:ITEM.pop,
+  moq:ITEM.moq, tag:ITEM.tag, pop:ITEM.pop,
   gallery:ITEM.gallery,
   colors:ITEM.colors,
   sizes:ITEM.sizes
@@ -1046,21 +1082,6 @@ const RELATED = (() => {
   const rest = PRODUCTS.filter(p => p.c !== ITEM.c).sort((a,b) => b.pop - a.pop);
   return [...same, ...rest].slice(0, 4);
 })();
-
-const REVIEWS = [
-  {n:'Rahul Mehta', c:'Jaipur', s:5, d:'2 weeks ago', v:true,
-   t:'Fabric is genuinely heavy, not the thin stuff you usually get at this price online. Stitching is clean throughout. Ordered as per the size chart and it fits exactly right.'},
-  {n:'Priya Nair', c:'Kochi', s:5, d:'1 month ago', v:true,
-   t:'Bought it for my brother and he refuses to take it off. Looks much more expensive than it is. Delivery took 4 days to Kerala, well packed.'},
-  {n:'Aman Gupta', c:'Delhi', s:4, d:'1 month ago', v:true,
-   t:'Quality is solid for the price. Only thing — it ran slightly snug for me, so I went one size up. The exchange was free and completely hassle free.'},
-  {n:'Sunil Traders', c:'Surat · Wholesale', s:5, d:'2 months ago', v:true,
-   t:'Lifted 120 pcs mixed sizes for my shop. Finishing was consistent across the whole lot, no loose threads, packing was proper. Repeat order already placed.'},
-  {n:'Kavya Reddy', c:'Hyderabad', s:4, d:'2 months ago', v:true,
-   t:'Colour is slightly deeper than the photos — I actually like it more in person. Washed it twice already and there is no fading or shrinkage.'},
-  {n:'Imran Shaikh', c:'Mumbai', s:5, d:'3 months ago', v:true,
-   t:'Third order from Sangam. Consistent sizing every single time, which is rare at this price. Finishing on the inside seams is better than most brands.'}
-];
 
 /* ============================================================
    STATE
@@ -1142,20 +1163,6 @@ function tog(btn){
 }
 
 /* ============================================================
-   REVIEWS
-   ============================================================ */
-document.getElementById('revList').innerHTML = REVIEWS.map((r,i)=>
-  `<div class="rev">
-     <div class="rev-h">
-       <img width="80" height="80" loading="lazy" decoding="async" src="https://i.pravatar.cc/80?img=${i+11}" alt="" onerror="this.classList.add('ph')">
-       <div><b>${r.n}</b><small>${r.c}${r.v?' · Verified buyer':''}</small></div>
-     </div>
-     <span class="stars">${'★'.repeat(r.s)}${'☆'.repeat(5-r.s)}</span>
-     <p>${r.t}</p>
-     <div class="meta">${r.d}</div>
-   </div>`).join('');
-
-/* ============================================================
    RELATED
    ============================================================ */
 function drawRelated(){
@@ -1184,7 +1191,6 @@ function drawRelated(){
    ============================================================ */
 function hydrate(){
   const p = PRODUCT, season = ['jacket','hoodie','sweatshirt'].includes(p.cat) ? "Winter '26" : "New season";
-  const full = Math.round(p.rate);
 
   document.title = `${p.name} — Sangam Unique Collection`;
   /* each style is its own page to search engines, not all one jacket */
@@ -1203,10 +1209,6 @@ function hydrate(){
     image: p.gallery.map(g => U(g, 900)),
     brand: { '@type':'Brand', name:'Sangam Unique Collection' },
     color: p.colors.map(c => c.name)
-    /* No aggregateRating here on purpose: the reviews on this page are
-       placeholder copy, and marking invented ratings up as structured data
-       breaks Google's review guidelines. Add it back once the reviews are
-       real and attributable. */
   });
   document.head.appendChild(ld);
 
@@ -1223,25 +1225,9 @@ function hydrate(){
   document.getElementById('crumbName').textContent = p.name;
   document.getElementById('pName').textContent = p.name;
   document.getElementById('kicker').textContent = `${p.catName} · ${season}`;
-  document.getElementById('pStars').textContent = '★'.repeat(full) + '☆'.repeat(5-full);
-  document.getElementById('pRate').textContent = p.rate;
-  document.getElementById('pRevs').textContent = `${p.revs} reviews`;
-  document.getElementById('pSold').textContent = `${(p.revs*9).toLocaleString('en-IN')} sold`;
-  document.getElementById('revSub').textContent =
-    `${p.revs} verified reviews from retail customers and shop owners who've stocked this style.`;
-  document.getElementById('scoreN').textContent = p.rate;
-  document.getElementById('scoreStars').textContent = '★'.repeat(full) + '☆'.repeat(5-full);
-  document.getElementById('scoreSub').textContent = `Based on ${p.revs} reviews`;
   document.getElementById('wsMoq').textContent = `Minimum order ${p.moq} pieces per style for wholesale.`;
   document.getElementById('wsMoq2').textContent = p.moq;
   document.getElementById('mainImg').alt = p.name;
-
-  /* rating bars, scaled to this product's review count */
-  const dist = [0.58, 0.28, 0.08, 0.04, 0.02].map(x => Math.max(1, Math.round(x * p.revs)));
-  document.getElementById('bars').innerHTML = dist.map((n,i)=>
-    `<div class="bar"><span>${5-i} ★</span>
-      <div class="track"><div class="fill" style="width:${(n/dist[0]*100).toFixed(0)}%"></div></div>
-      <span>${n}</span></div>`).join('');
 
   /* accordion copy */
   const bottom = IS_BOTTOM;
@@ -1317,6 +1303,9 @@ document.addEventListener('keydown', e=>{
 
 hydrate();
 drawRelated();
+/* step aside while the picker itself is on screen */
+new IntersectionObserver(([e]) => document.querySelector('.askbar').classList.toggle('away', e.isIntersecting))
+  .observe(document.getElementById('enquiry'));
 </script>
 <!-- ======= FLOATING CONTACT ACTIONS (identical on every page) ======= -->
 <div class="fabs" role="group" aria-label="Contact Sangam Unique Collection">

@@ -5,7 +5,7 @@
    ============================================================ */
 
 /* an id is an Unsplash placeholder; anything with a "/" is our own file */
-const U = (id, w) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 700}&q=80`;
+const U = (id, w) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 700}&q=65`;
 
 /* photo pools, one per category ------------------------------------------ */
 const POOL = {
@@ -51,55 +51,55 @@ const PHOTOS = {
 };
 
 /* raw rows --------------------------------------------------------------- */
-/* [ name, cat, fabric, moq, poolIndex, tag, pop, newRank, rating, reviews, colourKeys ]
+/* [ name, cat, fabric, moq, poolIndex, tag, pop, newRank, colourKeys ]
    No prices live here on purpose: rates depend on the lot and are quoted per enquiry. */
 const RAW = [
-  ['Essential Cotton Tee',    'tshirt',     '180 GSM combed cotton',     20, 0, 'Bestseller',  98,  4, 4.6, 214, 'bk,wh,nv,gy,ol'],
-  ['Pique Polo Tee',          'tshirt',     '220 GSM matty pique',       20, 1, '',            74,  9, 4.4,  86, 'nv,wh,mr,bk'],
-  ['Acid Wash Crew Tee',      'tshirt',     '190 GSM garment dyed',      24, 2, 'New',         81,  1, 4.5,  62, 'ch,rd,ol,sk'],
-  ['Henley Full Sleeve Tee',  'tshirt',     '200 GSM slub cotton',       20, 3, '',            61, 14, 4.3,  41, 'bg,bk,nv'],
-  ['Striped Ringer Tee',      'tshirt',     '180 GSM bio-washed',        24, 4, '',            58, 16, 4.2,  37, 'wh,sk,mr'],
+  ['Essential Cotton Tee',    'tshirt',     '180 GSM combed cotton',     20, 0, 'Bestseller',  98,  4, 'bk,wh,nv,gy,ol'],
+  ['Pique Polo Tee',          'tshirt',     '220 GSM matty pique',       20, 1, '',            74,  9, 'nv,wh,mr,bk'],
+  ['Acid Wash Crew Tee',      'tshirt',     '190 GSM garment dyed',      24, 2, 'New',         81,  1, 'ch,rd,ol,sk'],
+  ['Henley Full Sleeve Tee',  'tshirt',     '200 GSM slub cotton',       20, 3, '',            61, 14, 'bg,bk,nv'],
+  ['Striped Ringer Tee',      'tshirt',     '180 GSM bio-washed',        24, 4, '',            58, 16, 'wh,sk,mr'],
 
-  ['Oversized Baggy Tee',     'baggy',      '240 GSM drop shoulder',     20, 0, 'Hot',         99,  2, 4.8, 176, 'bk,iv,ol,pl,gy'],
-  ['Street Graphic Baggy',    'baggy',      '240 GSM puff print',        20, 1, '',            88,  5, 4.6, 121, 'bk,wh,ch'],
-  ['Boxy Fit Heavy Tee',      'baggy',      '260 GSM loop knit',         24, 2, 'New',         70,  1, 4.5,  54, 'sn,bk,mt'],
-  ['Acid Wash Baggy Tee',     'baggy',      '250 GSM garment dyed',      24, 3, '',            72, 11, 4.4,  48, 'ch,pl,rd'],
+  ['Oversized Baggy Tee',     'baggy',      '240 GSM drop shoulder',     20, 0, 'Hot',         99,  2, 'bk,iv,ol,pl,gy'],
+  ['Street Graphic Baggy',    'baggy',      '240 GSM puff print',        20, 1, '',            88,  5, 'bk,wh,ch'],
+  ['Boxy Fit Heavy Tee',      'baggy',      '260 GSM loop knit',         24, 2, 'New',         70,  1, 'sn,bk,mt'],
+  ['Acid Wash Baggy Tee',     'baggy',      '250 GSM garment dyed',      24, 3, '',            72, 11, 'ch,pl,rd'],
 
-  ['Oxford Casual Shirt',     'shirt',      'Yarn dyed cotton oxford',   20, 0, '',            76,  7, 4.5,  93, 'sk,wh,nv,bg'],
-  ['Linen Blend Shirt',       'shirt',      '55% linen 45% cotton',      20, 1, 'Bestseller',  91,  3, 4.7, 138, 'iv,sn,ol,sk'],
-  ['Flannel Check Shirt',     'shirt',      'Brushed twill flannel',     24, 2, '',            66, 11, 4.3,  57, 'mr,ol,ch'],
-  ['Corduroy Overshirt',      'shirt',      '8-wale cotton corduroy',    20, 3, 'New',         69,  1, 4.6,  44, 'tn,ol,ch'],
-  ['Half Sleeve Cuban Shirt', 'shirt',      'Rayon viscose blend',       24, 4, '',            63, 13, 4.2,  39, 'iv,sk,mt'],
+  ['Oxford Casual Shirt',     'shirt',      'Yarn dyed cotton oxford',   20, 0, '',            76,  7, 'sk,wh,nv,bg'],
+  ['Linen Blend Shirt',       'shirt',      '55% linen 45% cotton',      20, 1, 'Bestseller',  91,  3, 'iv,sn,ol,sk'],
+  ['Flannel Check Shirt',     'shirt',      'Brushed twill flannel',     24, 2, '',            66, 11, 'mr,ol,ch'],
+  ['Corduroy Overshirt',      'shirt',      '8-wale cotton corduroy',    20, 3, 'New',         69,  1, 'tn,ol,ch'],
+  ['Half Sleeve Cuban Shirt', 'shirt',      'Rayon viscose blend',       24, 4, '',            63, 13, 'iv,sk,mt'],
 
-  ['Fleece Pullover Hoodie',  'hoodie',     '330 GSM brushed fleece',    20, 0, 'Hot',         96,  2, 4.8, 189, 'bk,gy,nv,ol,mr'],
-  ['Zipper Hoodie',           'hoodie',     '340 GSM with YKK zip',      20, 1, '',            84,  6, 4.6, 112, 'ch,nv,bk'],
-  ['Oversized Hoodie',        'hoodie',     '380 GSM heavy loopback',    24, 2, 'New',         79,  1, 4.7,  68, 'sn,bk,pl,mt'],
-  ['Sherpa Lined Hoodie',     'hoodie',     '400 GSM with sherpa inner', 24, 3, '',            73, 10, 4.5,  51, 'bg,ch,ol'],
+  ['Fleece Pullover Hoodie',  'hoodie',     '330 GSM brushed fleece',    20, 0, 'Hot',         96,  2, 'bk,gy,nv,ol,mr'],
+  ['Zipper Hoodie',           'hoodie',     '340 GSM with YKK zip',      20, 1, '',            84,  6, 'ch,nv,bk'],
+  ['Oversized Hoodie',        'hoodie',     '380 GSM heavy loopback',    24, 2, 'New',         79,  1, 'sn,bk,pl,mt'],
+  ['Sherpa Lined Hoodie',     'hoodie',     '400 GSM with sherpa inner', 24, 3, '',            73, 10, 'bg,ch,ol'],
 
-  ['Crew Neck Sweatshirt',    'sweatshirt', '320 GSM fleece',            20, 0, '',            80,  8, 4.5,  97, 'gy,bk,nv,mr'],
-  ['Colour Block Sweatshirt', 'sweatshirt', '340 GSM cut & sew',         24, 1, 'Bestseller',  87,  4, 4.6, 104, 'nv,rd,ol'],
-  ['Embroidered Sweatshirt',  'sweatshirt', '330 GSM chest embroidery',  24, 2, '',            68, 10, 4.4,  46, 'bk,bg,pl'],
-  ['Half Zip Sweatshirt',     'sweatshirt', '350 GSM with stand collar', 20, 3, 'New',         71,  1, 4.5,  38, 'sn,ch,mt'],
+  ['Crew Neck Sweatshirt',    'sweatshirt', '320 GSM fleece',            20, 0, '',            80,  8, 'gy,bk,nv,mr'],
+  ['Colour Block Sweatshirt', 'sweatshirt', '340 GSM cut & sew',         24, 1, 'Bestseller',  87,  4, 'nv,rd,ol'],
+  ['Embroidered Sweatshirt',  'sweatshirt', '330 GSM chest embroidery',  24, 2, '',            68, 10, 'bk,bg,pl'],
+  ['Half Zip Sweatshirt',     'sweatshirt', '350 GSM with stand collar', 20, 3, 'New',         71,  1, 'sn,ch,mt'],
 
-  ['Varsity Bomber Jacket',   'jacket',     'Fleece body, PU sleeves',   20, 0, 'Hot',        100,  1, 4.7, 128, 'bk,iv,tn,ol,pl'],
-  ['Puffer Jacket',           'jacket',     'Quilted poly fill',         20, 1, '',            83,  6, 4.6,  91, 'bk,nv,ol'],
-  ['Denim Trucker Jacket',    'jacket',     '12 oz washed denim',        20, 2, 'New',         77,  2, 4.5,  63, 'sk,ch,iv'],
-  ['Windcheater Jacket',      'jacket',     'Nylon with mesh lining',    24, 3, '',            65, 12, 4.3,  42, 'bk,rd,nv'],
+  ['Varsity Bomber Jacket',   'jacket',     'Fleece body, PU sleeves',   20, 0, 'Hot',        100,  1, 'bk,iv,tn,ol,pl'],
+  ['Puffer Jacket',           'jacket',     'Quilted poly fill',         20, 1, '',            83,  6, 'bk,nv,ol'],
+  ['Denim Trucker Jacket',    'jacket',     '12 oz washed denim',        20, 2, 'New',         77,  2, 'sk,ch,iv'],
+  ['Windcheater Jacket',      'jacket',     'Nylon with mesh lining',    24, 3, '',            65, 12, 'bk,rd,nv'],
 
-  ['Cotton Jogger Lower',     'lower',      '240 GSM with rib cuff',     20, 0, 'Bestseller',  93,  3, 4.6, 156, 'bk,gy,nv,ol'],
-  ['Fleece Track Lower',      'lower',      '300 GSM brushed inner',     20, 1, '',            72,  9, 4.4,  74, 'ch,bk,mr'],
-  ['Slim Fit NS Lower',       'lower',      '4-way stretch lycra',       24, 2, '',            64, 12, 4.2,  58, 'bk,nv,gy'],
-  ['Wide Leg Sweat Pant',     'lower',      '320 GSM loopback',          24, 3, 'New',         75,  1, 4.5,  40, 'sn,bk,mt'],
+  ['Cotton Jogger Lower',     'lower',      '240 GSM with rib cuff',     20, 0, 'Bestseller',  93,  3, 'bk,gy,nv,ol'],
+  ['Fleece Track Lower',      'lower',      '300 GSM brushed inner',     20, 1, '',            72,  9, 'ch,bk,mr'],
+  ['Slim Fit NS Lower',       'lower',      '4-way stretch lycra',       24, 2, '',            64, 12, 'bk,nv,gy'],
+  ['Wide Leg Sweat Pant',     'lower',      '320 GSM loopback',          24, 3, 'New',         75,  1, 'sn,bk,mt'],
 
-  ['Six Pocket Cargo',        'cargo',      'Cotton twill, 8 oz',        20, 0, 'Hot',         95,  2, 4.7, 142, 'ol,bk,bg,ch'],
-  ['Relaxed Cargo Pant',      'cargo',      'Ripstop cotton blend',      20, 1, '',            85,  5, 4.5,  88, 'bk,sn,ol'],
-  ['Cargo Jogger',            'cargo',      'Twill with elastic hem',    24, 2, 'New',         75,  1, 4.4,  53, 'ch,ol,bk'],
-  ['Parachute Cargo Pant',    'cargo',      'Lightweight nylon twill',   24, 3, '',            78,  8, 4.3,  47, 'bg,bk,mt'],
+  ['Six Pocket Cargo',        'cargo',      'Cotton twill, 8 oz',        20, 0, 'Hot',         95,  2, 'ol,bk,bg,ch'],
+  ['Relaxed Cargo Pant',      'cargo',      'Ripstop cotton blend',      20, 1, '',            85,  5, 'bk,sn,ol'],
+  ['Cargo Jogger',            'cargo',      'Twill with elastic hem',    24, 2, 'New',         75,  1, 'ch,ol,bk'],
+  ['Parachute Cargo Pant',    'cargo',      'Lightweight nylon twill',   24, 3, '',            78,  8, 'bg,bk,mt'],
 
-  ['Cotton Lounge Shorts',    'short',      '220 GSM single jersey',     20, 0, '',            78,  7, 4.4,  82, 'bk,gy,nv,ol'],
-  ['Cargo Shorts',            'short',      'Twill with side pockets',   20, 1, 'Bestseller',  86,  4, 4.6,  96, 'ol,bg,bk'],
-  ['Sports Dry-Fit Shorts',   'short',      'Poly micro mesh',           24, 2, 'New',         69,  1, 4.3,  45, 'bk,nv,rd'],
-  ['Denim Shorts',            'short',      '10 oz washed denim',        24, 3, '',            62, 15, 4.2,  33, 'sk,ch,iv']
+  ['Cotton Lounge Shorts',    'short',      '220 GSM single jersey',     20, 0, '',            78,  7, 'bk,gy,nv,ol'],
+  ['Cargo Shorts',            'short',      'Twill with side pockets',   20, 1, 'Bestseller',  86,  4, 'ol,bg,bk'],
+  ['Sports Dry-Fit Shorts',   'short',      'Poly micro mesh',           24, 2, 'New',         69,  1, 'bk,nv,rd'],
+  ['Denim Shorts',            'short',      '10 oz washed denim',        24, 3, '',            62, 15, 'sk,ch,iv']
 ];
 
 /* sizes ------------------------------------------------------------------ */
@@ -112,7 +112,7 @@ const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g
 
 /* expand ----------------------------------------------------------------- */
 const PRODUCTS = RAW.map((r, i) => {
-  const [n, c, f, moq, pi, tag, pop, newRank, rate, revs, cols] = r;
+  const [n, c, f, moq, pi, tag, pop, newRank, cols] = r;
   const pool = POOL[c];
   const slug = slugify(n);
   const own = PHOTOS[slug] || {};
@@ -124,7 +124,7 @@ const PRODUCTS = RAW.map((r, i) => {
     i,
     slug,
     code: 'SUC-' + c.slice(0,3).toUpperCase() + '-' + (1000 + i * 7),
-    n, c, f, moq, tag, pop, newRank, rate, revs,
+    n, c, f, moq, tag, pop, newRank,
     img: gallery[0],
     gallery,
     colors: cols.split(',').map(k => ({ key:k, name:PALETTE[k][0], hex:PALETTE[k][1], photo:own[k] || null })),
