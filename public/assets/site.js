@@ -1029,7 +1029,8 @@ if(e.target.closest('[data-edit]')) openEnquiry(slug, {edit: true, picks: item.p
 if(e.target.closest('[data-drop]')){
 const was = enquiryList.items;
 row.classList.add('gone');
-setTimeout(() => { enquiryList.set(was.filter(i => i !== item)); draw(); }, calm ? 0 : 240);
+enquiryList.set(was.filter(i => i !== item));
+setTimeout(draw, calm ? 0 : 240);                   // after the row has faded out
 toast(`${bySlug(slug).n} removed`, 'Undo', () => { enquiryList.set(was); draw(); });
 }
 };
