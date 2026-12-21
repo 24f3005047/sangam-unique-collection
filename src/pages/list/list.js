@@ -21,7 +21,7 @@ function draw(){
     const row = l => { const q = Object.fromEntries(l.sizes); return p.sizes.map(s => cell(q[s.s])).join(''); };
     const sum = s => lines.reduce((n, l) => n + (Object.fromEntries(l.sizes)[s] || 0), 0);
     return `<article><img src="${U(own ? own.colour.photo : p.img, 480, true)}" alt="${p.n}" onerror="this.style.visibility='hidden'">
-      <div><h2 data-notr><a href="product.html?p=${p.slug}">${p.n}</a></h2><p class="fabric"><span data-notr>${p.code}</span> · <span>${p.f}</span></p>
+      <div><h2 data-notr><a href="${p.slug}.html">${p.n}</a></h2><p class="fabric"><span data-notr>${p.code}</span> · <span>${p.f}</span></p>
       </div><div class="scroll"><table><thead><tr><th>Colour</th>${p.sizes.map(s => `<th data-notr>${s.s}</th>`).join('')}<th>Total</th></tr></thead>
         <tbody>${lines.map(l => `<tr><td><span class="sw" style="background:${l.colour.hex}"></span><span>${l.colour.name}</span></td>${row(l)}<td>${countOf([l])}</td></tr>`).join('')}</tbody>
         ${lines.length > 1 ? `<tfoot><tr><td>Total</td>${p.sizes.map(s => cell(sum(s.s))).join('')}<td>${countOf(lines)}</td></tr></tfoot>` : ''}</table></div></article>`;

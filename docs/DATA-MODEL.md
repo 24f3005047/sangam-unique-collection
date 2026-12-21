@@ -24,6 +24,16 @@ Then run `python tools/build.py`. Picking a colour shows its photo, and its enqu
 previews it. Until a style is listed it uses placeholder photos, which do not
 change with the colour.
 
+The build makes two copies of every JPG: one at most 1200 pixels wide for the
+product page, and a `-600` one for cards and lists (`photos/baggy-olive-600.jpg`).
+It also turns phone photos the right way up and leaves out what the phone stored
+in them, such as where the photo was taken. This needs Pillow
+(`python -m pip install pillow`); without it the photos are copied as they are
+and the check says so. Made copies are kept in `.cache/`, so the next build is
+quick. Do not end a photo's name in `-600`.
+
+When you replace a photo, give the new file a new name: phones keep the old one.
+
 ---
 
 ## A product row
@@ -81,9 +91,9 @@ slugify('Six Pocket Cargo')  →  'six-pocket-cargo'
 ```
 
 The slug is the product's public identity — it appears in every URL as
-`product.html?p=six-pocket-cargo`. **Renaming a product changes its slug and
+`six-pocket-cargo.html`. **Renaming a product changes its slug and
 breaks every link to it**, including any a customer has bookmarked or a supplier
-has saved. If you must rename, keep the old slug working by adding an alias.
+has saved. Old links then show the "Page not found" page, so rename only when you must.
 
 ### Sizes and stock
 
@@ -171,7 +181,7 @@ and under 200 KB.
 ```
 
 Then `python tools/build.py`. It now appears in the shop grid, the category counts, the
-filters, the search, the PDF catalogue, and has a working product page at `product.html?p=terry-half-zip`.
+filters, the search, the PDF catalogue, and has a working product page at `terry-half-zip.html`.
 
 Checks before you add:
 - `moq` is a realistic minimum for that style

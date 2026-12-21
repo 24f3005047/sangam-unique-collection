@@ -66,6 +66,14 @@ function dye(key){
 dyeEl.onclick = e => { const b = e.target.closest('.sw'); if(b) dye(b.dataset.c); };
 say.textContent = 'Tap a colour to see what we have in it.';
 
+/* ---------- Seasons: the one for this time of year first ---------- */
+const HUE = {hoodie:'mr', sweatshirt:'gy', jacket:'ol', tshirt:'wh', baggy:'pl', shirt:'sk', short:'bg'};
+const coldNow = [10, 11, 0, 1].includes(new Date().getMonth());     // November to February in Lucknow
+$('#seasons').innerHTML = (coldNow ? SEASONS : [...SEASONS].reverse()).map(s => `<a class="season ${s.id}" href="${seasonLink(s)}">
+    <span class="s-text"><b>${s.name}</b><span>${s.cats.map(c => `<span>${CATNAME(c)}</span>`).join(', ')}</span>
+      <em>${styles(PRODUCTS.filter(p => s.cats.includes(p.c)).length)} ${icon('<path d="M5 12h14M13 6l6 6-6 6"/>')}</em></span>
+    <span class="s-pics">${s.cats.slice(0, 3).map(c => garmentSVG(c, PALETTE[HUE[c]][1])).join('')}</span></a>`).join('');
+
 /* ---------- Styles ---------- */
 $('#seeAll').textContent = `See all ${styles(PRODUCTS.length)}`;
 $('#grid').innerHTML = CATS.map(c => PRODUCTS.find(p => p.c === c.id))

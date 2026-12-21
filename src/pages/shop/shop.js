@@ -18,20 +18,22 @@ let railOn = null;
 const pageSub = document.getElementById('pageSub').textContent;
 const savedCount = () => PRODUCTS.filter(p => saved.has(p.slug)).length;
 const HEART = icon('<path d="M12 20.7 4.2 13a5.1 5.1 0 0 1 7.2-7.2l.6.6.6-.6A5.1 5.1 0 0 1 19.8 13z"/>', 'ci');
-railEl.innerHTML = [['', '', 'All'], ['saved', HEART, 'Saved'], ...CATS.map(c => [c.id, catIcon(c.id), c.name])]
+railEl.innerHTML = [['', '', 'All'], ['saved', HEART, 'Saved'], ...SEASONS.map(s => [s.id, catIcon(s.id), s.name]), ...CATS.map(c => [c.id, catIcon(c.id), c.name])]
   .map(([id, ico, name]) => `<button type="button" data-c="${id}">${ico}<span>${name}</span><span class="n" data-notr></span></button>`).join('');
 railEl.onclick = e => {
   const b = e.target.closest('button'); if(!b) return;
+  const season = SEASONS.find(s => s.id === b.dataset.c);
   if(b.dataset.c === 'saved'){ F.cats.clear(); F.saved = true; page = 1; render(); }
+  else if(season){ F.cats = new Set(season.cats); F.saved = false; page = 1; render(); }
   else setCat(b.dataset.c);
 };
 function drawRail(){
   railEl.querySelectorAll('button').forEach(b => {
-    const id = b.dataset.c;
-    const on = id === 'saved' ? F.saved : id ? F.cats.has(id) : !F.cats.size && !F.saved;
+    const id = b.dataset.c, season = SEASONS.find(s => s.id === id), now = seasonOf(F.cats);
+    const on = id === 'saved' ? F.saved : season ? season === now : id ? !now && F.cats.has(id) : !F.cats.size && !F.saved;
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on);
-    b.lastElementChild.textContent = id === 'saved' ? savedCount() : PRODUCTS.filter(p => !id || p.c === id).length;
+    b.lastElementChild.textContent = id === 'saved' ? savedCount() : PRODUCTS.filter(p => !id || (season ? season.cats.includes(p.c) : p.c === id)).length;
   });
   /* keep the chosen chip in sight on a narrow screen */
   const on = railEl.querySelector('.on');
@@ -246,10 +248,12 @@ function render(){
   document.getElementById('fdCount').textContent = `Show ${styles(list.length)}`;
 
   // page title reflects a single selected category
-  const only = F.cats.size===1 ? [...F.cats][0] : null;
-  document.getElementById('pageTitle').textContent = only ? CATNAME(only) : F.saved ? 'Saved styles' : 'All styles';
+  const only = F.cats.size===1 ? [...F.cats][0] : null, season = seasonOf(F.cats);
+  const title = only ? CATNAME(only) : season ? season.name : F.saved ? 'Saved styles' : 'All styles';
+  document.getElementById('pageTitle').textContent = title;
+  document.title = tr(`${title} | Sangam Unique Collection`);
   document.getElementById('pageSub').textContent = F.saved ? 'The styles you marked with a heart. They are kept on this device only.' : pageSub;
-  document.getElementById('crumbNow').textContent  = only ? CATNAME(only) : F.saved ? 'Saved styles' : 'All styles';
+  document.getElementById('crumbNow').textContent  = title;
 
   drawPager(list.length);
   saveState();
@@ -298,6 +302,8 @@ function loadState(){
    TOOLBAR
    ============================================================ */
 document.getElementById('sort').onchange = e => { sort = e.target.value; page = 1; render(); };
+/* the address holds the whole list, so sharing it shares the same styles */
+document.getElementById('shareList').onclick = () => shareLink(location.href, document.getElementById('pageTitle').textContent + ' | Sangam Unique Collection');
 document.getElementById('q').oninput = e => { query = e.target.value.trim().toLowerCase(); page = 1; render(); };
 
 /* the search button opens into a field, and folds away again when it is left empty */

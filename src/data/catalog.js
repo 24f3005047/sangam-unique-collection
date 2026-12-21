@@ -23,17 +23,25 @@ const POOL = {
 
 /* words: other names customers type in the search */
 const CATS = [
-  {id:'tshirt',     name:'T-Shirts',        words:'tee polo round neck ganji टीशर्ट पोलो गंजी'},
-  {id:'baggy',      name:'Baggy T-Shirts',  words:'oversized loose tee tshirt drop shoulder बैगी टीशर्ट'},
-  {id:'shirt',      name:'Shirts',          words:'kameez formal casual शर्ट कमीज'},
-  {id:'hoodie',     name:'Hoodies',         words:'hoody hooded cap sweater winter हुडी स्वेटर'},
-  {id:'sweatshirt', name:'Sweatshirts',     words:'sweater jumper winter स्वेटशर्ट स्वेटर'},
-  {id:'jacket',     name:'Jackets',         words:'coat bomber winter जैकेट कोट'},
+  {id:'tshirt',     name:'T-Shirts',        words:'tee polo round neck ganji summer garmi टीशर्ट पोलो गंजी गर्मी'},
+  {id:'baggy',      name:'Baggy T-Shirts',  words:'oversized loose tee tshirt drop shoulder summer garmi बैगी टीशर्ट गर्मी'},
+  {id:'shirt',      name:'Shirts',          words:'kameez formal casual summer garmi शर्ट कमीज गर्मी'},
+  {id:'hoodie',     name:'Hoodies',         words:'hoody hooded cap sweater winter sardi हुडी स्वेटर सर्दी'},
+  {id:'sweatshirt', name:'Sweatshirts',     words:'sweater jumper winter sardi स्वेटशर्ट स्वेटर सर्दी'},
+  {id:'jacket',     name:'Jackets',         words:'coat bomber winter sardi जैकेट कोट सर्दी'},
   {id:'lower',      name:'Lowers',          words:'jogger track pant pajama pyjama trouser लोअर पजामा पैंट'},
-  {id:'cargo',      name:'Cargos',          words:'pant trouser six pocket jeans कार्गो पैंट'},
-  {id:'short',      name:'Shorts',          words:'half pant nikkar nicker knicker bermuda शॉर्ट्स निक्कर हाफ पैंट'}
+  {id:'cargo',      name:'Cargos',          words:'pant trouser six pocket कार्गो पैंट'},
+  {id:'short',      name:'Shorts',          words:'half pant nikkar nicker knicker bermuda summer garmi शॉर्ट्स निक्कर हाफ पैंट गर्मी'}
 ];
 const CATNAME = id => (CATS.find(c => c.id === id) || {name:id}).name;
+
+/* seasons: categories that are bought together, for quick links */
+const SEASONS = [
+  {id:'winter', name:'Winter wear', cats:['hoodie','sweatshirt','jacket']},
+  {id:'summer', name:'Summer wear', cats:['tshirt','baggy','shirt','short']}
+];
+const seasonLink = s => 'shop.html?cats=' + s.cats.join(',');
+const seasonOf = cats => SEASONS.find(s => s.cats.length === cats.size && s.cats.every(c => cats.has(c)));
 
 /* colour palette --------------------------------------------------------- */
 const PALETTE = {

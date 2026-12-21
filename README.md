@@ -24,14 +24,18 @@ python -m http.server 8000 --directory public
 
 ## What customers can do
 
-- Browse 38 styles with search (English, Hindi, common spelling mistakes), filters and sorting
+- Browse 38 styles with search (English, Hindi, common spelling mistakes), filters and sorting,
+  or jump to **winter wear** or **summer wear**
 - Choose colours and sizes, and send the enquiry on WhatsApp with a link that shows the photo
+- Ask for **real photos** of a style in one tap, or to be told when a sold-out style is back
 - Collect several styles in **My list** and ask all the rates in one message
 - Open that list as an **order sheet**, a page with photos and a colour by size table
 - Let the website split a total, such as 90 pieces, over the sizes
 - Find their size with the fit finder, in inches or centimetres
 - Save the whole range as a **PDF catalogue**
-- Read everything in **English or Hindi**, in a light or dark theme
+- Read everything in **English or Hindi**, in a light or dark theme. A link can open the
+  site in Hindi: add `?lang=hi` to any address
+- Share a product, a filtered list of the shop or a selection of the catalogue as a link
 - Heart styles, see what they looked at last, and repeat their last enquiry
 - Add the website to the phone's home screen. Pages they have opened work without internet
 
@@ -63,16 +67,25 @@ src/                  What you edit
   layout/               Top, header and footer shared by every page
   styles/               Shared look: base, parts, dark theme and effects
   scripts/              Shared behaviour: enquiry picker, My list, search, language
-  static/               Copied as they are: fonts, icons, offline support, photos
+  static/               Copied as they are: fonts, icons, offline support
+    photos/               Your product photos. The build makes them small
 
 public/               The finished website. Made by the build, never edit it
-tools/                build.py makes public/, check.py looks for mistakes
+tools/                build.py makes public/, check.py looks for mistakes,
+                      qr.py draws the QR codes on the shop poster
 docs/                 Guides. Old notes are in docs/archive/
 vercel.json           Hosting settings
 CHANGELOG.md          What was built, in order
 ```
 
-Only `public/` goes online.
+Only `public/` goes online. Every product gets its own page there, such as
+`public/zipper-hoodie.html`, so Google can list each style.
+
+## For the shop counter
+
+Open `poster.html` on the website (it is not linked from the menu) and press
+**Print the poster**. It has two QR codes: one opens the website, the other a
+WhatsApp chat. Print it only after `SITE_URL` holds the real web address.
 
 ## Making a change
 
@@ -89,11 +102,17 @@ Only `public/` goes online.
 |---|---|
 | Phone number, email, web address | `src/data/business.js` |
 | Products and their photos | `src/data/catalog.js`, photos in `src/static/photos/` |
+| What counts as winter or summer wear | `SEASONS` in `src/data/catalog.js` |
 | Size charts | `src/data/sizes.js` |
 | Hindi words | `src/data/hindi.js` |
 | Words or look of one page | its folder in `src/pages/` |
 | Menu and footer | `src/layout/header.html`, `footer.html` |
 | Colours and shapes | `src/styles/base.css`, dark theme in `ui.css` |
+
+Photos straight from a phone are fine: the build turns them the right way up,
+makes them small and removes the place and time the phone stored in them. It
+needs Pillow, installed once with `python -m pip install pillow`. Save them as
+JPG; iPhone HEIC photos do not show in browsers.
 
 When you change English words on a page, change the same words in `hindi.js`, or
 Hindi readers see that line in English.

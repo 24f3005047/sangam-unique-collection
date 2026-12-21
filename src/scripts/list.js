@@ -119,7 +119,7 @@ function openList(){
         const p = bySlug(item.slug), lines = linesOf(p, item.picks);
         const own = lines.find(l => l.colour.photo);
         return `<div class="li" data-slug="${p.slug}"><img src="${U(own ? own.colour.photo : p.img, 600)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
-          <h3><a href="product.html?p=${p.slug}">${p.n}</a></h3><div class="li-picks">${picksHTML(lines)}</div>
+          <h3><a href="${p.slug}.html">${p.n}</a></h3><div class="li-picks">${picksHTML(lines)}</div>
           <div class="li-act"><b>${pieces(countOf(lines))}</b><button type="button" data-edit>Change</button><button type="button" data-drop>Remove</button></div></div>`;
       }).join('')}</div>
       <div class="li-foot">${sent ? `

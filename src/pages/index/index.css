@@ -84,3 +84,23 @@
   .pile .big{font-size:33px}
   .bubble{margin-left:26px}
 }
+
+/* ---------- Seasons ---------- */
+.seasons{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:clamp(28px,3.4vw,48px) var(--pad) 0}
+.season{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:150px;padding:20px 22px;border-radius:var(--radius-lg);
+  background:var(--violet-soft);color:var(--ink);overflow:hidden;transition:translate .25s,box-shadow .25s}
+.season.summer{background:var(--accent-soft)}
+.season:hover{translate:0 -3px;box-shadow:0 18px 34px -22px rgba(20,6,44,.5)}
+.season b{display:block;margin-bottom:6px;font:800 clamp(28px,3vw,40px)/1 var(--display)}
+.s-text > span{display:block;max-width:24ch;font-size:14.5px;color:var(--ink-2)}
+.season em{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-style:normal;font-weight:700;font-size:14.5px}
+.season em .i{width:18px;height:18px;transition:translate .25s}
+.season:hover em .i{translate:4px 0}
+.s-pics{display:flex;flex:none}
+.s-pics svg{width:clamp(56px,6.4vw,92px);height:auto;margin-left:-14px;filter:drop-shadow(0 8px 10px rgba(20,6,44,.16))}
+@media (max-width:720px){
+  .seasons{grid-template-columns:1fr;gap:12px}
+  .season{min-height:0;padding:16px 18px}
+  .s-pics svg{width:60px;margin-left:-16px}
+}
+@media (prefers-reduced-motion:reduce){ .season,.season em .i{transition:none} }

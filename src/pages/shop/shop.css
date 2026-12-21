@@ -35,6 +35,9 @@
 .toolbar{display:flex;align-items:center;gap:10px;margin-bottom:20px}
 .tb-count{margin-right:auto;font-size:14.5px;color:var(--ink-2)}
 .sortsel{height:42px;padding:0 14px;border:1.5px solid var(--line);border-radius:99px;background:var(--paper);color:var(--ink);font:600 14px var(--font);cursor:pointer}
+.sharebtn{width:42px;height:42px;flex:none;padding:0;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink-2)}
+.sharebtn:hover{border-color:var(--ink-3);color:var(--ink)}
+.sharebtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .viewtog{display:flex;padding:4px;border-radius:99px;background:var(--sand)}
 .viewtog button{width:38px;height:34px;padding:0;border-radius:99px;display:grid;place-items:center;color:var(--ink-3)}
 .viewtog button.on{color:var(--ink)}
@@ -92,7 +95,7 @@
   .results{padding-left:var(--pad)}
 }
 @media (max-width:720px){
-  .toolbar{flex-wrap:wrap;gap:8px} .tb-count{order:8;flex:1 0 50%;margin:4px 0 0} .viewtog{order:9}
+  .toolbar{flex-wrap:wrap;gap:8px} .tb-count{order:8;flex:1 0 40%;margin:4px 0 0} .sharebtn{order:9;width:40px;height:40px} .viewtog{order:10}
   .sortsel{flex:1;min-width:0;width:0}
   .searchx.open{width:42px}
   .sx-in{right:auto;left:0;width:42px}

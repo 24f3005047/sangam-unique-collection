@@ -43,7 +43,7 @@ again, run `python tools/build.py`, commit and push.
 | `p/` | Product link pages. They must be committed, or photo previews break |
 
 Everything published is inside `public/`. Real product photos go in
-`src/static/photos/`; the build copies them.
+`src/static/photos/`; the build makes them smaller on the way.
 
 ## Free plan limits
 
@@ -62,6 +62,7 @@ keep the old one.
 - [ ] The call, WhatsApp and directions buttons work
 - [ ] A wrong address shows the "Page not found" page
 - [ ] `/docs/ROADMAP.md` shows "Page not found"
+- [ ] Open `/poster.html`, scan both codes with the phone, then print it for the shop
 
 Before telling customers about the site, work through
 [BEFORE-GOING-LIVE.md](BEFORE-GOING-LIVE.md).

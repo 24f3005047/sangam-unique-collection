@@ -7,10 +7,13 @@
 <link rel="icon" href="assets/icons/icon-48.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="en" href="https://www.sangamuniquecollection.com/shop.html">
+<link rel="alternate" hreflang="hi" href="https://www.sangamuniquecollection.com/shop.html?lang=hi">
+<link rel="alternate" hreflang="x-default" href="https://www.sangamuniquecollection.com/shop.html">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preload" href="assets/fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/site.js?v=2a96630b" as="script">
+<link rel="preload" href="assets/site.js?v=3319036d" as="script">
 <link rel="stylesheet" href="assets/site.css?v=73b4b539">
 <script>
 (function(root){
@@ -18,7 +21,9 @@ const kept = k => { try { return localStorage.getItem(k); } catch(e){ return nul
 const theme = kept('suc-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 root.dataset.theme = theme;
 root.classList.add('js');
-if((kept('suc-lang') || (/^hi\b/.test(navigator.language) ? 'hi' : 'en')) === 'hi'){
+const asked = (/[?&]lang=(hi|en)\b/.exec(location.search) || [])[1];
+if(asked){ try { localStorage.setItem('suc-lang', asked); } catch(e){} }
+if((asked || kept('suc-lang') || (/^hi\b/.test(navigator.language) ? 'hi' : 'en')) === 'hi'){
 root.lang = 'hi';
 root.classList.add('wait');                           // shown once the Hindi words are in, or after 2 seconds
 setTimeout(() => root.classList.remove('wait'), 2000);
@@ -80,6 +85,9 @@ setTimeout(() => root.classList.remove('wait'), 2000);
 .toolbar{display:flex;align-items:center;gap:10px;margin-bottom:20px}
 .tb-count{margin-right:auto;font-size:14.5px;color:var(--ink-2)}
 .sortsel{height:42px;padding:0 14px;border:1.5px solid var(--line);border-radius:99px;background:var(--paper);color:var(--ink);font:600 14px var(--font);cursor:pointer}
+.sharebtn{width:42px;height:42px;flex:none;padding:0;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink-2)}
+.sharebtn:hover{border-color:var(--ink-3);color:var(--ink)}
+.sharebtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .viewtog{display:flex;padding:4px;border-radius:99px;background:var(--sand)}
 .viewtog button{width:38px;height:34px;padding:0;border-radius:99px;display:grid;place-items:center;color:var(--ink-3)}
 .viewtog button.on{color:var(--ink)}
@@ -137,7 +145,7 @@ setTimeout(() => root.classList.remove('wait'), 2000);
   .results{padding-left:var(--pad)}
 }
 @media (max-width:720px){
-  .toolbar{flex-wrap:wrap;gap:8px} .tb-count{order:8;flex:1 0 50%;margin:4px 0 0} .viewtog{order:9}
+  .toolbar{flex-wrap:wrap;gap:8px} .tb-count{order:8;flex:1 0 40%;margin:4px 0 0} .sharebtn{order:9;width:40px;height:40px} .viewtog{order:10}
   .sortsel{flex:1;min-width:0;width:0}
   .searchx.open{width:42px}
   .sx-in{right:auto;left:0;width:42px}
@@ -193,6 +201,7 @@ setTimeout(() => root.classList.remove('wait'), 2000);
 
     <!-- results -->
     <section class="results">
+      <h2 class="hide">Styles</h2>
       <div class="toolbar">
         <button class="filterbtn" type="button" onclick="openFilters()">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
@@ -210,6 +219,7 @@ setTimeout(() => root.classList.remove('wait'), 2000);
           <option value="mix">Mixed</option>
           <option value="az">Name A to Z</option>
         </select>
+        <button type="button" class="sharebtn" id="shareList" aria-label="Share this list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7.5h14V12"/></svg></button>
         <div class="viewtog" id="viewtog" data-glide role="group" aria-label="View">
           <button class="on" data-v="grid" aria-label="Grid view">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -278,7 +288,7 @@ setTimeout(() => root.classList.remove('wait'), 2000);
   <a href="https://wa.me/919839134898?text=Hello%20Sangam%20Unique%20Collection%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20range." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" class="solid"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1016 3zm0 2.4A10.6 10.6 0 1110.5 25l-.5-.3-3.9 1 1-3.8-.3-.5A10.6 10.6 0 0116 5.4zm-4.6 5c-.2 0-.6.1-.9.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3.1 5 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3l-.6-.4-1.9-.9c-.3-.1-.5-.2-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8.6 8.6 0 01-2.5-1.6 9.6 9.6 0 01-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6.3-.6v-.5l-.9-2.1c-.2-.5-.4-.4-.6-.4h-.2z"/></svg>WhatsApp</a>
 </nav>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/site.js?v=2a96630b"></script>
+<script src="assets/site.js?v=3319036d"></script>
 <!-- ======= OVERLAYS ======= -->
 <div class="scrim" id="scrim" onclick="closeFilters()"></div>
 
@@ -309,20 +319,22 @@ let railOn = null;
 const pageSub = document.getElementById('pageSub').textContent;
 const savedCount = () => PRODUCTS.filter(p => saved.has(p.slug)).length;
 const HEART = icon('<path d="M12 20.7 4.2 13a5.1 5.1 0 0 1 7.2-7.2l.6.6.6-.6A5.1 5.1 0 0 1 19.8 13z"/>', 'ci');
-railEl.innerHTML = [['', '', 'All'], ['saved', HEART, 'Saved'], ...CATS.map(c => [c.id, catIcon(c.id), c.name])]
+railEl.innerHTML = [['', '', 'All'], ['saved', HEART, 'Saved'], ...SEASONS.map(s => [s.id, catIcon(s.id), s.name]), ...CATS.map(c => [c.id, catIcon(c.id), c.name])]
   .map(([id, ico, name]) => `<button type="button" data-c="${id}">${ico}<span>${name}</span><span class="n" data-notr></span></button>`).join('');
 railEl.onclick = e => {
   const b = e.target.closest('button'); if(!b) return;
+  const season = SEASONS.find(s => s.id === b.dataset.c);
   if(b.dataset.c === 'saved'){ F.cats.clear(); F.saved = true; page = 1; render(); }
+  else if(season){ F.cats = new Set(season.cats); F.saved = false; page = 1; render(); }
   else setCat(b.dataset.c);
 };
 function drawRail(){
   railEl.querySelectorAll('button').forEach(b => {
-    const id = b.dataset.c;
-    const on = id === 'saved' ? F.saved : id ? F.cats.has(id) : !F.cats.size && !F.saved;
+    const id = b.dataset.c, season = SEASONS.find(s => s.id === id), now = seasonOf(F.cats);
+    const on = id === 'saved' ? F.saved : season ? season === now : id ? !now && F.cats.has(id) : !F.cats.size && !F.saved;
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on);
-    b.lastElementChild.textContent = id === 'saved' ? savedCount() : PRODUCTS.filter(p => !id || p.c === id).length;
+    b.lastElementChild.textContent = id === 'saved' ? savedCount() : PRODUCTS.filter(p => !id || (season ? season.cats.includes(p.c) : p.c === id)).length;
   });
   /* keep the chosen chip in sight on a narrow screen */
   const on = railEl.querySelector('.on');
@@ -537,10 +549,12 @@ function render(){
   document.getElementById('fdCount').textContent = `Show ${styles(list.length)}`;
 
   // page title reflects a single selected category
-  const only = F.cats.size===1 ? [...F.cats][0] : null;
-  document.getElementById('pageTitle').textContent = only ? CATNAME(only) : F.saved ? 'Saved styles' : 'All styles';
+  const only = F.cats.size===1 ? [...F.cats][0] : null, season = seasonOf(F.cats);
+  const title = only ? CATNAME(only) : season ? season.name : F.saved ? 'Saved styles' : 'All styles';
+  document.getElementById('pageTitle').textContent = title;
+  document.title = tr(`${title} | Sangam Unique Collection`);
   document.getElementById('pageSub').textContent = F.saved ? 'The styles you marked with a heart. They are kept on this device only.' : pageSub;
-  document.getElementById('crumbNow').textContent  = only ? CATNAME(only) : F.saved ? 'Saved styles' : 'All styles';
+  document.getElementById('crumbNow').textContent  = title;
 
   drawPager(list.length);
   saveState();
@@ -589,6 +603,8 @@ function loadState(){
    TOOLBAR
    ============================================================ */
 document.getElementById('sort').onchange = e => { sort = e.target.value; page = 1; render(); };
+/* the address holds the whole list, so sharing it shares the same styles */
+document.getElementById('shareList').onclick = () => shareLink(location.href, document.getElementById('pageTitle').textContent + ' | Sangam Unique Collection');
 document.getElementById('q').oninput = e => { query = e.target.value.trim().toLowerCase(); page = 1; render(); };
 
 /* the search button opens into a field, and folds away again when it is left empty */

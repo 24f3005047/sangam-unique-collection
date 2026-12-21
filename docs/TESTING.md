@@ -13,7 +13,11 @@ width and on a computer:
 - [ ] Light and dark, English and Hindi: pages read well, and the choice stays on the next page
 - [ ] Heart a style, then find it under Saved in the shop
 - [ ] Shop: search, filter, go to page 2, open a product, press Back. The same list returns
-- [ ] Search finds `hodie`, `t shirt`, `black cargo` and `हुडी`
+- [ ] Search finds `hodie`, `t shirt`, `black cargo`, `हुडी`, and denim for `jeans`
+- [ ] Home: the winter and summer cards open the shop with that title
+- [ ] Product: "Ask for real photos" writes the style and colour into WhatsApp
+- [ ] Product: an old link `product.html?p=zipper-hoodie` opens `zipper-hoodie.html`
+- [ ] Any page with `?lang=hi` opens in Hindi
 - [ ] Product: choose a colour and sizes, ask the rate, read the WhatsApp message
 - [ ] Product: "Only know the total?" splits 90 into 10, 20, 30, 20, 10
 - [ ] Product: photos swipe, open full screen, and Escape closes them
@@ -25,6 +29,7 @@ width and on a computer:
 - [ ] Size guide: the fit finder recommends a size
 - [ ] Catalogue: "Save as PDF or print" shows every photo, and the file is only a few MB
 - [ ] No page scrolls sideways at 320 px, in both languages
+- [ ] Shop poster: both QR codes open the right thing when scanned with a phone
 
 Only once the site is online, on a real phone:
 

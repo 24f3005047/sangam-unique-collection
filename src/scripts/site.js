@@ -132,12 +132,12 @@ function cardHTML(p){
     <div class="thumb">
       ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
       ${out ? '<div class="oos">Out of stock</div>' : ''}
-      <a href="product.html?p=${p.slug}" aria-label="${p.n}" tabindex="-1"></a>
+      <a href="${p.slug}.html" aria-label="${p.n}" tabindex="-1"></a>
       ${heartHTML(p.slug, p.n)}
       <img class="${photoClass(src)}" width="600" height="750" loading="lazy" decoding="async" alt="${p.n}" src="${src}" onerror="this.remove()">
     </div>
     <div class="card-body">
-      <h3><a href="product.html?p=${p.slug}">${p.n}</a></h3>
+      <h3><a href="${p.slug}.html">${p.n}</a></h3>
       <p class="fabric">${p.f}</p>
       <div class="meta"><span class="dots" role="img" aria-label="${p.colors.map(c => c.name).join(', ')}">${p.colors.map(c => `<span style="background:${c.hex}"></span>`).join('')}</span>
         <span class="from">Bulk from ${p.moq}</span></div>
@@ -171,7 +171,8 @@ const recent = {
 /* The photo tapped on a list grows into the photo on the product page, and
    shrinks back on the way out. Browsers without this simply change page. */
 (function(){
-  const slugIn = url => { try { const u = new URL(url); return /product\.html$/.test(u.pathname) && u.searchParams.get('p'); } catch(e){ return null; } };
+  /* a product's own page is its-slug.html */
+  const slugIn = url => { try { const s = new URL(url).pathname.match(/([a-z0-9-]+)\.html$/)?.[1]; return s && bySlug(s) ? s : null; } catch(e){ return null; } };
   const mark = (e, url) => {
     if(!e.viewTransition || $('#shots')) return;           // the product page marks its own photo
     const slug = slugIn(url);
@@ -179,7 +180,8 @@ const recent = {
       .find(i => { const r = i.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
     if(!img) return;
     img.style.viewTransitionName = 'photo';
-    e.viewTransition.finished.finally(() => { img.style.viewTransitionName = ''; });
+    const clear = () => { img.style.viewTransitionName = ''; };
+    e.viewTransition.finished.then(clear, clear);      // also when the browser skips the animation
   };
   addEventListener('pageswap',   e => mark(e, e.activation?.entry?.url));
   addEventListener('pagereveal', e => mark(e, window.navigation?.activation?.from?.url));

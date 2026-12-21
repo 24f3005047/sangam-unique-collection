@@ -4,7 +4,7 @@
 const KEEP = 'sangam-1';
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(KEEP).then(c => c.addAll(['index.html', 'shop.html', 'product.html'])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(KEEP).then(c => c.addAll(['index.html', 'shop.html'])).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()

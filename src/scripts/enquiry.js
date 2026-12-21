@@ -166,7 +166,7 @@ function openEnquiry(slug, opts = {}){
       <div class="eq-head">
         <img src="${U(product.img, 600)}" alt="" onerror="this.style.visibility='hidden'">
         <div><b data-notr>${product.n}</b><small>${product.f}</small>
-          <a class="link" href="product.html?p=${product.slug}">See photos and details</a></div>
+          <a class="link" href="${product.slug}.html">See photos and details</a></div>
         <button type="button" class="x" aria-label="Close">${CLOSE}</button>
       </div>
       <div class="eq-body"></div>

@@ -54,10 +54,17 @@ document.querySelectorAll('.lang').forEach(b => {
   b.textContent = HINDI ? 'English' : 'हिंदी';
   b.lang = HINDI ? 'en' : 'hi';
   b.onclick = () => {
-    try { localStorage.setItem('suc-lang', HINDI ? 'en' : 'hi'); } catch(e){}
-    location.reload();
+    const next = HINDI ? 'en' : 'hi', url = new URL(location.href);
+    try { localStorage.setItem('suc-lang', next); } catch(e){}
+    if(url.searchParams.has('lang')){ url.searchParams.set('lang', next); location.replace(url); }   // a Hindi link stays a Hindi link
+    else location.reload();
   };
 });
+/* opened from a Hindi link: that address is the page's own, for search engines */
+if(HINDI && /[?&]lang=hi\b/.test(location.search)){
+  const c = document.querySelector('link[rel=canonical]');
+  if(c && !/[?&]lang=/.test(c.href)) c.href += (c.href.includes('?') ? '&' : '?') + 'lang=hi';
+}
 if(HINDI) addEventListener('DOMContentLoaded', () => {
   const s = document.createElement('script');
   s.src = 'assets/hi.js';

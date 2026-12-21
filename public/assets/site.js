@@ -53,13 +53,19 @@ document.querySelectorAll('.lang').forEach(b => {
 b.textContent = HINDI ? 'English' : 'हिंदी';
 b.lang = HINDI ? 'en' : 'hi';
 b.onclick = () => {
-try { localStorage.setItem('suc-lang', HINDI ? 'en' : 'hi'); } catch(e){}
-location.reload();
+const next = HINDI ? 'en' : 'hi', url = new URL(location.href);
+try { localStorage.setItem('suc-lang', next); } catch(e){}
+if(url.searchParams.has('lang')){ url.searchParams.set('lang', next); location.replace(url); }   // a Hindi link stays a Hindi link
+else location.reload();
 };
 });
+if(HINDI && /[?&]lang=hi\b/.test(location.search)){
+const c = document.querySelector('link[rel=canonical]');
+if(c && !/[?&]lang=/.test(c.href)) c.href += (c.href.includes('?') ? '&' : '?') + 'lang=hi';
+}
 if(HINDI) addEventListener('DOMContentLoaded', () => {
 const s = document.createElement('script');
-s.src = 'assets/hi.js?v=e0ef28a8';
+s.src = 'assets/hi.js?v=25e250e3';
 s.onerror = () => document.documentElement.classList.remove('wait');
 document.head.append(s);
 });
@@ -76,17 +82,23 @@ cargo:     ['1548883354-7622d03aca27','1584302052177-2e90841dad6a','164985087407
 short:     ['1591195853828-11db59a44f6b','1617953556171-ac63ba470a02','1585202781044-a34d6d3ba5f5','1617953644310-e690da9be982']
 };
 const CATS = [
-{id:'tshirt',     name:'T-Shirts',        words:'tee polo round neck ganji टीशर्ट पोलो गंजी'},
-{id:'baggy',      name:'Baggy T-Shirts',  words:'oversized loose tee tshirt drop shoulder बैगी टीशर्ट'},
-{id:'shirt',      name:'Shirts',          words:'kameez formal casual शर्ट कमीज'},
-{id:'hoodie',     name:'Hoodies',         words:'hoody hooded cap sweater winter हुडी स्वेटर'},
-{id:'sweatshirt', name:'Sweatshirts',     words:'sweater jumper winter स्वेटशर्ट स्वेटर'},
-{id:'jacket',     name:'Jackets',         words:'coat bomber winter जैकेट कोट'},
+{id:'tshirt',     name:'T-Shirts',        words:'tee polo round neck ganji summer garmi टीशर्ट पोलो गंजी गर्मी'},
+{id:'baggy',      name:'Baggy T-Shirts',  words:'oversized loose tee tshirt drop shoulder summer garmi बैगी टीशर्ट गर्मी'},
+{id:'shirt',      name:'Shirts',          words:'kameez formal casual summer garmi शर्ट कमीज गर्मी'},
+{id:'hoodie',     name:'Hoodies',         words:'hoody hooded cap sweater winter sardi हुडी स्वेटर सर्दी'},
+{id:'sweatshirt', name:'Sweatshirts',     words:'sweater jumper winter sardi स्वेटशर्ट स्वेटर सर्दी'},
+{id:'jacket',     name:'Jackets',         words:'coat bomber winter sardi जैकेट कोट सर्दी'},
 {id:'lower',      name:'Lowers',          words:'jogger track pant pajama pyjama trouser लोअर पजामा पैंट'},
-{id:'cargo',      name:'Cargos',          words:'pant trouser six pocket jeans कार्गो पैंट'},
-{id:'short',      name:'Shorts',          words:'half pant nikkar nicker knicker bermuda शॉर्ट्स निक्कर हाफ पैंट'}
+{id:'cargo',      name:'Cargos',          words:'pant trouser six pocket कार्गो पैंट'},
+{id:'short',      name:'Shorts',          words:'half pant nikkar nicker knicker bermuda summer garmi शॉर्ट्स निक्कर हाफ पैंट गर्मी'}
 ];
 const CATNAME = id => (CATS.find(c => c.id === id) || {name:id}).name;
+const SEASONS = [
+{id:'winter', name:'Winter wear', cats:['hoodie','sweatshirt','jacket']},
+{id:'summer', name:'Summer wear', cats:['tshirt','baggy','shirt','short']}
+];
+const seasonLink = s => 'shop.html?cats=' + s.cats.join(',');
+const seasonOf = cats => SEASONS.find(s => s.cats.length === cats.size && s.cats.every(c => cats.has(c)));
 const PALETTE = {
 bk:['Black','#0e0e10'], wh:['White','#ffffff'],  iv:['Ivory','#f4efe7'],
 gy:['Grey Melange','#b9b7b2'], nv:['Navy','#1e2a4a'], ol:['Olive','#5b6f52'],
@@ -279,7 +291,9 @@ sweatshirt: 'M8.5 4 5 5.5 3 17l2.5.5L7 11v9.5h10V11l1.5 6.5L21 17 19 5.5 15.5 4a
 jacket:     'M9 3.5 5 5.5 3 17l2.5.5L7 11v9.5h10V11l1.5 6.5L21 17 19 5.5l-4-2a3 3 0 0 1-6 0ZM12 6.5v14M7 18h10',
 lower:      'M7 3h10l1 18h-4.5L12 10l-1.5 11H6ZM7 6h10',
 cargo:      'M7 3h10l1.5 18H14l-2-11-2 11H5.5ZM7 5.5h10M5.8 13h3.4v4M18.2 13h-3.4v4',
-short:      'M6.5 5h11l2 12.5-6 1L12 12l-1.5 6.5-6-1ZM6.5 8h11'
+short:      'M6.5 5h11l2 12.5-6 1L12 12l-1.5 6.5-6-1ZM6.5 8h11',
+winter:     'M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5M4 10.4l3.4.9-.9 3.4M20 13.6l-3.4-.9.9-3.4',
+summer:     'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8'
 };
 const catIcon = id => `<svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="${CAT_ICONS[id]}"/></svg>`;
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -392,12 +406,12 @@ return `<article class="card" data-slug="${p.slug}">
 <div class="thumb">
 ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
 ${out ? '<div class="oos">Out of stock</div>' : ''}
-<a href="product.html?p=${p.slug}" aria-label="${p.n}" tabindex="-1"></a>
+<a href="${p.slug}.html" aria-label="${p.n}" tabindex="-1"></a>
 ${heartHTML(p.slug, p.n)}
 <img class="${photoClass(src)}" width="600" height="750" loading="lazy" decoding="async" alt="${p.n}" src="${src}" onerror="this.remove()">
 </div>
 <div class="card-body">
-<h3><a href="product.html?p=${p.slug}">${p.n}</a></h3>
+<h3><a href="${p.slug}.html">${p.n}</a></h3>
 <p class="fabric">${p.f}</p>
 <div class="meta"><span class="dots" role="img" aria-label="${p.colors.map(c => c.name).join(', ')}">${p.colors.map(c => `<span style="background:${c.hex}"></span>`).join('')}</span>
 <span class="from">Bulk from ${p.moq}</span></div>
@@ -424,7 +438,7 @@ list: () => store.get('suc-seen', []).map(bySlug).filter(Boolean),
 add(slug){ store.set('suc-seen', [slug, ...store.get('suc-seen', []).filter(s => s !== slug)].slice(0, 9)); }
 };
 (function(){
-const slugIn = url => { try { const u = new URL(url); return /product\.html$/.test(u.pathname) && u.searchParams.get('p'); } catch(e){ return null; } };
+const slugIn = url => { try { const s = new URL(url).pathname.match(/([a-z0-9-]+)\.html$/)?.[1]; return s && bySlug(s) ? s : null; } catch(e){ return null; } };
 const mark = (e, url) => {
 if(!e.viewTransition || $('#shots')) return;           // the product page marks its own photo
 const slug = slugIn(url);
@@ -432,7 +446,8 @@ const img = slug && [...document.querySelectorAll(`.card[data-slug="${slug}"] .t
 .find(i => { const r = i.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
 if(!img) return;
 img.style.viewTransitionName = 'photo';
-e.viewTransition.finished.finally(() => { img.style.viewTransitionName = ''; });
+const clear = () => { img.style.viewTransitionName = ''; };
+e.viewTransition.finished.then(clear, clear);      // also when the browser skips the animation
 };
 addEventListener('pageswap',   e => mark(e, e.activation?.entry?.url));
 addEventListener('pagereveal', e => mark(e, window.navigation?.activation?.from?.url));
@@ -874,7 +889,7 @@ box.innerHTML = `
 <div class="eq-head">
 <img src="${U(product.img, 600)}" alt="" onerror="this.style.visibility='hidden'">
 <div><b data-notr>${product.n}</b><small>${product.f}</small>
-<a class="link" href="product.html?p=${product.slug}">See photos and details</a></div>
+<a class="link" href="${product.slug}.html">See photos and details</a></div>
 <button type="button" class="x" aria-label="Close">${CLOSE}</button>
 </div>
 <div class="eq-body"></div>
@@ -994,7 +1009,7 @@ view.innerHTML = head(`${styles(items.length)}, ${pieces(enquiryList.total)}`) +
 const p = bySlug(item.slug), lines = linesOf(p, item.picks);
 const own = lines.find(l => l.colour.photo);
 return `<div class="li" data-slug="${p.slug}"><img src="${U(own ? own.colour.photo : p.img, 600)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
-<h3><a href="product.html?p=${p.slug}">${p.n}</a></h3><div class="li-picks">${picksHTML(lines)}</div>
+<h3><a href="${p.slug}.html">${p.n}</a></h3><div class="li-picks">${picksHTML(lines)}</div>
 <div class="li-act"><b>${pieces(countOf(lines))}</b><button type="button" data-edit>Change</button><button type="button" data-drop>Remove</button></div></div>`;
 }).join('')}</div>
 <div class="li-foot">${sent ? `
@@ -1047,6 +1062,7 @@ Black:'kala kali काला काली', White:'safed सफेद', Ivory:'
 Tan:'brown bhura भूरा', Maroon:'red lal laal लाल मरून', Plum:'purple baingani बैंगनी', Beige:'cream', Sky:'blue neela neeli asmani आसमानी नीला नीली',
 Rust:'orange', Mint:'green hara hari हरा हरी', Charcoal:'grey gray', Sand:'cream'
 };
+const SAME_AS = {jean:'denim', 'जींस':'denim', 'डेनिम':'denim'};
 const plain = s => s.toLowerCase().normalize('NFD').replace(/\u093c/g, '').replace(/\bt[\s-]shirt/g, 'tshirt').replace(/टी[\s-]शर्ट/g, 'टीशर्ट').replace(/[^\p{L}\p{M}\d%]+/gu, ' ').trim();
 function nearly(a, b){
 if(a.length < 5 || Math.abs(a.length - b.length) > 1) return false;
@@ -1060,7 +1076,7 @@ const c = CATS.find(x => x.id === p.c);
 return [p, plain([p.n, p.f, c.name, c.words, p.code, ...p.colors.flatMap(x => [x.name, COLOUR_WORDS[x.name] || ''])].join(' ')).split(' ')];
 }));
 function findStyles(query){
-const words = plain(query).split(' ').filter(Boolean).map(w => w.length > 3 ? w.replace(/s$/, '') : w);
+const words = plain(query).split(' ').filter(Boolean).map(w => w.length > 3 ? w.replace(/s$/, '') : w).map(w => SAME_AS[w] || w);
 if(!words.length) return [];
 const unknown = words.filter(w => ![...searchText.values()].some(text => text.some(t => t.startsWith(w))));
 return PRODUCTS.map(p => {
@@ -1082,13 +1098,13 @@ box.innerHTML = `<div class="find-bar">${icon('<circle cx="10.5" cy="10.5" r="6.
 <button type="button" class="x" aria-label="Close">${CLOSE}</button></div>
 <div class="find-body" aria-live="polite"></div>`;
 const input = $('input', box), body = $('.find-body', box);
-const hit = p => `<a class="hit" href="product.html?p=${p.slug}"><img src="${U(p.img, 600)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+const hit = p => `<a class="hit" href="${p.slug}.html"><img src="${U(p.img, 600)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
 <div><b data-notr>${p.n}</b><span>${p.f}</span></div></a>`;
 function draw(){
 const q = input.value.trim();
 if(!q){
 const seen = recent.list().slice(0, 4);
-body.innerHTML = `<h3>Go to a category</h3><div class="chips">${CATS.map(c => `<a href="shop.html?cats=${c.id}">${catIcon(c.id)}${c.name}</a>`).join('')}</div>
+body.innerHTML = `<h3>Go to a category</h3><div class="chips">${SEASONS.map(s => `<a href="${seasonLink(s)}">${catIcon(s.id)}${s.name}</a>`).join('')}${CATS.map(c => `<a href="shop.html?cats=${c.id}">${catIcon(c.id)}${c.name}</a>`).join('')}</div>
 ${seen.length ? `<h3>You looked at</h3><div class="hits">${seen.map(hit).join('')}</div>` : ''}`;
 return;
 }

@@ -328,6 +328,9 @@ const words = {
 'You are in the 500+ slab, our largest.': 'आप 500+ वाले स्लैब में हैं, यह सबसे बड़ा है।',
 
 /* ---------- product and enquiry ---------- */
+'Ask for real photos of this style': 'इस स्टाइल की असली फ़ोटो मँगाएँ', 'Ask for more photos or a video': 'और फ़ोटो या वीडियो मँगाएँ',
+'Sold out right now': 'अभी स्टॉक में नहीं है', 'Tell me when it is back': 'आने पर मुझे बताएँ',
+'We may get it again. Ask us to tell you when it is back, or choose another style.': 'यह फिर से आ सकता है। आने पर बताने के लिए कहें, या कोई दूसरा स्टाइल चुनें।',
 'Sample photo': 'नमूना फ़ोटो', 'Photos': 'फ़ोटो', 'Choose a photo': 'फ़ोटो चुनें',
 'Open the photo full screen': 'फ़ोटो बड़ी करके देखें', 'Share this style': 'यह स्टाइल शेयर करें', 'Previous photo': 'पिछली फ़ोटो', 'Next photo': 'अगली फ़ोटो',
 'One piece or a full lot, both are welcome. The more you take, the better the rate. GST and freight are extra.': 'एक पीस हो या पूरा लॉट, दोनों मिलते हैं। जितना ज़्यादा लेंगे, उतना अच्छा रेट। GST और भाड़ा अलग से।',
@@ -384,6 +387,22 @@ const words = {
 'Nothing saved yet': 'अभी कुछ पसंद नहीं किया', 'Tap the heart on any style and it will wait for you here, on this device.': 'किसी भी स्टाइल के दिल पर टैप करें, वह यहीं आपका इंतज़ार करेगा।',
 'No style matches': 'कोई स्टाइल नहीं मिला', 'No styles found': 'कोई स्टाइल नहीं मिला', 'Take away a filter, or ask us on WhatsApp if we can get it.': 'कोई फ़िल्टर हटाएँ, या WhatsApp पर पूछें।',
 'Go to a category': 'कैटेगरी चुनें', 'Not on the website': 'वेबसाइट पर नहीं है', 'We may still have it. Ask us on WhatsApp.': 'फिर भी हमारे पास हो सकता है। WhatsApp पर पूछें।', 'Ask for it': 'इसके लिए पूछें',
+
+/* ---------- seasons, sharing ---------- */
+'Styles': 'स्टाइल', 'Winter wear': 'सर्दी के कपड़े', 'Summer wear': 'गर्मी के कपड़े', 'Shop by season': 'मौसम के हिसाब से देखें',
+'Share': 'शेयर करें', 'Share this list': 'यह लिस्ट शेयर करें',
+
+/* ---------- shop poster ---------- */
+'Shop poster': 'दुकान का पोस्टर',
+'Print this on A4 and put it on the counter, the wall or the shutter. Customers scan it to see every style on their phone, or to message you on WhatsApp.': 'इसे A4 पर प्रिंट करके काउंटर, दीवार या शटर पर लगाएँ। ग्राहक इसे स्कैन करके अपने फ़ोन पर सारे स्टाइल देख सकते हैं, या आपको WhatsApp पर मैसेज कर सकते हैं।',
+'Print the poster': 'पोस्टर प्रिंट करें',
+'Before printing, scan both codes with your own phone.': 'प्रिंट करने से पहले दोनों कोड अपने फ़ोन से एक बार स्कैन करके देख लें।',
+'Website:': 'वेबसाइट:',
+'See every style.': 'हर स्टाइल देखिए।', 'Ask the rate on WhatsApp.': 'रेट WhatsApp पर पूछिए।',
+'T-shirts, shirts, hoodies, sweatshirts, jackets, lowers, cargos and shorts. One piece or a full lot.': 'टी-शर्ट, शर्ट, हुडी, स्वेटशर्ट, जैकेट, लोअर, कार्गो और शॉर्ट्स। एक पीस हो या पूरा लॉट।',
+'Scan to see the clothes': 'कपड़े देखने के लिए स्कैन करें', 'Scan to chat on WhatsApp': 'WhatsApp पर बात करने के लिए स्कैन करें',
+'Nishatganj, Lucknow · since 2021': 'निशातगंज, लखनऊ · 2021 से',
+'QR code that opens the website': 'वेबसाइट खोलने वाला QR कोड', 'QR code that opens a WhatsApp chat with us': 'हमसे WhatsApp पर बात शुरू करने वाला QR कोड',
 
 /* ---------- privacy ---------- */
 'This website has no accounts, no payments and no database. It helps you write a WhatsApp message, and that is all.': 'इस वेबसाइट पर न अकाउंट है, न पेमेंट, न कोई डेटाबेस। यह सिर्फ़ WhatsApp मैसेज लिखने में मदद करती है।',

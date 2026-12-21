@@ -4,6 +4,29 @@ What was built, in order, with the reasoning where it matters.
 
 ---
 
+## v0.17 — Pages for Google, real photos, shop poster
+
+- **Every product has its own page** (`zipper-hoodie.html`) with its own title,
+  description, photo and product details written into the page, so Google can
+  list each style and shared links show the right photo. Old `product.html?p=`
+  links forward to the new pages.
+- **Hindi for Google:** any address with `?lang=hi` opens in Hindi, and every
+  page tells Google about both languages. The sitemap lists both.
+- **Photos from a phone are made ready by the build:** turned upright, made
+  small in two sizes, and without the location the phone stored in them.
+- **Ask for real photos** of any style in one tap, with the colour on screen.
+- **Tell me when it's back** for styles that are sold out in every size.
+- **Winter wear and summer wear** on the home page, in the shop and in search.
+- **Share** a filtered shop list or a selection of the catalogue as a link.
+- **Shop poster** (`poster.html`): an A4 poster with QR codes for the website and
+  WhatsApp, made by the build. The codes were checked with a QR reader.
+- Search finds the denim styles for "jeans" and "जींस".
+- **Fixed:** the photo grows into the product page again; the shop's tab title
+  follows the list; a favicon for browsers that ask for one; screen readers get
+  a heading above the shop results.
+
+---
+
 ## v0.16 — Clear project structure
 
 - Sources in `src/`, the finished website in `public/`, scripts in `tools/`, old

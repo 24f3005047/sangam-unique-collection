@@ -31,7 +31,10 @@
   </div>
   <div class="pickbar">
     <div class="chips" id="cats" role="group" aria-label="Categories to include"></div>
-    <button type="button" class="btn" onclick="print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Save as PDF or print</button>
+    <div class="btns">
+      <button type="button" class="btn ghost" onclick="shareLink(location.href, 'Catalogue | Sangam Unique Collection')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7.5h14V12"/></svg>Share</button>
+      <button type="button" class="btn" onclick="print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Save as PDF or print</button>
+    </div>
   </div>
   <div class="book">
     <div class="cover"><div class="logo" data-notr>Sangam<small>Unique Collection</small></div>

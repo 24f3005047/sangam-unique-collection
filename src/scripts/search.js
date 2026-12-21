@@ -6,6 +6,8 @@ const COLOUR_WORDS = {
   Tan:'brown bhura भूरा', Maroon:'red lal laal लाल मरून', Plum:'purple baingani बैंगनी', Beige:'cream', Sky:'blue neela neeli asmani आसमानी नीला नीली',
   Rust:'orange', Mint:'green hara hari हरा हरी', Charcoal:'grey gray', Sand:'cream'
 };
+/* words that mean something we list under another name */
+const SAME_AS = {jean:'denim', 'जींस':'denim', 'डेनिम':'denim'};
 const plain = s => s.toLowerCase().normalize('NFD').replace(/\u093c/g, '').replace(/\bt[\s-]shirt/g, 'tshirt').replace(/टी[\s-]शर्ट/g, 'टीशर्ट').replace(/[^\p{L}\p{M}\d%]+/gu, ' ').trim();
 
 /* one letter wrong, missing, extra or swapped still counts, in words of 5 letters or more */
@@ -23,7 +25,7 @@ const searchText = new Map(PRODUCTS.map(p => {
 }));
 /* best matches first: a hit in the name counts more than one in the fabric or colour */
 function findStyles(query){
-  const words = plain(query).split(' ').filter(Boolean).map(w => w.length > 3 ? w.replace(/s$/, '') : w);
+  const words = plain(query).split(' ').filter(Boolean).map(w => w.length > 3 ? w.replace(/s$/, '') : w).map(w => SAME_AS[w] || w);
   if(!words.length) return [];
   /* spelling mistakes are forgiven only in words the range does not have */
   const unknown = words.filter(w => ![...searchText.values()].some(text => text.some(t => t.startsWith(w))));
@@ -47,14 +49,14 @@ function openSearchBox(){
       <button type="button" class="x" aria-label="Close">${CLOSE}</button></div>
     <div class="find-body" aria-live="polite"></div>`;
   const input = $('input', box), body = $('.find-body', box);
-  const hit = p => `<a class="hit" href="product.html?p=${p.slug}"><img src="${U(p.img, 600)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+  const hit = p => `<a class="hit" href="${p.slug}.html"><img src="${U(p.img, 600)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
     <div><b data-notr>${p.n}</b><span>${p.f}</span></div></a>`;
 
   function draw(){
     const q = input.value.trim();
     if(!q){
       const seen = recent.list().slice(0, 4);
-      body.innerHTML = `<h3>Go to a category</h3><div class="chips">${CATS.map(c => `<a href="shop.html?cats=${c.id}">${catIcon(c.id)}${c.name}</a>`).join('')}</div>
+      body.innerHTML = `<h3>Go to a category</h3><div class="chips">${SEASONS.map(s => `<a href="${seasonLink(s)}">${catIcon(s.id)}${s.name}</a>`).join('')}${CATS.map(c => `<a href="shop.html?cats=${c.id}">${catIcon(c.id)}${c.name}</a>`).join('')}</div>
         ${seen.length ? `<h3>You looked at</h3><div class="hits">${seen.map(hit).join('')}</div>` : ''}`;
       return;
     }

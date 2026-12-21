@@ -1,9 +1,12 @@
-/* ---- which product? read ?p=slug, default to the varsity jacket ---- */
+/* ---- which product? Each product has its own page, made by the build, with
+   its slug on <body data-p>. product.html?p=slug is the old address: it moves
+   on to the product's own page before this runs. ---- */
 const ASKED = new URLSearchParams(location.search);
+const BAKED = document.body.dataset.p;
 /* A stale or mistyped link falls back to another style, but says so, so nobody
    enquires about the wrong product. */
-const NOT_FOUND = ASKED.get('p') && !bySlug(ASKED.get('p'));
-const ITEM = bySlug(ASKED.get('p')) || bySlug('varsity-bomber-jacket') || PRODUCTS[0];
+const NOT_FOUND = !BAKED && ASKED.get('p') && !bySlug(ASKED.get('p'));
+const ITEM = bySlug(BAKED || ASKED.get('p')) || bySlug('varsity-bomber-jacket') || PRODUCTS[0];
 const PRODUCT = {...ITEM, name: ITEM.n, catName: CATNAME(ITEM.c)};
 const FIT = FIT_OF(ITEM), IS_TOP = FIT.kind === 'top';
 
@@ -59,11 +62,32 @@ function openLb(){
 /* ============================================================
    ENQUIRY (colours and sizes, from src/scripts/enquiry.js)
    ============================================================ */
+let colourNow = null;
 enquiryPicker($('#enquiry'), ITEM, {
   colour: ASKED.get('c'),
   guide: openSizes,
-  onColour(c){ const g = gallery.indexOf(c.photo); if(g > -1) showPhoto(g); }
+  onColour(c){ colourNow = c; const g = gallery.indexOf(c.photo); if(g > -1) showPhoto(g); }
 });
+
+/* photos of the real piece, in the colour on screen */
+const OWN_PHOTOS = !!PHOTOS[PRODUCT.slug];
+if(OWN_PHOTOS) $('#askPhotos span').textContent = 'Ask for more photos or a video';
+$('#askPhotos').onclick = () => waSend([
+  `Hello Sangam Unique Collection, please send me ${OWN_PHOTOS ? 'more photos or a video' : 'real photos'} of this style:`,
+  '',
+  `${PRODUCT.n} (${PRODUCT.code})`,
+  ...(colourNow ? [`Colour: ${colourNow.name}`] : []),
+  '',
+  siteUrl(PRODUCT.slug + '.html')
+].join('\n'));
+
+/* sold out in every size: offer to be told when it is back */
+if(!inStock(ITEM)){
+  $('#enquiry').insertAdjacentHTML('beforebegin', `<div class="soldout" role="status"><b>Sold out right now</b>
+    <p>We may get it again. Ask us to tell you when it is back, or choose another style.</p>
+    <button type="button" class="btn wa" id="backAsk">${WA_ICON}Tell me when it is back</button></div>`);
+  $('#backAsk').onclick = () => waSend(`Hello Sangam Unique Collection, please tell me when this style is back in stock:\n\n${PRODUCT.n} (${PRODUCT.code})\n\n${siteUrl(PRODUCT.slug + '.html')}`);
+}
 
 /* ============================================================
    SIZE GUIDE
@@ -104,21 +128,8 @@ function checkPin(){
    ============================================================ */
 (function(){
   const p = PRODUCT;
+  /* the title, address and search engine details are written into each product's own page by the build */
   document.title = `${p.n} | Sangam Unique Collection`;
-  /* each style is its own page to search engines */
-  $('link[rel=canonical]').href = SITE_URL + '/product.html?p=' + p.slug;
-  const ld = document.createElement('script');
-  ld.type = 'application/ld+json';
-  ld.textContent = JSON.stringify({
-    '@context':'https://schema.org', '@type':'Product',
-    name: p.n, sku: p.code, category: p.catName,
-    description: `${p.f}. Minimum wholesale order ${p.moq} pieces.`,
-    material: p.f,
-    image: p.gallery.map(g => U(g, 900)),
-    brand: { '@type':'Brand', name:'Sangam Unique Collection' },
-    color: p.colors.map(c => c.name)
-  });
-  document.head.append(ld);
 
   if(NOT_FOUND) $('.crumb').insertAdjacentHTML('afterend', '<div class="notfound" role="status">We could not find that style. It may have a new name. Here is another one, or <a class="link" href="shop.html">see all styles</a>.</div>');
   $('#crumbCat').textContent = p.catName;

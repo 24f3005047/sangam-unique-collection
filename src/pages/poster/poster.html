@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{layout/head.html}}
+<title>Shop poster | Sangam Unique Collection</title>
+<meta name="description" content="A poster with QR codes for the shop counter: customers scan it to see every style and to message us on WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{SITE_URL}}/poster.html">
+<style>
+{{poster.css}}
+</style>
+</head>
+<body>
+{{layout/header.html}}
+
+  <main id="main">
+  <div class="head noprint">
+    <div class="crumb"><a href="index.html">Home</a><i>/</i><b>Shop poster</b></div>
+    <h1>Shop poster</h1>
+    <p class="lead">Print this on A4 and put it on the counter, the wall or the shutter. Customers scan it to see every style on their phone, or to message you on WhatsApp.</p>
+    <div class="btns">
+      <button type="button" class="btn" onclick="print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 17.5H4.5V10h15v7.5H17M7 14h10v6.5H7z"/></svg>Print the poster</button>
+    </div>
+    <p class="hint"><span>Before printing, scan both codes with your own phone.</span><br><span>Website:</span> <b data-notr>{{SITE_HOST}}</b> · <span>WhatsApp:</span> <b data-notr>{{PHONE}}</b></p>
+  </div>
+
+  <div class="sheet">
+    <article class="poster" id="poster">
+      <div class="logo">Sangam<small>Unique Collection</small></div>
+      <h2>See every style.<br>Ask the rate on WhatsApp.</h2>
+      <p class="sub">T-shirts, shirts, hoodies, sweatshirts, jackets, lowers, cargos and shorts. One piece or a full lot.</p>
+      <div class="rack" id="rack" aria-hidden="true"></div>
+      <div class="codes">
+        <figure>{{QR_SITE}}<figcaption><b>Scan to see the clothes</b><span data-notr>{{SITE_HOST}}</span></figcaption></figure>
+        <figure>{{QR_WA}}<figcaption><b>Scan to chat on WhatsApp</b><span data-notr>{{PHONE}}</span></figcaption></figure>
+      </div>
+      <p class="foot">Nishatganj, Lucknow · since 2021</p>
+    </article>
+  </div>
+  </main>
+
+{{layout/footer.html}}
+<script>
+{{poster.js}}
+</script>
+</body>
+</html>

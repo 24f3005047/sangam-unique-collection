@@ -3,16 +3,19 @@
     python tools/check.py
 
 Finds broken links, missing files, repeated ids, a public/ that is out of date,
-and the sample photos still in use. Exits with 1 if something is broken.
+photos that will not show, and the sample photos still in use. Exits with 1 if
+something is broken. Notes are only reminders.
 """
 import json, re, sys
 
 sys.dont_write_bytecode = True
 import build
 
+PHOTO_NOTE_KB = 350          # a photo bigger than this makes pages slow on a phone
 
-def find_problems(out, data):
-    problems = []
+
+def find_problems(out, data, site):
+    problems, notes = [], []
     text = {p: t.decode('utf8') for p, t in out.items() if p.endswith(('.html', '.css', '.webmanifest'))}
     pages = {p: t for p, t in text.items() if p.endswith('.html') and '/' not in p}
 
@@ -30,9 +33,11 @@ def find_problems(out, data):
                 problems.append(f'{page}: link to missing file {href}')
             elif anchor and path in pages and path != 'shop.html' and f'id="{anchor}"' not in pages[path]:
                 problems.append(f'{page}: link to missing section {href}')
-        for image in re.findall(r'<meta property="og:image" content="https?://[^/]+/([^"]+)"', source):
+        for image in re.findall(r'<meta property="og:image" content="' + re.escape(site) + r'/([^"]+)"', source):
             if image not in out:
                 problems.append(f'{page}: share image {image} is missing')
+        if '{{' in source:
+            problems.append(f'{page}: a {{{{mark}}}} was left in the page')
 
     for font in re.findall(r'url\((fonts/[^)]+)\)', text['assets/site.css']):
         if f'assets/{font}' not in out:
@@ -52,6 +57,21 @@ def find_problems(out, data):
             if '/' in photo and photo not in out:
                 problems.append(f'{slug}: photo src/static/{photo} is missing')
 
+    # ---------- photos ----------
+    photos = sorted(p for p in out if p.startswith('photos/'))
+    for path in photos:
+        kind = path.rsplit('.', 1)[-1].lower()
+        if kind in ('heic', 'heif'):
+            problems.append(f'{path}: browsers cannot show HEIC photos. Save it as JPG on the phone or computer')
+        elif kind not in ('jpg', 'jpeg'):
+            notes.append(f'{path}: saved as {kind.upper()}. JPG files are made smaller by the build, this one is not')
+        if re.search(r'-600\.jpe?g$', path, re.I) and path.replace('-600', '') not in out:
+            problems.append(f'{path}: names ending in -600 are used by the build. Rename the photo')
+        if len(out[path]) > PHOTO_NOTE_KB * 1024:
+            notes.append(f'{path} is {len(out[path]) // 1024} KB. Pages load faster with photos under {PHOTO_NOTE_KB} KB')
+    if photos and build.Image is None:
+        notes.append('Photos were copied at full size. To make them small, run: python -m pip install pillow')
+
     for path, content in out.items():
         file = build.PUBLIC / path
         if not file.exists() or file.read_bytes() != content:
@@ -60,15 +80,16 @@ def find_problems(out, data):
         path = file.relative_to(build.PUBLIC).as_posix()
         if file.is_file() and path not in out:
             problems.append(f'public/{path} does not come from src/. Move it to src/static/ or delete it')
-    return problems
+    return problems, notes
 
 
-def main():
+def main(out=None):
     data = build.catalogue()
-    problems = find_problems(build.outputs(), data)
+    site = build.business()['SITE_URL'].rstrip('/')
+    problems, notes = find_problems(out or build.outputs(), data, site)
     count = len(data['rows'])
     print(f"{count} products, {count - len(data['photos'])} still using stock photos")
-    print('\n'.join(f'PROBLEM  {p}' for p in problems) or 'No problems found')
+    print('\n'.join([*(f'NOTE     {n}' for n in notes), *(f'PROBLEM  {p}' for p in problems)]) or 'No problems found')
     return bool(problems)
 
 

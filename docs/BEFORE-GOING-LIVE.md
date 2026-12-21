@@ -19,6 +19,8 @@ The owner's name, city, start year, phone and email are already real.
       `www.sangamuniquecollection.com`, which is only a placeholder
 - [ ] Run `python tools/build.py`, commit and push again
 - [ ] Do the phone checks at the end of [DEPLOYMENT.md](DEPLOYMENT.md)
+- [ ] Print the shop poster (`/poster.html`) for the counter. Its QR codes use
+      `SITE_URL`, so print it only after that is the real address
 
 ## 3. Replace the samples
 
@@ -49,7 +51,8 @@ The owner's name, city, start year, phone and email are already real.
 - [ ] Return, exchange, payment and delivery terms. The site now says to ask on WhatsApp
 - [ ] Photos of the shop and stock for the About page
 - [ ] Own domain name. It costs money each year; the `.vercel.app` address is free
-- [ ] Submit `sitemap.xml` in Google Search Console, so Google finds the site sooner
+- [ ] Submit `sitemap.xml` in Google Search Console, so Google finds every style,
+      in English and Hindi
 
 More ideas are in [FUTURE-FEATURES.md](FUTURE-FEATURES.md).
 

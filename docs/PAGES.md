@@ -4,17 +4,27 @@
 |---|---|---|
 | `index.html` | Clothes rail by category and colour, how to order, range, enquiry form | `#how`, `#enq` |
 | `shop.html` | All styles with search, filters, sort, grid or list view | See below |
-| `product.html` | Photos, enquiry picker, details, related and recently viewed styles | `?p=slug`, `&c=colourkey` |
+| `zipper-hoodie.html` and one page per product | Photos, enquiry picker, real-photos request, details, related and recently viewed styles | `?c=colourkey` |
 | `wholesale.html` | Quantity slider, steps, services, questions, enquiry form | `#enquire` |
-| `catalogue.html` | The range by category, for printing or saving as PDF | none |
+| `catalogue.html` | The range by category, for printing or saving as PDF | `?cats=hoodie,jacket` |
 | `list.html` | Order sheet: photos and a colour by size table | `?l=`, see below |
 | `size-guide.html` | Size charts in inches or cm, and a fit finder | `#hoodie` and other category ids |
 | `about.html` | The business, contact details, contact form | `#contact` |
 | `privacy.html` | What the site keeps, and a button that clears it | none |
+| `poster.html` | A4 poster with QR codes for the shop. Not in the menu or on Google | none |
+
+Every page also takes `?lang=hi` or `?lang=en`, which opens it in that language
+and remembers the choice. Google is told about both versions of every page.
+
+The product pages are made by the build from `src/pages/product/`, one for each
+product, named after it. `product.html?p=slug` was the old address of a product;
+it forwards to the product's own page, and `product.html` alone is kept out of
+Google. Renaming a product changes its address, so old links then show the
+"Page not found" page.
 
 `404.html` is shown for a wrong address. It stands alone, so it has no shared
-blocks. `p/` holds one generated page per product; it carries the photo for
-WhatsApp and forwards to `product.html`.
+blocks. `p/` holds a small page per product, and per colour with its own photo;
+the enquiry messages link to them, so WhatsApp shows that colour's photo.
 
 ## Shop address
 
@@ -30,6 +40,9 @@ be sent as a link: `shop.html?cats=hoodie,jacket&colors=bk&q=zip&sort=az&page=2`
 | `sort` | `az`; one from each category in turn when absent |
 | `view` | `list`; grid when absent |
 | `page` | Page number |
+
+When `cats` holds exactly the categories of a season in `SEASONS`, the page is
+titled "Winter wear" or "Summer wear", and the Share button shares the address.
 
 ## Order sheet address
 
