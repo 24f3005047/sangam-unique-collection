@@ -5,7 +5,6 @@ __pycache__/
 .vercel
 
 # Personal editor and system files
-.claude/
 .vscode/
 .idea/
 .DS_Store

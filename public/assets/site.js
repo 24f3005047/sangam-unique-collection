@@ -1,5 +1,5 @@
 /* made by tools/build.py from src/, do not edit */
-const SITE_URL = 'https://sangam-unique-collection.vercel.app';   // the address of the live website
+const SITE_URL = 'https://sangam-unique-collection.vercel.app';   // the address of the website. On Vercel the build fills in the real one
 const MADE_BY  = '';                                              // your name: shown in the footer and signed on the About page
 const HINDI = document.documentElement.lang === 'hi';
 let HI = null;
@@ -63,7 +63,7 @@ if(c && !/[?&]lang=/.test(c.href)) c.href += (c.href.includes('?') ? '&' : '?') 
 }
 if(HINDI) addEventListener('DOMContentLoaded', () => {
 const s = document.createElement('script');
-s.src = 'assets/hi.js?v=c29df8d4';
+s.src = 'assets/hi.js?v=579f1e2a';
 s.onerror = () => document.documentElement.classList.remove('wait');
 document.head.append(s);
 });
@@ -458,7 +458,6 @@ const slugIn = url => { try { const s = new URL(url).pathname.match(/([a-z0-9-]+
 const mark = (e, url) => {
 const vt = e.viewTransition;
 if(!vt) return;
-[vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => p?.catch(() => {}));   // the browser may skip the animation, that is fine
 if($('#shots')) return;           // the product page marks its own photo
 const slug = slugIn(url);
 const img = slug && [...document.querySelectorAll(`.card[data-slug="${slug}"] .thumb img`)]

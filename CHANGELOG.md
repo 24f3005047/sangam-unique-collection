@@ -4,6 +4,18 @@ What was built, in order.
 
 ---
 
+## v0.20 — The address fills itself in
+
+- **Vercel puts the project's real address on every page**, in link previews, the
+  sitemap and the QR code on the poster. Nothing has to be typed or compared. If
+  that step cannot run, `public/` goes online as it is in the repository.
+- On Vercel, your own photos are always the small copies from `public/`.
+- **Fixed:** the browser could still report an error when it skipped the animation
+  between two pages. `tools/serve.py` no longer prints a long error when the browser
+  leaves a page early.
+
+---
+
 ## v0.19 — Ready to deploy
 
 - **A security policy** in `vercel.json`: pages load files only from this website and

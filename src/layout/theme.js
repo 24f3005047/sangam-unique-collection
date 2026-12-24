@@ -14,3 +14,7 @@
     setTimeout(() => root.classList.remove('wait'), 2000);
   }
 })(document.documentElement);
+
+/* The browser may skip the animation between two pages, for example when the
+   next one is drawn too early. That is fine, so it is not reported as an error. */
+addEventListener('unhandledrejection', e => { if(/transition/i.test(e.reason?.message)) e.preventDefault(); });

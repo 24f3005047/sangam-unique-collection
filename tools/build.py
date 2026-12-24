@@ -12,11 +12,15 @@ A source file can contain these marks:
 
 Photos in src/static/photos/ are made smaller on the way (needs Pillow:
 python -m pip install pillow). Without it they are copied as they are.
+
+Vercel runs this too, with --vercel, for every deployment. The pages then get the
+address that Vercel gave the project instead of the one in src/data/project.js.
 """
-import ast, hashlib, html, io, json, pathlib, re, sys
+import ast, hashlib, html, io, json, os, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, PUBLIC, CACHE = ROOT / 'src', ROOT / 'public', ROOT / '.cache'
+ON_VERCEL = '--vercel' in sys.argv                 # see buildCommand in vercel.json
 sys.path.insert(0, str(ROOT / 'tools'))
 from qr import qr_svg
 
@@ -61,8 +65,12 @@ def version(text):
 
 
 def details():
-    """The values in src/data/project.js."""
-    return dict(re.findall(r"^const (\w+)\s*= '([^']*)'", read('data/project.js'), re.M))
+    """The values in src/data/project.js. On Vercel, SITE_URL is the address of the project there."""
+    values = dict(re.findall(r"^const (\w+)\s*= '([^']*)'", read('data/project.js'), re.M))
+    address = os.environ.get('VERCEL_PROJECT_PRODUCTION_URL')
+    if ON_VERCEL and address:
+        values['SITE_URL'] = 'https://' + address
+    return values
 
 
 def fill(text, values, folder):
@@ -204,7 +212,13 @@ def static_files():
         if path.startswith('photos/') and file.suffix.lower() in PHOTO_TYPES:
             data = file.read_bytes()
             for suffix, width in PHOTO_WIDTHS.items():
-                out[re.sub(r'(\.\w+)$', suffix + r'\1', path)] = shrink(data, width)
+                small = re.sub(r'(\.\w+)$', suffix + r'\1', path)
+                if Image is None and ON_VERCEL:              # Vercel has no Pillow: use the copies made on your computer
+                    if not (PUBLIC / small).is_file():
+                        sys.exit(f'{path} was not made small yet. Run python tools/build.py on your computer and push again.')
+                    out[small] = (PUBLIC / small).read_bytes()
+                else:
+                    out[small] = shrink(data, width)
         else:
             out[path] = file.read_bytes()
     return out
@@ -227,6 +241,7 @@ def outputs():
     hindi = fill(read('data/hindi.js'), values, SRC / 'data')
     css = bundle(f'styles/{f}' for f in STYLES)
     js = bundle(SCRIPTS).replace('assets/hi.js', 'assets/hi.js?v=' + version(hindi))
+    js = re.sub(r"^(const SITE_URL\s*= )'[^']*'", lambda m: f"{m[1]}'{site}'", js, flags=re.M)
     out |= {'assets/hi.js': hindi, 'assets/site.css': css, 'assets/site.js': js}
 
     def page(folder, name, extra):
@@ -284,7 +299,7 @@ def main():
             file.parent.mkdir(parents=True, exist_ok=True)
             file.write_bytes(data)
             written += 1
-    print(f'public/ is ready: {len(out)} files, {written} changed')
+    print(f'public/ is ready: {len(out)} files, {written} changed' + (f', for {details()["SITE_URL"]}' if ON_VERCEL else ''))
     return out
 
 

@@ -201,7 +201,6 @@ const recent = {
   const mark = (e, url) => {
     const vt = e.viewTransition;
     if(!vt) return;
-    [vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => p?.catch(() => {}));   // the browser may skip the animation, that is fine
     if($('#shots')) return;           // the product page marks its own photo
     const slug = slugIn(url);
     const img = slug && [...document.querySelectorAll(`.card[data-slug="${slug}"] .thumb img`)]

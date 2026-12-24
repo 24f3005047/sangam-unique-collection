@@ -1,7 +1,9 @@
 # Putting it on Vercel
 
-The site is ready to deploy as it is. It is plain static files, already built and
-committed in `public/`, so Vercel has nothing to install and nothing to build.
+The site is ready to deploy as it is. The finished website is in `public/`, and
+nothing has to be installed. With every deployment Vercel runs `tools/build.py`
+once more, only to put the address it gave the project on the pages. If that step
+cannot run, `public/` goes online as it is in the repository.
 
 ## Why the free plan fits
 
@@ -18,29 +20,28 @@ design for its customers, that needs a paid plan or another host.
 
 1. **Push to GitHub.** `git status` should say "nothing to commit" and "up to date
    with 'origin/main'".
-2. **Sign in at vercel.com with the GitHub account that owns this repository.** On
-   the Hobby plan, commits of a private repository are deployed only when their
-   author is the owner of the Vercel account.
+2. **Sign in at vercel.com with the GitHub account that owns this repository**, and
+   leave the repository public. From a private one, the Hobby plan deploys only
+   commits made by the owner of the Vercel account.
 3. Choose **Add New → Project** and import `sangam-unique-collection`.
-4. **Change nothing** on the settings page. Framework Preset is "Other", and the
-   build fields stay empty: `vercel.json` already says to serve `public/`.
+4. **Change nothing** on the settings page. Framework Preset is "Other", and
+   `vercel.json` already holds the build settings.
 5. Press **Deploy**.
-6. **Compare the address** Vercel gives you with `SITE_URL` in
-   `src/data/project.js`. The easy way: open `/poster.html` on the new site. If it
-   warns about another address, change `SITE_URL`, run `python tools/build.py`,
-   commit and push. The pictures in shared links and the QR code depend on it.
 
-After that, every push to `main` publishes itself.
+That is all. Shared links, the sitemap and the QR code on the poster get the right
+address by themselves, and every push to `main` publishes itself. After renaming the
+project or adding a domain of your own, deploy once more so the pages learn the new
+address.
 
 ## If something goes wrong
 
 | What you see | What to do |
 |---|---|
-| Vercel refuses the deployment because of the commit author | The commits must come from the GitHub account connected to Vercel. Compare `git log -1 --format=%ae` with the emails in your GitHub settings, and add the missing one there |
+| Vercel refuses the deployment because of the commit author | This happens only with a private repository. Make it public, or make sure every commit comes from the GitHub account connected to Vercel: compare `git log -1 --format=%ae` with the emails in your GitHub settings, and add the missing one there |
 | The home page shows a 404 error | In the project's settings, Root Directory must be empty and Output Directory must not be overridden |
-| A change does not show | Run `python tools/build.py` before committing: Vercel serves `public/`, not `src/` |
+| A change does not show | Open the deployment on Vercel and read its build log. If it says "Not built here", the lines above that say what is wrong, and `python tools/build.py` on your computer says the same |
 | A picture from another website does not show | The site may load pictures only from itself and Unsplash. Add the address to `img-src` in `vercel.json`, or put the file in `src/static/photos/` |
-| A shared link shows no picture | `SITE_URL` is not the real address, see step 6 |
+| A shared link shows no picture, or the code on the poster opens a wrong address | In the project's settings on Vercel, under Environment Variables, allow access to the System Environment Variables and deploy again. Or type the address in `SITE_URL` in `src/data/project.js`, run the build, commit and push |
 
 ## What gets published
 
@@ -48,7 +49,7 @@ Only `public/`. The sources, guides and tools stay in the repository.
 
 | File | Purpose |
 |---|---|
-| `vercel.json` | Serves `public/`, sets the headers below, and keeps `assets/` in the browser for a year |
+| `vercel.json` | Builds and serves `public/`, sets the headers below, and keeps `assets/` in the browser for a year |
 | `404.html` | Shown for a wrong address |
 | `assets/` | Styles, scripts, fonts and icons. Script and style links carry a version, so visitors get changes at once |
 | `sw.js` | Keeps opened pages on the visitor's phone. Online visitors still get the newest page |
@@ -59,9 +60,10 @@ Content-Security-Policy, lets the pages load files only from this website and
 pictures from Unsplash, and **stops their scripts from sending data to any other
 website**. So the browser itself keeps the promise on the privacy page.
 
-Your own photos go in `src/static/photos/`; the build makes them smaller on the way.
-Save them as JPG, and give a replaced photo a new name, because phones keep the
-old one.
+Your own photos go in `src/static/photos/`. Run `python tools/build.py` on your
+computer before you push them: it makes the small copies in `public/`, and Vercel
+uses those. Save photos as JPG, and give a replaced photo a new name, because phones
+keep the old one.
 
 ## Free plan limits
 

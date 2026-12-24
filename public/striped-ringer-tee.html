@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preload" href="assets/fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/site.js?v=349d7219" as="script">
+<link rel="preload" href="assets/site.js?v=9e5d6b83" as="script">
 <link rel="stylesheet" href="assets/site.css?v=81540032">
 <script>
 (function(root){
@@ -29,6 +29,7 @@ root.classList.add('wait');                           // shown once the Hindi wo
 setTimeout(() => root.classList.remove('wait'), 2000);
 }
 })(document.documentElement);
+addEventListener('unhandledrejection', e => { if(/transition/i.test(e.reason?.message)) e.preventDefault(); });
 </script>
 <title>Striped Ringer Tee | Sangam Unique Collection</title>
 <meta name="description" content="Striped Ringer Tee, 180 GSM bio-washed. Colours: White, Sky, Maroon. Sizes S to XXL. A sample style in a personal web project, not for sale.">
@@ -258,7 +259,7 @@ td:first-child{font-weight:700}
   <button type="button" class="tell"><svg viewBox="0 0 32 32" aria-hidden="true" class="solid"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1016 3zm0 2.4A10.6 10.6 0 1110.5 25l-.5-.3-3.9 1 1-3.8-.3-.5A10.6 10.6 0 0116 5.4zm-4.6 5c-.2 0-.6.1-.9.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3.1 5 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3l-.6-.4-1.9-.9c-.3-.1-.5-.2-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8.6 8.6 0 01-2.5-1.6 9.6 9.6 0 01-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6.3-.6v-.5l-.9-2.1c-.2-.5-.4-.4-.6-.4h-.2z"/></svg>Share</button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/site.js?v=349d7219"></script>
+<script src="assets/site.js?v=9e5d6b83"></script>
 <div class="askbar"><a class="eq-send" href="#picker">Choose sizes</a></div>
 <script>
 /* ---- which product? Each product has its own page, made by the build, with

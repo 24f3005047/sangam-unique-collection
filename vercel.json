@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "installCommand": "",
+  "buildCommand": "python3 tools/build.py --vercel || echo 'Not built here. public/ goes online as it is in the repository.'",
   "outputDirectory": "public",
   "trailingSlash": false,
   "headers": [

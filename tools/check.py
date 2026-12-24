@@ -81,7 +81,7 @@ def find_problems(out, data, site):
             problems.append(f'{path}: names ending in -600 are used by the build. Rename the photo')
         if len(out[path]) > PHOTO_NOTE_KB * 1024:
             notes.append(f'{path} is {len(out[path]) // 1024} KB. Pages load faster with photos under {PHOTO_NOTE_KB} KB')
-    if photos and build.Image is None:
+    if photos and build.Image is None and not build.ON_VERCEL:
         notes.append('Photos were copied at full size. To make them small, run: python -m pip install pillow')
 
     for path, content in out.items():

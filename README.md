@@ -78,7 +78,7 @@ CHANGELOG.md          What was built, in order
 | To change | Edit |
 |---|---|
 | Your name in the footer and on the About page | `MADE_BY` in `src/data/project.js` |
-| Web address | `SITE_URL` in `src/data/project.js` |
+| Web address | Nothing to do: Vercel fills it in. On another host, `SITE_URL` in `src/data/project.js` |
 | The sample styles and their photos | `src/data/catalog.js`, photos in `src/static/photos/` |
 | Size charts | `src/data/sizes.js` |
 | Hindi words | `src/data/hindi.js` |
