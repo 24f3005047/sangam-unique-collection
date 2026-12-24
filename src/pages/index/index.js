@@ -60,11 +60,11 @@ function dye(key){
     swing(h, i % 2 ? .7 : -.7);
   }, calm ? 0 : i * 45));
   say.innerHTML = key
-    ? `<a class="link" href="shop.html?colors=${key}">See the ${styles(have.length)} in ${PALETTE[key][0]}</a>`
-    : 'Tap a colour to see what we have in it.';
+    ? `<a class="link" href="browse.html?colors=${key}">See the ${styles(have.length)} in ${PALETTE[key][0]}</a>`
+    : 'Tap a colour to see which clothes come in it.';
 }
 dyeEl.onclick = e => { const b = e.target.closest('.sw'); if(b) dye(b.dataset.c); };
-say.textContent = 'Tap a colour to see what we have in it.';
+say.textContent = 'Tap a colour to see which clothes come in it.';
 
 /* ---------- Seasons: the one for this time of year first ---------- */
 const HUE = {hoodie:'mr', sweatshirt:'gy', jacket:'ol', tshirt:'wh', baggy:'pl', shirt:'sk', short:'bg'};
@@ -81,37 +81,38 @@ $('#grid').innerHTML = CATS.map(c => PRODUCTS.find(p => p.c === c.id))
 const seenHere = recent.list().slice(0, 6);
 if(seenHere.length){ $('#seen').hidden = false; $('#seenRow').innerHTML = seenHere.map(cardHTML).join(''); }
 
-/* ---------- The sample message is made by the same code that writes the real one ---------- */
+/* ---------- The example is written by the same code as every message ---------- */
 (function(){
   const items = [{slug: 'oversized-baggy-tee', picks: {bk: {M: 10, L: 10}}}, {slug: 'zipper-hoodie', picks: {nv: {L: 6, XL: 4}}}];
   const text = listMessage(items).split('\n').filter(l => !l.startsWith('http') && !l.startsWith('All photos'));
   $('#sample').innerHTML = `<img src="${U(bySlug(items[0].slug).img, 600)}" alt="" loading="lazy" width="600" height="750">` + esc(text.join('\n').trim());
 })();
 
-/* ---------- Wholesale ---------- */
+/* ---------- How big is the pile ---------- */
 const PILE = ['bk', 'iv', 'ol', 'nv', 'mr', 'sk', 'gy', 'pl', 'sn', 'rd'];
-$('#piles').innerHTML = SLABS.map((s, n) => `<div class="pile">
+$('#piles').innerHTML = PILES.map((s, n) => `<div class="pile">
   <div class="cloth" aria-hidden="true">${Array.from({length: [2, 4, 7, 10][n]}, (_, i) => `<i style="background:${PALETTE[PILE[i]][1]}"></i>`).join('')}</div>
-  <b class="big">${s.label}</b><div><b>${s.name}</b><p>${['Mix styles and sizes.', 'Tell us the size split you want.', 'Ask us about your own colours.', 'Ask us about your own label and packaging.'][n]}</p></div></div>`).join('');
+  <b class="big">${s.label}</b><div><b>${s.name}</b><p>${['A few favourites for you and a friend.', 'Enough to dress a whole class.', 'A wedding party, with spares.', 'You may need a bigger cupboard.'][n]}</p></div></div>`).join('');
 
-$('#enqCat').innerHTML = '<option value="">Choose a category</option>' + CATS.map(c => `<option value="${c.name}">${c.name}</option>`).join('')
-  + '<option value="Mixed lot">Mixed lot</option>';
-function sendEnq(e){
+/* ---------- The form ---------- */
+$('#hCat').innerHTML = '<option value="">Choose a category</option>' + CATS.map(c => `<option value="${c.name}">${c.name}</option>`).join('')
+  + '<option value="A bit of everything">A bit of everything</option>';
+$('#hQty').innerHTML = '<option value="">Choose a number</option>' + ['1–19', ...PILES.map(p => p.label)].map(n => `<option value="${n} pieces">${n} pieces</option>`).join('');
+function sayHello(e){
   e.preventDefault();
   const v = id => (document.getElementById(id).value || '').trim();
-  waSend([
-    'Wholesale enquiry for Sangam Unique Collection',
+  showMessage([
+    'Hello from the Sangam Unique Collection project!',
     '',
     `Name: ${v('hName')}`,
-    v('hShop') && `Business: ${v('hShop')}`,
-    `WhatsApp: ${v('hPhone')}`,
+    `Mobile: ${v('hPhone')}`,
     `City: ${v('hCity')}`,
-    `Interested in: ${v('enqCat')}`,
-    `Approx. quantity: ${v('hQty')}`,
+    `Favourite category: ${v('hCat')}`,
+    `How many: ${v('hQty')}`,
     v('hMsg') && `\nMessage: ${v('hMsg')}`
   ].filter((l, i) => l || i === 1).join('\n'));
-  const ok = $('#enqOk');
-  ok.textContent = 'WhatsApp opened with your enquiry. Press send there. If nothing opened, message us on {{PHONE}}.';
+  const ok = $('#helloOk');
+  ok.textContent = 'Your message is ready. Nothing was sent.';
   ok.classList.add('show');
   return false;
 }

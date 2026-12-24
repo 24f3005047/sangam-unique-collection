@@ -1,10 +1,10 @@
 /* Keeps pages and photos that were opened once, so the site still opens on a weak
    or missing connection. Pages always come fresh from the network when there is
    one, so a change to the website shows straight away. */
-const KEEP = 'sangam-1';
+const KEEP = 'sangam-2';
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(KEEP).then(c => c.addAll(['index.html', 'shop.html'])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(KEEP).then(c => c.addAll(['index.html', 'browse.html'])).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()

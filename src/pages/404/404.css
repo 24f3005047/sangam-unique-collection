@@ -10,12 +10,11 @@ svg{display:block;width:210px;margin:0 auto 6px;fill:none;stroke:currentColor;st
 h1{margin:0 0 12px;font:800 54px/.92 Anek,Jakarta,sans-serif;font-stretch:75%}
 p{margin:0 0 26px;color:#55555c}
 a{display:block;padding:14px 20px;border-radius:99px;font-weight:700;font-size:15px;text-decoration:none;margin-top:10px}
-.shop{background:#0e0e10;color:#fff}
-.wa{background:#137a3f;color:#fff}
+.go{background:#0e0e10;color:#fff}
 .home{color:#0e0e10;border:1.5px solid #ebe8e3}
 [data-theme="dark"]{color-scheme:dark}
 [data-theme="dark"] body{color:#f5f2fa;background:linear-gradient(150deg,#0d0719,#1c0b30 45%,#260b27)}
 [data-theme="dark"] main{background:#15121c}
 [data-theme="dark"] p{color:#cfc9da}
-[data-theme="dark"] .shop{background:#f5f2fa;color:#15121c}
+[data-theme="dark"] .go{background:#f5f2fa;color:#15121c}
 [data-theme="dark"] .home{color:#f5f2fa;border-color:#352f43}

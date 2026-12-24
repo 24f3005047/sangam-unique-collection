@@ -17,7 +17,7 @@ function draw(){
         <div class="dots">${p.colors.map(x => `<span style="background:${x.hex}" title="${x.name}"></span>`).join('')}</div>
         <p>${p.colors.map(x => `<span>${x.name}</span>`).join(', ')}</p>
         <p data-notr>${p.sizes[0].s} – ${p.sizes[p.sizes.length - 1].s}</p>
-        <p>Bulk from ${p.moq} pieces</p><p data-notr>${p.code}</p></a>`).join('')}</div>`;
+        <p data-notr>${p.code}</p></a>`).join('')}</div>`;
   }).join('');
 }
 $('#made').textContent = location.hostname + ' · ' + new Date().toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric'});

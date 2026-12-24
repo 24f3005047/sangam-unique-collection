@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Made by tools/build.py from the product list
-Sitemap: https://www.sangamuniquecollection.com/sitemap.xml
+Sitemap: https://sangam-unique-collection.vercel.app/sitemap.xml

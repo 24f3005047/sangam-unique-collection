@@ -1,17 +1,12 @@
-# Sangam Unique Collection: website
+# Sangam Unique Collection
 
-The website of a Lucknow clothing supplier (owner Manoj Verma, started 2021),
-selling wholesale and retail: t-shirts, baggy tees, shirts, hoodies,
-sweatshirts, jackets, lowers, cargos and shorts.
+My personal web project: a clothing catalogue you can play with, about a real
+clothing shop in Nishatganj, Lucknow.
 
-**It is for looking and asking, not for paying.** Customers look at the clothes,
-choose colour, sizes and quantity, and ask the rate on WhatsApp. There is no
-checkout and there are **no prices anywhere**, because the rate depends on the
-quantity.
-
-> **Status: nearly ready.** The product list, its photos and the web address are
-> still placeholders. Read [`docs/BEFORE-GOING-LIVE.md`](docs/BEFORE-GOING-LIVE.md)
-> before publishing.
+> **This is not a shop, and not the shop's website.** It is a personal,
+> non-commercial project. The shop does not own it, run it or pay for it, and
+> nothing is sold here. The styles are samples, there are no prices and no
+> orders, and the messages the site writes are not sent to anybody.
 
 ## Start it on your computer
 
@@ -22,70 +17,45 @@ You need only Python 3. Run this in the project folder, then open
 python -m http.server 8000 --directory public
 ```
 
-## What customers can do
+## What it can do
 
-- Browse 38 styles with search (English, Hindi, common spelling mistakes), filters and sorting,
-  or jump to **winter wear** or **summer wear**
-- Choose colours and sizes, and send the enquiry on WhatsApp with a link that shows the photo
-- Ask for **real photos** of a style in one tap, or to be told when a sold-out style is back
-- Collect several styles in **My list** and ask all the rates in one message
-- Open that list as an **order sheet**, a page with photos and a colour by size table
-- Let the website split a total, such as 90 pieces, over the sizes
-- Find their size with the fit finder, in inches or centimetres
-- Save the whole range as a **PDF catalogue**
-- Read everything in **English or Hindi**, in a light or dark theme. A link can open the
-  site in Hindi: add `?lang=hi` to any address
-- Share a product, a filtered list of the shop or a selection of the catalogue as a link
-- Heart styles, see what they looked at last, and repeat their last enquiry
-- Add the website to the phone's home screen. Pages they have opened work without internet
+- A **clothes rail** drawn in code: tap a colour and the whole rail changes
+- 38 sample styles with **search** that understands Hindi and spelling mistakes,
+  filters, sorting, and winter and summer wear in one tap
+- **My list**: pick colours and sizes of several styles, or give a total such as
+  90 pieces and let the site split it over the sizes
+- The list becomes a **ready-written message** that you can copy or share in a chat
+  of your own, and a **list sheet** with photos and a colour by size table
+- A **size finder** that recommends a size from one measurement and says why
+- A **PDF catalogue**, and an A4 **poster** with a QR code for the website
+- **English and Hindi**, light and dark. Add `?lang=hi` to any address to open it
+  in Hindi
+- Works as an app on the phone, and opened pages work without internet
+- Forms that check what is typed, with a button you hold instead of tap
 
-## How a rate enquiry looks
+## How it is made
 
-```
-Hello Sangam Unique Collection, please send me the rate for:
-
-Zipper Hoodie (SUC-HOO-1105)
-Navy: size M x 2
-Black: size S x 10, size M x 20, size L x 30
-Total: 62 pieces
-
-<link to the product>
-```
-
-A website cannot attach a picture to a WhatsApp chat. The photo comes from the
-link preview, so it appears only once the site is online. Each product has a
-small page in `public/p/` that carries its photo. Messages are always in English, even
-when the customer reads the site in Hindi.
-
-## Project structure
+Plain HTML, CSS and JavaScript. No framework, no server, no database and no
+packages to update. A small Python script joins the parts.
 
 ```
 src/                  What you edit
-  data/                 business.js (phone, web address), catalog.js (products),
-                        sizes.js (size charts), hindi.js (Hindi words)
+  data/                 project.js (web address, your name), catalog.js (sample
+                        styles), sizes.js (size charts), hindi.js (Hindi words)
   pages/                One folder per page, with its .html, .css and .js
   layout/               Top, header and footer shared by every page
   styles/               Shared look: base, parts, dark theme and effects
-  scripts/              Shared behaviour: enquiry picker, My list, search, language
+  scripts/              Shared behaviour: size picker, My list, search, language
   static/               Copied as they are: fonts, icons, offline support
-    photos/               Your product photos. The build makes them small
+    photos/               Your own photos. The build makes them small
 
 public/               The finished website. Made by the build, never edit it
 tools/                build.py makes public/, check.py looks for mistakes,
-                      qr.py draws the QR codes on the shop poster
-docs/                 Guides. Old notes are in docs/archive/
+                      qr.py draws the QR code on the poster
+docs/                 Guides
 vercel.json           Hosting settings
 CHANGELOG.md          What was built, in order
 ```
-
-Only `public/` goes online. Every product gets its own page there, such as
-`public/zipper-hoodie.html`, so Google can list each style.
-
-## For the shop counter
-
-Open `poster.html` on the website (it is not linked from the menu) and press
-**Print the poster**. It has two QR codes: one opens the website, the other a
-WhatsApp chat. Print it only after `SITE_URL` holds the real web address.
 
 ## Making a change
 
@@ -100,46 +70,36 @@ WhatsApp chat. Print it only after `SITE_URL` holds the real web address.
 
 | To change | Edit |
 |---|---|
-| Phone number, email, web address | `src/data/business.js` |
-| Products and their photos | `src/data/catalog.js`, photos in `src/static/photos/` |
-| What counts as winter or summer wear | `SEASONS` in `src/data/catalog.js` |
+| Your name in the footer and on the About page | `MADE_BY` in `src/data/project.js` |
+| Web address | `SITE_URL` in `src/data/project.js` |
+| The sample styles and their photos | `src/data/catalog.js`, photos in `src/static/photos/` |
 | Size charts | `src/data/sizes.js` |
 | Hindi words | `src/data/hindi.js` |
 | Words or look of one page | its folder in `src/pages/` |
 | Menu and footer | `src/layout/header.html`, `footer.html` |
 | Colours and shapes | `src/styles/base.css`, dark theme in `ui.css` |
 
-Photos straight from a phone are fine: the build turns them the right way up,
-makes them small and removes the place and time the phone stored in them. It
-needs Pillow, installed once with `python -m pip install pillow`. Save them as
-JPG; iPhone HEIC photos do not show in browsers.
-
 When you change English words on a page, change the same words in `hindi.js`, or
 Hindi readers see that line in English.
 
 ## Hosting
 
-Static files on Vercel. There is no build on the server: Vercel serves the
-committed `public/` folder. Its free plan is meant for non-commercial use.
-Details: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+Static files on Vercel's free Hobby plan, which is for personal, non-commercial
+projects like this one. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ## Documentation
 
 | Document | What's in it |
 |---|---|
-| [BEFORE-GOING-LIVE.md](docs/BEFORE-GOING-LIVE.md) | **Checklist of everything left before launch** |
-| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Vercel, domain, going live |
-| [DATA-MODEL.md](docs/DATA-MODEL.md) | Adding products and photos |
+| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Putting it on Vercel, step by step |
 | [PAGES.md](docs/PAGES.md) | Page by page, with address options |
+| [DATA-MODEL.md](docs/DATA-MODEL.md) | Adding sample styles and photos |
 | [TESTING.md](docs/TESTING.md) | What to check after a change |
-| [FUTURE-FEATURES.md](docs/FUTURE-FEATURES.md) | What to build next |
+| [FUTURE-FEATURES.md](docs/FUTURE-FEATURES.md) | Ideas for later |
 | [CHANGELOG.md](CHANGELOG.md) | What was built, in order |
 
-[`docs/archive/`](docs/archive/) holds background notes from earlier versions,
-when the site had a cart and prices.
+## Credits
 
-## Tech
-
-Plain HTML, CSS and JavaScript. No framework and no packages to update. The
-build needs only Python 3. A clothing supplier's website should still work in
-five years without anyone maintaining it.
+- Photos: [Unsplash](https://unsplash.com)
+- Fonts: Anek Latin, Plus Jakarta Sans and Sacramento, under the SIL Open Font
+  License (see `src/static/assets/fonts/LICENCE.txt`)

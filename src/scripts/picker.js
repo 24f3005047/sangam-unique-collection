@@ -1,11 +1,11 @@
-/* The rate enquiry: pick a colour, say how many of each size, then send it to
-   WhatsApp or add it to the list. Used on the product page and in the pop-up
-   behind every "Ask the rate" button. After a change, run: python tools/build.py
+/* The size picker: pick a colour, say how many of each size, then see it as a
+   message or add it to the list. Used on the page of every style and in the pop-up
+   behind every "Choose sizes" button. After a change, run: python tools/build.py
 
    What was chosen is kept as picks: {colourKey: {size: quantity}}. */
 const MAX_QTY = 9999;
 
-/* picks -> [{colour, sizes: [[size, qty], ...]}], in the order the product lists them */
+/* picks -> [{colour, sizes: [[size, qty], ...]}], in the order the style lists them */
 const linesOf = (product, picks) => product.colors.map(c => ({
   colour: c,
   sizes: product.sizes.map(s => [s.s, Math.min(MAX_QTY, Math.floor((picks[c.key] || {})[s.s]) || 0)]).filter(([, q]) => q > 0)
@@ -13,14 +13,14 @@ const linesOf = (product, picks) => product.colors.map(c => ({
 const countOf = lines => lines.reduce((sum, l) => sum + l.sizes.reduce((n, [, q]) => n + q, 0), 0);
 const picksHTML = lines => lines.map(l => `<div><b>${l.colour.name}</b> <span data-notr>${l.sizes.map(([s, q]) => `${s} × ${q}`).join(', ')}</span></div>`).join('');
 
-/* a colour with its own photo gets its own link, so the WhatsApp preview matches */
+/* a colour with its own photo gets its own link, so the preview in a chat matches */
 const photoLink = (product, lines) =>
   siteUrl(`p/${product.slug}${lines.length === 1 && lines[0].colour.photo ? '--' + lines[0].colour.key : ''}.html`);
 const linesText = lines => lines.map(l => `${l.colour.name}: ${l.sizes.map(([s, q]) => `size ${s} x ${q}`).join(', ')}`);
 
-function enquiryMessage(product, lines){
+function styleMessage(product, lines){
   return [
-    'Hello Sangam Unique Collection, please send me the rate for:',
+    'Hello! This is my pick from the Sangam Unique Collection project:',
     '',
     `${product.n} (${product.code})`,
     ...linesText(lines),
@@ -30,9 +30,9 @@ function enquiryMessage(product, lines){
   ].join('\n');
 }
 
-/* spread a total over the sizes in stock; mid uses 1:2:3:2:1, the split the size guide suggests for a shop */
+/* spread a total over the sizes; mid uses 1:2:3:2:1, because the middle sizes fit the most people */
 function splitSizes(product, total, mid){
-  const sizes = product.sizes.map((s, i) => ({...s, w: mid ? [1, 2, 3, 2, 1][i] || 1 : 1})).filter(s => s.stock);
+  const sizes = product.sizes.map((s, i) => ({...s, w: mid ? [1, 2, 3, 2, 1][i] || 1 : 1}));
   const all = sizes.reduce((n, s) => n + s.w, 0);
   const parts = sizes.map(s => ({s: s.s, exact: total * s.w / all}));
   parts.forEach(p => { p.q = Math.floor(p.exact); });
@@ -43,7 +43,7 @@ function splitSizes(product, total, mid){
 
 /* opts: colour, size (already chosen), picks + edit (changing a style on the
    list), guide() opens a size guide, onColour(colour), done() after adding */
-function enquiryPicker(root, product, opts = {}){
+function sizePicker(root, product, opts = {}){
   const picks = structuredClone(opts.picks || {});
   let colour = product.colors.find(c => c.key === (opts.colour || Object.keys(picks)[0])) || product.colors[0];
   if(product.sizes.some(s => s.s === opts.size)) picks[colour.key] = {[opts.size]: 1};
@@ -55,7 +55,7 @@ function enquiryPicker(root, product, opts = {}){
     <div class="eq-label"><span>How many of each size</span>${opts.guide ? '<button type="button" class="link" data-guide>Size guide</button>' : ''}</div>
     <div class="eq-sizes">${product.sizes.map(s => `
       <div class="eq-size">
-        <span><b data-notr>${s.s}</b>${s.stock ? '' : '<small>Out of stock, ask us</small>'}</span>
+        <span><b data-notr>${s.s}</b></span>
         <button type="button" data-s="${s.s}" data-step="-1" aria-label="One less, size ${s.s}">−</button>
         <input type="number" min="0" max="${MAX_QTY}" inputmode="numeric" data-s="${s.s}" aria-label="Quantity, size ${s.s}" placeholder="0">
         <button type="button" data-s="${s.s}" data-step="1" aria-label="One more, size ${s.s}">+</button>
@@ -68,15 +68,14 @@ function enquiryPicker(root, product, opts = {}){
     <p class="eq-error" role="alert" hidden>Add a quantity for at least one size.</p>
     <div class="eq-go">${opts.edit
       ? '<button type="button" class="btn eq-add">Save changes</button>'
-      : `<button type="button" class="eq-send">${WA_ICON}<span>Ask rate on WhatsApp</span></button>
+      : `<button type="button" class="eq-send">${WA_ICON}<span>See it as a message</span></button>
          <button type="button" class="btn ghost eq-add">Add to my list</button>`}</div>
-    <p class="eq-note">${opts.edit ? '' : 'Want several styles? Add each one to your list and send them together.'}</p>`;
+    <p class="eq-note">${opts.edit ? '' : 'Want several styles? Add each one to your list and see them in one message.'}</p>`;
 
   function summary(){
     const list = linesOf(product, picks), total = countOf(list);
     $('.eq-summary', root).innerHTML = total
       ? picksHTML(list) + `<div class="eq-total">${pieces(total)} in all</div>`
-        + (total < product.moq ? `<small>Wholesale starts at ${product.moq} pieces. Smaller retail orders are welcome.</small>` : '')
       : '';
     if(total) $('.eq-error', root).hidden = true;
   }
@@ -127,11 +126,11 @@ function enquiryPicker(root, product, opts = {}){
     const list = linesOf(product, picks);
     if(!list.length){ $('.eq-error', root).hidden = false; return; }
     if(send){
-      waSend(enquiryMessage(product, list));
-      enquiryList.remember([{slug: product.slug, picks}]);
+      showMessage(styleMessage(product, list));
+      myList.remember([{slug: product.slug, picks}]);
       return;
     }
-    opts.edit ? enquiryList.replace(product.slug, picks) : enquiryList.add(product.slug, picks);
+    opts.edit ? myList.replace(product.slug, picks) : myList.add(product.slug, picks);
     if(!opts.edit){
       Object.keys(picks).forEach(k => delete picks[k]);     // ready for the next one
       fill(); summary();
@@ -144,7 +143,7 @@ function enquiryPicker(root, product, opts = {}){
     const qty = set(e.target.dataset.s, e.target.value);
     if(+e.target.value > MAX_QTY) e.target.value = qty;
   };
-  /* tidy what was typed once the customer leaves the box: -5 or 2.5 -> what counted */
+  /* tidy what was typed once the visitor leaves the box: -5 or 2.5 -> what counted */
   root.onchange = e => {
     if(e.target.dataset.s) e.target.value = (picks[colour.key] || {})[e.target.dataset.s] || '';
   };
@@ -156,11 +155,11 @@ function enquiryPicker(root, product, opts = {}){
   summary();
 }
 
-/* pop-up version, for product cards and for changing a style on the list */
-function openEnquiry(slug, opts = {}){
+/* pop-up version, for the cards and for changing a style on the list */
+function openPicker(slug, opts = {}){
   const product = bySlug(slug);
   if(!product) return;
-  const box = popup('eqBox', 'eq-box', 'Ask the rate');
+  const box = popup('eqBox', 'eq-box', 'Choose sizes');
   box.innerHTML = `
     <div class="eq-inner">
       <div class="eq-head">
@@ -172,7 +171,7 @@ function openEnquiry(slug, opts = {}){
       <div class="eq-body"></div>
     </div>`;
   const picture = $('img', box);
-  enquiryPicker($('.eq-body', box), product, {
+  sizePicker($('.eq-body', box), product, {
     ...opts,
     onColour: c => { if(c.photo) picture.src = U(c.photo, 600); },
     done: () => { box.close(); opts.done?.(); }

@@ -27,7 +27,7 @@ const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
   });
 })();
 
-/* ---------- Magnetic Enquire button (mouse only, a finger cannot hover) ---------- */
+/* ---------- Magnetic button in the header (mouse only, a finger cannot hover) ---------- */
 (function(){
   const btn = document.querySelector('.nav-cta');
   if(!btn || !mouse || calm) return;
@@ -52,12 +52,12 @@ const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.documentElement.addEventListener('pointerleave', () => move(0, 0));
 })();
 
-/* ---------- Button to progress, while WhatsApp opens ---------- */
+/* ---------- Button to progress, while the message is written ---------- */
 let pressed = null;
 document.addEventListener('click', e => { pressed = e.target.closest('button'); }, true);
 function buttonProgress(){
   const btn = pressed;
-  if(!btn || !btn.matches('.eq-send, .hold, .progress') || btn.querySelector('.ring')) return;
+  if(calm || !btn || !btn.matches('.eq-send, .hold') || btn.querySelector('.ring')) return false;
   btn.style.setProperty('--r', btn.offsetHeight / 2 + 'px');
   btn.style.setProperty('--pc', getComputedStyle(btn).color);
   btn.insertAdjacentHTML('beforeend', '<svg class="ring" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10"/><circle cx="13" cy="13" r="10"/></svg>');
@@ -67,14 +67,14 @@ function buttonProgress(){
     btn.querySelector('.ring')?.remove();
     btn.classList.remove('prog');
     setTimeout(() => btn.classList.remove('morph'), 450);
-  }, 1500);
+  }, 1100);
+  return true;
 }
 
-/* ---------- Hold to send ----------
-   Press, wait for the bar to fill, let go. It sends on letting go because phones
-   only allow a new window at that moment. A quick tap asks for a second tap, so
-   nobody who cannot hold is stuck. On a keyboard, Enter on the button sends. */
-function holdToSend(btn){
+/* ---------- Hold the button ----------
+   Press, wait for the bar to fill, let go. A quick tap asks for a second tap, so
+   nobody who cannot hold is stuck. On a keyboard, Enter on the button does it. */
+function holdButton(btn){
   const form = btn.form, text = btn.querySelector('.hold-t'), idle = text.textContent;
   const HOLD = 800;
   let timer = 0, undo = 0, ready = false;
@@ -112,7 +112,7 @@ function holdToSend(btn){
     timer = setTimeout(() => {
       ready = true;
       btn.classList.add('ready');
-      label('Let go to send');
+      label('Let go to see it');
       navigator.vibrate?.(15);
     }, HOLD);
   });
@@ -137,12 +137,12 @@ function holdToSend(btn){
     if(!e.detail){                                        // came from the keyboard
       if(document.activeElement === btn){ send(); return; }
       btn.focus();                                        // Enter was pressed inside a field
-      if(mouse) label('Press Enter again to send', 5000);
+      if(mouse) label('Press Enter again to see it', 5000);
       return;
     }
     if(Date.now() - asked < 5000){ send(); return; }
     asked = Date.now();
-    label('Hold, or tap again to send', 5000);
+    label('Hold, or tap again to see it', 5000);
   });
 }
 
@@ -262,7 +262,7 @@ document.addEventListener('click', e => {
   const on = saved.toggle(btn.dataset.heart);
   document.querySelectorAll(`[data-heart="${btn.dataset.heart}"]`).forEach(b => b.setAttribute('aria-pressed', on));
   btn.classList.remove('beat');
-  if(on){ void btn.offsetWidth; btn.classList.add('beat'); toast('Saved', 'See saved styles', () => { location.href = 'shop.html?saved=1'; }); }
+  if(on){ void btn.offsetWidth; btn.classList.add('beat'); toast('Saved', 'See saved styles', () => { location.href = 'browse.html?saved=1'; }); }
 }, true);
 
 /* ---------- Start the ones that need the finished page ---------- */
@@ -270,6 +270,6 @@ addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('img[src]').forEach(i => {     // finished before this script was listening
     if(i.complete) i.naturalWidth ? photoIn(i) : i.classList.add('in');
   });
-  document.querySelectorAll('.hold').forEach(holdToSend);
+  document.querySelectorAll('.hold').forEach(holdButton);
   document.querySelectorAll('[data-glide]').forEach(glide);
 });

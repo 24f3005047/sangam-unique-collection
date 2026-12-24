@@ -12,7 +12,7 @@ const HOWTO = {
 
 /* Each block already carries its own ease over the body — a size M tee is cut
    40" for a ~38" chest. So we add the BLOCK's ease to find the natural size,
-   then shift by whole sizes for how the customer likes it to sit. */
+   then shift by whole sizes for how the visitor likes it to sit. */
 const BLOCK_EASE = {regular:2, relaxed:4, oversized:7};
 const PREF_SHIFT = {snug:-1, regular:0, relaxed:1, oversized:2};
 
@@ -199,7 +199,7 @@ function findSize(){
   if(body < 20 || body > 70) return stop('Your size', `That does not look like a ${part} measurement.`,
     `We expected something between ${conv(20)} and ${conv(70)}. Check that inches or centimetres is set right at the top.`);
   if(bottom ? body > largest[1] + 4 : body >= largest[1]) return stop('Outside our sizes',
-    `Our largest is ${largest[0]}, at ${show(largest[1])}.`, 'Ask us on WhatsApp whether we can get a larger size.');
+    `Our largest is ${largest[0]}, at ${show(largest[1])}.`, 'The charts in this project end there.');
 
   let pick, idx, target, shift = 0, natural, tight = false;
 
@@ -256,7 +256,7 @@ function findSize(){
     <div class="sz" data-notr>${pick[0]}</div>
     <p class="why">${why.map(line).join('')}</p>
     <div class="alt">${line(smaller ? `${smaller[0]}, ${show(smaller[1])}, sits closer to the body.` : 'This is our smallest size.')}
-      ${line(bigger ? `${bigger[0]}, ${show(bigger[1])}, gives more room.` : 'This is our largest size. Ask us about larger ones for a bulk order.')}</div>`;
+      ${line(bigger ? `${bigger[0]}, ${show(bigger[1])}, gives more room.` : 'This is our largest size.')}</div>`;
   document.getElementById('result').scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 
@@ -288,10 +288,10 @@ const FAQS = [
    'Take the larger one. Cotton shrinks 2–3% on the first wash, and a slightly roomy fit reads better than a tight one. The only exception is our baggy tees, which are already cut wide. Size down there if you want them less roomy.'],
   ['Do the sizes run the same across every style?',
    'Within a category, mostly yes. The one exception is the Oversized Hoodie, which is cut on our oversized block. Across categories they differ on purpose: a size L hoodie is cut fuller than a size L shirt, because they are meant to sit differently.'],
-  ['Can you make sizes outside this range for a bulk order?',
-   'Ask us. Tell us the style, the sizes and the quantity, and we will confirm what is possible and the cost.'],
-  ['What size ratio should I order for my shop?',
-   'For most Indian markets a 1:2:3:2:1 split across S to XXL works, weighted to M and L. If you sell mainly to college crowds, shift it towards M. Tell us your market and we will suggest a breakdown.'],
+  ['How does the site split a total over the sizes?',
+   'It can give every size the same number, or use 1:2:3:2:1 from the smallest to the largest, because the middle sizes fit the most people. You can change every number afterwards.'],
+  ['Are these the measurements of real clothes?',
+   'No. The charts are sample numbers made for this project, so do not use them to choose clothes somewhere else.'],
   ['How much shrinkage should I plan for?',
    'Two to three percent on cotton after the first wash, mostly in the length. If you are close to the limit of a size, take the next one up.']
 ];

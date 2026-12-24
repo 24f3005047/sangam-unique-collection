@@ -5,7 +5,7 @@
 <title>{{P_NAME}} | Sangam Unique Collection</title>
 <meta name="description" content="{{P_DESC}}">
 {{P_ROBOTS}}<link rel="canonical" href="{{P_URL}}">
-<meta property="og:type" content="product">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="Sangam Unique Collection">
 <meta property="og:title" content="{{P_NAME}} | Sangam Unique Collection">
 <meta property="og:description" content="{{P_DESC}}">
@@ -28,7 +28,7 @@
   <main id="main">
 
   <div class="crumb">
-    <a href="index.html">Home</a><i>/</i><a href="shop.html">Shop</a><i>/</i><a href="shop.html?cats={{P_CAT}}" id="crumbCat">{{P_CATNAME}}</a><i>/</i><b id="crumbName" data-notr>{{P_NAME}}</b>
+    <a href="index.html">Home</a><i>/</i><a href="browse.html">Browse</a><i>/</i><a href="browse.html?cats={{P_CAT}}" id="crumbCat">{{P_CATNAME}}</a><i>/</i><b id="crumbName" data-notr>{{P_NAME}}</b>
   </div>
 
   <div class="pdp">
@@ -45,39 +45,31 @@
       <div class="dots-nav" id="dotsNav" aria-hidden="true"></div>
       </div>
       <div class="thumbs" id="thumbs" role="group" aria-label="Choose a photo"></div>
-      <button type="button" class="photo-ask" id="askPhotos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3V19H4zM12 16.5a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8"/></svg><span>Ask for real photos of this style</span></button>
     </div>
 
     <div class="info">
       <h1 id="pName" data-notr>{{P_NAME}}</h1>
       <p class="fabric" id="pFabric">{{P_FABRIC}}</p>
-      <div class="terms"><b id="wsMoq">Bulk from {{P_MOQ}} pieces</b><span>One piece or a full lot, both are welcome. The more you take, the better the rate. GST and freight are extra.</span></div>
+      <div class="terms"><b>A sample style</b><span>Made for a personal web project, with photos from Unsplash. It is not for sale.</span></div>
 
-      <div id="enquiry"></div>
+      <div id="picker"></div>
 
       <div class="acc" id="acc">
         <div class="item">
-          <button type="button" aria-expanded="false"><span>Delivery to my pincode</span><i>+</i></button>
-          <div class="body"><div>
-            <p>Small orders go by courier and large lots by transport. Ask us how long it takes and what the freight is.</p>
-            <div class="pin-row">
-              <input class="inp" id="pinIn" maxlength="6" inputmode="numeric" autocomplete="postal-code" aria-label="Delivery pincode" placeholder="226006">
-              <button type="button" class="progress" onclick="checkPin()">Ask on WhatsApp</button>
-            </div>
-            <div class="pin-out" id="pinOut" role="status"></div>
-          </div></div>
+          <button type="button" aria-expanded="false"><span>Which size should I take?</span><i>+</i></button>
+          <div class="body"><div>Open the size guide above the sizes. One measurement is enough to <a class="link" href="size-guide.html#finder">find your size</a>.</div></div>
         </div>
         <div class="item">
-          <button type="button" aria-expanded="false"><span>Returns and exchange</span><i>+</i></button>
-          <div class="body"><div>Ask for our return terms before you order, so both sides are clear. When the parcel arrives, check it and send us photos on WhatsApp straight away if something is wrong.</div></div>
+          <button type="button" aria-expanded="false"><span>What happens to my list?</span><i>+</i></button>
+          <div class="body"><div>It stays in this browser. The site turns it into a message that you can copy, or share in a chat of your own.</div></div>
         </div>
         <div class="item">
-          <button type="button" aria-expanded="false"><span>Your own colour, label or print</span><i>+</i></button>
-          <div class="body"><div>On larger lots, ask us about your own colours, neck label, printing or packaging. Samples, payment and timing are agreed with you for each order. <a class="link" href="wholesale.html">More for wholesale buyers</a></div></div>
+          <button type="button" aria-expanded="false"><span>Why does the photo not change with the colour?</span><i>+</i></button>
+          <div class="body"><div>The photos come from Unsplash and stand in for this style. The colour you choose goes into your list and your message.</div></div>
         </div>
         <div class="item">
-          <button type="button" aria-expanded="false"><span>Rather talk?</span><i>+</i></button>
-          <div class="body"><div>Call Manoj Verma on <a class="link" href="tel:+{{WA_NUMBER}}" data-notr>{{PHONE}}</a>.</div></div>
+          <button type="button" aria-expanded="false"><span>Can I buy this?</span><i>+</i></button>
+          <div class="body"><div>No. This is a personal web project, so there are no prices, no orders and no payments. <a class="link" href="project.html">See how it works</a></div></div>
         </div>
       </div>
     </div>
@@ -90,7 +82,7 @@
   </div>
 
   <section class="tint">
-    <div class="sec-head side"><h2 id="relHead">More to look at</h2><a class="btn ghost" id="relAll" href="shop.html">See all</a></div>
+    <div class="sec-head side"><h2 id="relHead">More to look at</h2><a class="btn ghost" id="relAll" href="browse.html">See all</a></div>
     <div class="row" id="related"></div>
   </section>
 
@@ -102,7 +94,7 @@
   </main>
 
 {{layout/footer.html}}
-<div class="askbar"><a class="eq-send" href="#enquiry">Choose sizes, ask the rate</a></div>
+<div class="askbar"><a class="eq-send" href="#picker">Choose sizes</a></div>
 <script>
 {{product.js}}
 </script>

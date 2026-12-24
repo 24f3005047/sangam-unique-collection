@@ -3,8 +3,7 @@
    on to the product's own page before this runs. ---- */
 const ASKED = new URLSearchParams(location.search);
 const BAKED = document.body.dataset.p;
-/* A stale or mistyped link falls back to another style, but says so, so nobody
-   enquires about the wrong product. */
+/* A stale or mistyped link falls back to another style, and says so. */
 const NOT_FOUND = !BAKED && ASKED.get('p') && !bySlug(ASKED.get('p'));
 const ITEM = bySlug(BAKED || ASKED.get('p')) || bySlug('varsity-bomber-jacket') || PRODUCTS[0];
 const PRODUCT = {...ITEM, name: ITEM.n, catName: CATNAME(ITEM.c)};
@@ -60,34 +59,13 @@ function openLb(){
 }
 
 /* ============================================================
-   ENQUIRY (colours and sizes, from src/scripts/enquiry.js)
+   COLOURS AND SIZES (from src/scripts/picker.js)
    ============================================================ */
-let colourNow = null;
-enquiryPicker($('#enquiry'), ITEM, {
+sizePicker($('#picker'), ITEM, {
   colour: ASKED.get('c'),
   guide: openSizes,
-  onColour(c){ colourNow = c; const g = gallery.indexOf(c.photo); if(g > -1) showPhoto(g); }
+  onColour(c){ const g = gallery.indexOf(c.photo); if(g > -1) showPhoto(g); }
 });
-
-/* photos of the real piece, in the colour on screen */
-const OWN_PHOTOS = !!PHOTOS[PRODUCT.slug];
-if(OWN_PHOTOS) $('#askPhotos span').textContent = 'Ask for more photos or a video';
-$('#askPhotos').onclick = () => waSend([
-  `Hello Sangam Unique Collection, please send me ${OWN_PHOTOS ? 'more photos or a video' : 'real photos'} of this style:`,
-  '',
-  `${PRODUCT.n} (${PRODUCT.code})`,
-  ...(colourNow ? [`Colour: ${colourNow.name}`] : []),
-  '',
-  siteUrl(PRODUCT.slug + '.html')
-].join('\n'));
-
-/* sold out in every size: offer to be told when it is back */
-if(!inStock(ITEM)){
-  $('#enquiry').insertAdjacentHTML('beforebegin', `<div class="soldout" role="status"><b>Sold out right now</b>
-    <p>We may get it again. Ask us to tell you when it is back, or choose another style.</p>
-    <button type="button" class="btn wa" id="backAsk">${WA_ICON}Tell me when it is back</button></div>`);
-  $('#backAsk').onclick = () => waSend(`Hello Sangam Unique Collection, please tell me when this style is back in stock:\n\n${PRODUCT.n} (${PRODUCT.code})\n\n${siteUrl(PRODUCT.slug + '.html')}`);
-}
 
 /* ============================================================
    SIZE GUIDE
@@ -113,17 +91,6 @@ function openSizes(){
 }
 
 /* ============================================================
-   DELIVERY
-   ============================================================ */
-function checkPin(){
-  const v = $('#pinIn').value.trim(), out = $('#pinOut');
-  const ok = /^[1-9]\d{5}$/.test(v);
-  out.className = 'pin-out ' + (ok ? 'good' : 'bad');
-  out.textContent = ok ? 'WhatsApp opened. Press send there.' : 'Please enter a 6-digit pincode.';
-  if(ok) waSend(`Hello Sangam Unique Collection, please tell me the delivery time and freight to pincode ${v} for:\n\n${PRODUCT.n} (${PRODUCT.code})\n\n${siteUrl('p/' + PRODUCT.slug + '.html')}`);
-}
-
-/* ============================================================
    FILL IN everything that depends on the product
    ============================================================ */
 (function(){
@@ -131,12 +98,11 @@ function checkPin(){
   /* the title, address and search engine details are written into each product's own page by the build */
   document.title = `${p.n} | Sangam Unique Collection`;
 
-  if(NOT_FOUND) $('.crumb').insertAdjacentHTML('afterend', '<div class="notfound" role="status">We could not find that style. It may have a new name. Here is another one, or <a class="link" href="shop.html">see all styles</a>.</div>');
+  if(NOT_FOUND) $('.crumb').insertAdjacentHTML('afterend', '<div class="notfound" role="status">We could not find that style. It may have a new name. Here is another one, or <a class="link" href="browse.html">see all styles</a>.</div>');
   $('#crumbCat').textContent = p.catName;
-  $('#crumbCat').href = 'shop.html?cats=' + p.c;
+  $('#crumbCat').href = 'browse.html?cats=' + p.c;
   $('#crumbName').textContent = $('#pName').textContent = p.n;
   $('#pFabric').textContent = p.f;
-  $('#wsMoq').textContent = `Bulk from ${p.moq} pieces`;
 
   /* per category: a shirt has no ribbed cuffs and a six-pocket cargo has more than two pockets */
   const traits = {
@@ -152,12 +118,12 @@ function checkPin(){
   }[p.c] || [];
   $('#traits').innerHTML = [...traits, 'Machine wash cold, inside out', 'Dry in shade to protect the colour', 'Warm iron on the reverse side', 'Do not bleach or tumble dry'].map(t => `<li>${t}</li>`).join('');
   $('#facts').innerHTML = [
-    ['Style code', `<span data-notr style="color:inherit">${p.code}</span>`],
+    ['Sample code', `<span data-notr style="color:inherit">${p.code}</span>`],
     ['Fabric', p.f],
     ['Fit', FIT.fit],
     ['Sizes', `<span data-notr style="color:inherit">${p.sizes.map(s => s.s).join(', ')}</span>`],
     ['Colours', p.colors.map(c => `<span style="color:inherit">${c.name}</span>`).join(', ')],
-    ['Made in', 'India']
+    ['Category', p.catName]
   ].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
 
   /* same category first, topped up from the others */
@@ -165,7 +131,7 @@ function checkPin(){
   const rest = PRODUCTS.filter(x => x.c !== p.c).sort((a, b) => a.mix - b.mix);
   const related = [...same, ...rest].slice(0, 5);
   $('#related').innerHTML = related.map(cardHTML).join('');
-  $('#relAll').href = 'shop.html?cats=' + p.c;
+  $('#relAll').href = 'browse.html?cats=' + p.c;
 
   const seen = recent.list().filter(x => x !== ITEM && !related.includes(x)).slice(0, 5);
   if(seen.length){ $('#seen').hidden = false; $('#seenRow').innerHTML = seen.map(cardHTML).join(''); }
@@ -173,4 +139,4 @@ function checkPin(){
 })();
 
 /* step aside while the picker itself is on screen */
-new IntersectionObserver(([e]) => $('.askbar').classList.toggle('away', e.isIntersecting || e.boundingClientRect.top < 0)).observe($('#enquiry'));
+new IntersectionObserver(([e]) => $('.askbar').classList.toggle('away', e.isIntersecting || e.boundingClientRect.top < 0)).observe($('#picker'));

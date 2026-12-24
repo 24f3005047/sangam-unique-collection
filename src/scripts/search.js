@@ -1,6 +1,6 @@
-/* Search: the same rules for the box in the header and the one in the shop.
+/* Search: the same rules for the box in the header and the one on the browse page.
    After a change, run: python tools/build.py */
-/* what customers call the colours */
+/* what people call the colours */
 const COLOUR_WORDS = {
   Black:'kala kali काला काली', White:'safed सफेद', Ivory:'off white cream', 'Grey Melange':'gray स्लेटी', Navy:'blue neela neeli नेवी नीला नीली', Olive:'green hara hari हरा हरी',
   Tan:'brown bhura भूरा', Maroon:'red lal laal लाल मरून', Plum:'purple baingani बैंगनी', Beige:'cream', Sky:'blue neela neeli asmani आसमानी नीला नीली',
@@ -56,21 +56,18 @@ function openSearchBox(){
     const q = input.value.trim();
     if(!q){
       const seen = recent.list().slice(0, 4);
-      body.innerHTML = `<h3>Go to a category</h3><div class="chips">${SEASONS.map(s => `<a href="${seasonLink(s)}">${catIcon(s.id)}${s.name}</a>`).join('')}${CATS.map(c => `<a href="shop.html?cats=${c.id}">${catIcon(c.id)}${c.name}</a>`).join('')}</div>
+      body.innerHTML = `<h3>Go to a category</h3><div class="chips">${SEASONS.map(s => `<a href="${seasonLink(s)}">${catIcon(s.id)}${s.name}</a>`).join('')}${CATS.map(c => `<a href="browse.html?cats=${c.id}">${catIcon(c.id)}${c.name}</a>`).join('')}</div>
         ${seen.length ? `<h3>You looked at</h3><div class="hits">${seen.map(hit).join('')}</div>` : ''}`;
       return;
     }
     const found = findStyles(q);
     body.innerHTML = found.length
       ? `<h3>${styles(found.length)}</h3><div class="hits">${found.slice(0, 8).map(hit).join('')}</div>
-         ${found.length > 8 ? `<p style="margin-top:14px"><a class="link" href="shop.html?q=${encodeURIComponent(q)}">See all ${found.length}</a></p>` : ''}`
-      : `<div class="empty" style="padding:26px 0"><b>Not on the website</b><p>We may still have it. Ask us on WhatsApp.</p>
-         <button type="button" class="btn wa" data-askfor>${WA_ICON}Ask for it</button></div>`;
+         ${found.length > 8 ? `<p style="margin-top:14px"><a class="link" href="browse.html?q=${encodeURIComponent(q)}">See all ${found.length}</a></p>` : ''}`
+      : `<div class="empty" style="padding:26px 0"><b>Nothing found</b><p>Try a colour, a fabric or a category instead.</p>
+         <a class="btn" href="browse.html">See all styles</a></div>`;
   }
   box.oninput = draw;
-  body.onclick = e => {
-    if(e.target.closest('[data-askfor]')) waSend(`Hello Sangam Unique Collection, do you have this: ${input.value.trim()}?`);
-  };
   box.onkeydown = e => {
     const all = [...body.querySelectorAll('.hit')], at = all.indexOf(document.activeElement);
     if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){

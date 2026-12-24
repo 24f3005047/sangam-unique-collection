@@ -1,12 +1,14 @@
 /* ============================================================
-   SANGAM — SHARED CATALOGUE
-   Every product on the site comes from this file.
+   THE SAMPLE CATALOGUE
+   Every style on the site comes from this file. They are samples made up for
+   this project: nothing here is for sale, so there are no prices or quantities.
    After a change, run: python tools/build.py
    ============================================================ */
 
-/* an id is an Unsplash placeholder; anything with a "/" is our own file */
-/* jpg: for pages saved as PDF, where other formats make the file huge */
-const U = (id, w, jpg) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?${jpg ? 'fm=jpg' : 'auto=format'}&fit=crop&w=${w || 700}&q=65`;
+/* an id is a photo on Unsplash; anything with a "/" is a file in src/static/, which
+   the build also makes in a small size (-600) for cards and lists.
+   jpg: for pages saved as PDF, where other formats make the file huge */
+const U = (id, w, jpg) => id.includes('/') ? (w <= 600 ? id.replace(/(\.jpe?g)$/i, '-600$1') : id) : `https://images.unsplash.com/photo-${id}?${jpg ? 'fm=jpg' : 'auto=format'}&fit=crop&w=${w || 700}&q=65`;
 
 /* photo pools, one per category ------------------------------------------ */
 const POOL = {
@@ -21,7 +23,7 @@ const POOL = {
   short:     ['1591195853828-11db59a44f6b','1617953556171-ac63ba470a02','1585202781044-a34d6d3ba5f5','1617953644310-e690da9be982']
 };
 
-/* words: other names customers type in the search */
+/* words: other names people type in the search */
 const CATS = [
   {id:'tshirt',     name:'T-Shirts',        words:'tee polo round neck ganji summer garmi टीशर्ट पोलो गंजी गर्मी'},
   {id:'baggy',      name:'Baggy T-Shirts',  words:'oversized loose tee tshirt drop shoulder summer garmi बैगी टीशर्ट गर्मी'},
@@ -40,7 +42,7 @@ const SEASONS = [
   {id:'winter', name:'Winter wear', cats:['hoodie','sweatshirt','jacket']},
   {id:'summer', name:'Summer wear', cats:['tshirt','baggy','shirt','short']}
 ];
-const seasonLink = s => 'shop.html?cats=' + s.cats.join(',');
+const seasonLink = s => 'browse.html?cats=' + s.cats.join(',');
 const seasonOf = cats => SEASONS.find(s => s.cats.length === cats.size && s.cats.every(c => cats.has(c)));
 
 /* colour palette --------------------------------------------------------- */
@@ -52,65 +54,64 @@ const PALETTE = {
   mt:['Mint','#a9c9b4'],  ch:['Charcoal','#3a3a3e'], sn:['Sand','#e2d3bd']
 };
 
-/* real photos, one per colour ---------------------------------------------
-   Keyed by product slug, then colour key, everything in quotes:
+/* your own photos, one per colour -----------------------------------------
+   Keyed by style slug, then colour key, everything in quotes:
      'oversized-baggy-tee': {'ol':'photos/baggy-olive.jpg', 'bk':'photos/baggy-black.jpg'},
-   The files go in src/static/photos/. A style listed here uses these instead of the placeholder pool, and each
-   colour's enquiry link previews its own photo. After a change, run: python tools/build.py */
+   The files go in src/static/photos/. A style listed here uses these instead of the
+   Unsplash pool, and the link of each colour previews its own photo.
+   After a change, run: python tools/build.py */
 const PHOTOS = {
 };
 
 /* raw rows --------------------------------------------------------------- */
-/* [ name, cat, fabric, moq, poolIndex, tag, colourKeys ]
-   tag is '' or a label you can stand behind: 'New', 'Bestseller' or 'Hot'.
-   No prices live here on purpose: rates depend on the lot and are quoted per enquiry. */
+/* [ name, cat, fabric, poolIndex, colourKeys ]   poolIndex: which photo of the category comes first */
 const RAW = [
-  ['Essential Cotton Tee',    'tshirt',     '180 GSM combed cotton',     20, 0, '', 'bk,wh,nv,gy,ol'],
-  ['Pique Polo Tee',          'tshirt',     '220 GSM matty pique',       20, 1, '', 'nv,wh,mr,bk'],
-  ['Acid Wash Crew Tee',      'tshirt',     '190 GSM garment dyed',      24, 2, '', 'ch,rd,ol,sk'],
-  ['Henley Full Sleeve Tee',  'tshirt',     '200 GSM slub cotton',       20, 3, '', 'bg,bk,nv'],
-  ['Striped Ringer Tee',      'tshirt',     '180 GSM bio-washed',        24, 4, '', 'wh,sk,mr'],
+  ['Essential Cotton Tee',    'tshirt',     '180 GSM combed cotton',     0, 'bk,wh,nv,gy,ol'],
+  ['Pique Polo Tee',          'tshirt',     '220 GSM matty pique',       1, 'nv,wh,mr,bk'],
+  ['Acid Wash Crew Tee',      'tshirt',     '190 GSM garment dyed',      2, 'ch,rd,ol,sk'],
+  ['Henley Full Sleeve Tee',  'tshirt',     '200 GSM slub cotton',       3, 'bg,bk,nv'],
+  ['Striped Ringer Tee',      'tshirt',     '180 GSM bio-washed',        4, 'wh,sk,mr'],
 
-  ['Oversized Baggy Tee',     'baggy',      '240 GSM drop shoulder',     20, 0, '', 'bk,iv,ol,pl,gy'],
-  ['Street Graphic Baggy',    'baggy',      '240 GSM puff print',        20, 1, '', 'bk,wh,ch'],
-  ['Boxy Fit Heavy Tee',      'baggy',      '260 GSM loop knit',         24, 2, '', 'sn,bk,mt'],
-  ['Acid Wash Baggy Tee',     'baggy',      '250 GSM garment dyed',      24, 3, '', 'ch,pl,rd'],
+  ['Oversized Baggy Tee',     'baggy',      '240 GSM drop shoulder',     0, 'bk,iv,ol,pl,gy'],
+  ['Street Graphic Baggy',    'baggy',      '240 GSM puff print',        1, 'bk,wh,ch'],
+  ['Boxy Fit Heavy Tee',      'baggy',      '260 GSM loop knit',         2, 'sn,bk,mt'],
+  ['Acid Wash Baggy Tee',     'baggy',      '250 GSM garment dyed',      3, 'ch,pl,rd'],
 
-  ['Oxford Casual Shirt',     'shirt',      'Yarn dyed cotton oxford',   20, 0, '', 'sk,wh,nv,bg'],
-  ['Linen Blend Shirt',       'shirt',      '55% linen 45% cotton',      20, 1, '', 'iv,sn,ol,sk'],
-  ['Flannel Check Shirt',     'shirt',      'Brushed twill flannel',     24, 2, '', 'mr,ol,ch'],
-  ['Corduroy Overshirt',      'shirt',      '8-wale cotton corduroy',    20, 3, '', 'tn,ol,ch'],
-  ['Half Sleeve Cuban Shirt', 'shirt',      'Rayon viscose blend',       24, 4, '', 'iv,sk,mt'],
+  ['Oxford Casual Shirt',     'shirt',      'Yarn dyed cotton oxford',   0, 'sk,wh,nv,bg'],
+  ['Linen Blend Shirt',       'shirt',      '55% linen 45% cotton',      1, 'iv,sn,ol,sk'],
+  ['Flannel Check Shirt',     'shirt',      'Brushed twill flannel',     2, 'mr,ol,ch'],
+  ['Corduroy Overshirt',      'shirt',      '8-wale cotton corduroy',    3, 'tn,ol,ch'],
+  ['Half Sleeve Cuban Shirt', 'shirt',      'Rayon viscose blend',       4, 'iv,sk,mt'],
 
-  ['Fleece Pullover Hoodie',  'hoodie',     '330 GSM brushed fleece',    20, 0, '', 'bk,gy,nv,ol,mr'],
-  ['Zipper Hoodie',           'hoodie',     '340 GSM with YKK zip',      20, 1, '', 'ch,nv,bk'],
-  ['Oversized Hoodie',        'hoodie',     '380 GSM heavy loopback',    24, 2, '', 'sn,bk,pl,mt'],
-  ['Sherpa Lined Hoodie',     'hoodie',     '400 GSM with sherpa inner', 24, 3, '', 'bg,ch,ol'],
+  ['Fleece Pullover Hoodie',  'hoodie',     '330 GSM brushed fleece',    0, 'bk,gy,nv,ol,mr'],
+  ['Zipper Hoodie',           'hoodie',     '340 GSM with YKK zip',      1, 'ch,nv,bk'],
+  ['Oversized Hoodie',        'hoodie',     '380 GSM heavy loopback',    2, 'sn,bk,pl,mt'],
+  ['Sherpa Lined Hoodie',     'hoodie',     '400 GSM with sherpa inner', 3, 'bg,ch,ol'],
 
-  ['Crew Neck Sweatshirt',    'sweatshirt', '320 GSM fleece',            20, 0, '', 'gy,bk,nv,mr'],
-  ['Colour Block Sweatshirt', 'sweatshirt', '340 GSM cut & sew',         24, 1, '', 'nv,rd,ol'],
-  ['Embroidered Sweatshirt',  'sweatshirt', '330 GSM chest embroidery',  24, 2, '', 'bk,bg,pl'],
-  ['Half Zip Sweatshirt',     'sweatshirt', '350 GSM with stand collar', 20, 3, '', 'sn,ch,mt'],
+  ['Crew Neck Sweatshirt',    'sweatshirt', '320 GSM fleece',            0, 'gy,bk,nv,mr'],
+  ['Colour Block Sweatshirt', 'sweatshirt', '340 GSM cut & sew',         1, 'nv,rd,ol'],
+  ['Embroidered Sweatshirt',  'sweatshirt', '330 GSM chest embroidery',  2, 'bk,bg,pl'],
+  ['Half Zip Sweatshirt',     'sweatshirt', '350 GSM with stand collar', 3, 'sn,ch,mt'],
 
-  ['Varsity Bomber Jacket',   'jacket',     'Fleece body, PU sleeves',   20, 0, '', 'bk,iv,tn,ol,pl'],
-  ['Puffer Jacket',           'jacket',     'Quilted poly fill',         20, 1, '', 'bk,nv,ol'],
-  ['Denim Trucker Jacket',    'jacket',     '12 oz washed denim',        20, 2, '', 'sk,ch,iv'],
-  ['Windcheater Jacket',      'jacket',     'Nylon with mesh lining',    24, 3, '', 'bk,rd,nv'],
+  ['Varsity Bomber Jacket',   'jacket',     'Fleece body, PU sleeves',   0, 'bk,iv,tn,ol,pl'],
+  ['Puffer Jacket',           'jacket',     'Quilted poly fill',         1, 'bk,nv,ol'],
+  ['Denim Trucker Jacket',    'jacket',     '12 oz washed denim',        2, 'sk,ch,iv'],
+  ['Windcheater Jacket',      'jacket',     'Nylon with mesh lining',    3, 'bk,rd,nv'],
 
-  ['Cotton Jogger Lower',     'lower',      '240 GSM with rib cuff',     20, 0, '', 'bk,gy,nv,ol'],
-  ['Fleece Track Lower',      'lower',      '300 GSM brushed inner',     20, 1, '', 'ch,bk,mr'],
-  ['Slim Fit NS Lower',       'lower',      '4-way stretch lycra',       24, 2, '', 'bk,nv,gy'],
-  ['Wide Leg Sweat Pant',     'lower',      '320 GSM loopback',          24, 3, '', 'sn,bk,mt'],
+  ['Cotton Jogger Lower',     'lower',      '240 GSM with rib cuff',     0, 'bk,gy,nv,ol'],
+  ['Fleece Track Lower',      'lower',      '300 GSM brushed inner',     1, 'ch,bk,mr'],
+  ['Slim Fit NS Lower',       'lower',      '4-way stretch lycra',       2, 'bk,nv,gy'],
+  ['Wide Leg Sweat Pant',     'lower',      '320 GSM loopback',          3, 'sn,bk,mt'],
 
-  ['Six Pocket Cargo',        'cargo',      'Cotton twill, 8 oz',        20, 0, '', 'ol,bk,bg,ch'],
-  ['Relaxed Cargo Pant',      'cargo',      'Ripstop cotton blend',      20, 1, '', 'bk,sn,ol'],
-  ['Cargo Jogger',            'cargo',      'Twill with elastic hem',    24, 2, '', 'ch,ol,bk'],
-  ['Parachute Cargo Pant',    'cargo',      'Lightweight nylon twill',   24, 3, '', 'bg,bk,mt'],
+  ['Six Pocket Cargo',        'cargo',      'Cotton twill, 8 oz',        0, 'ol,bk,bg,ch'],
+  ['Relaxed Cargo Pant',      'cargo',      'Ripstop cotton blend',      1, 'bk,sn,ol'],
+  ['Cargo Jogger',            'cargo',      'Twill with elastic hem',    2, 'ch,ol,bk'],
+  ['Parachute Cargo Pant',    'cargo',      'Lightweight nylon twill',   3, 'bg,bk,mt'],
 
-  ['Cotton Lounge Shorts',    'short',      '220 GSM single jersey',     20, 0, '', 'bk,gy,nv,ol'],
-  ['Cargo Shorts',            'short',      'Twill with side pockets',   20, 1, '', 'ol,bg,bk'],
-  ['Sports Dry-Fit Shorts',   'short',      'Poly micro mesh',           24, 2, '', 'bk,nv,rd'],
-  ['Denim Shorts',            'short',      '10 oz washed denim',        24, 3, '', 'sk,ch,iv']
+  ['Cotton Lounge Shorts',    'short',      '220 GSM single jersey',     0, 'bk,gy,nv,ol'],
+  ['Cargo Shorts',            'short',      'Twill with side pockets',   1, 'ol,bg,bk'],
+  ['Sports Dry-Fit Shorts',   'short',      'Poly micro mesh',           2, 'bk,nv,rd'],
+  ['Denim Shorts',            'short',      '10 oz washed denim',        3, 'sk,ch,iv']
 ];
 
 /* sizes ------------------------------------------------------------------ */
@@ -118,19 +119,12 @@ const TOP_SIZES    = ['S','M','L','XL','XXL'];
 const BOTTOM_SIZES = ['28','30','32','34','36'];
 const BOTTOM_CATS  = ['lower','cargo','short'];
 
-/* what is sold out ---------------------------------------------------------
-   Anything not listed here counts as available. Keyed by product slug:
-     'denim-shorts': 'all',
-     'zipper-hoodie': ['M','L'], */
-const SOLD_OUT = {
-};
-
 const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
 /* expand ----------------------------------------------------------------- */
 const perCat = {};
 const PRODUCTS = RAW.map((r, i) => {
-  const [n, c, f, moq, pi, tag, cols] = r;
+  const [n, c, f, pi, cols] = r;
   perCat[c] = (perCat[c] || 0) + 1;
   const pool = POOL[c];
   const slug = slugify(n);
@@ -143,12 +137,12 @@ const PRODUCTS = RAW.map((r, i) => {
     i,
     slug,
     code: 'SUC-' + c.slice(0,3).toUpperCase() + '-' + (1000 + i * 7),
-    n, c, f, moq, tag,
+    n, c, f,
     mix: perCat[c] * 1000 + i,                         // default order: one from each category in turn
     img: gallery[0],
     gallery,
     colors: cols.split(',').map(k => ({ key:k, name:PALETTE[k][0], hex:PALETTE[k][1], photo:own[k] || null })),
-    sizes: sizeNames.map(s => ({ s, stock: !(SOLD_OUT[slug] === 'all' || (SOLD_OUT[slug] || []).includes(s)) }))
+    sizes: sizeNames.map(s => ({ s }))
   };
 });
 

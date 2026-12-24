@@ -1,13 +1,10 @@
 /* ============================================================
    STATE
    ============================================================ */
-const F = { cats:new Set(), sizes:new Set(), colors:new Set(), tags:new Set(), inStock:false, saved:false };
+const F = { cats:new Set(), sizes:new Set(), colors:new Set(), saved:false };
 let sort='mix', view='grid', page=1, query='';
 const PER = 12;
-const TAGS = ['New','Bestseller','Hot'];
 const closedGroups = new Set();
-
-const anySoldOut = PRODUCTS.some(p => p.sizes.some(s => !s.stock));   // the stock filter shows only when it can do something
 
 /* ============================================================
    CATEGORY RAIL
@@ -70,12 +67,6 @@ function sidebarHTML(){
     `<button class="${F.colors.has(k)?'on':''}" aria-pressed="${F.colors.has(k)}" aria-label="${PALETTE[k][0]}" data-f="colors" data-v="${k}"
        style="background:${PALETTE[k][1]}" title="${PALETTE[k][0]}"></button>`).join('');
 
-  const tagRows = TAGS.filter(t => PRODUCTS.some(p => p.tag === t)).map(t=>{
-    const n = PRODUCTS.filter(p=>p.tag===t).length;
-    return `<label class="chk"><input type="checkbox" data-f="tags" value="${t}" ${F.tags.has(t)?'checked':''}>
-      ${t}<span class="c">${n}</span></label>`;
-  }).join('');
-
   return `
     <div class="f-top"><b>Filters</b><button onclick="clearAll()">Clear all</button></div>
 
@@ -86,23 +77,14 @@ function sidebarHTML(){
       <div class="fbody"><div class="szgrid">${sizeBtns}</div></div></div>
 
     <div class="fgroup"><button class="fhead" type="button" onclick="toggleGroup(this)"><span>Colour</span>${FOLD}</button>
-      <div class="fbody"><div class="colgrid">${colBtns}</div></div></div>
-
-    ${tagRows && `<div class="fgroup"><button class="fhead" type="button" onclick="toggleGroup(this)"><span>Collection</span>${FOLD}</button>
-      <div class="fbody">${tagRows}</div></div>`}
-
-    ${anySoldOut ? `<div class="fgroup"><button class="fhead" type="button" onclick="toggleGroup(this)"><span>Availability</span>${FOLD}</button>
-      <div class="fbody">
-        <label class="chk"><input type="checkbox" data-f="stock" ${F.inStock?'checked':''}>In stock only</label>
-      </div></div>` : ''}`;
+      <div class="fbody"><div class="colgrid">${colBtns}</div></div></div>`;
 }
 
 function bindFilters(root){
   root.querySelectorAll('input[type=checkbox]').forEach(el=>{
     el.onchange = () => {
       const f = el.dataset.f;
-      if(f === 'stock'){ F.inStock = el.checked; }
-      else { el.checked ? F[f].add(el.value) : F[f].delete(el.value); }
+      el.checked ? F[f].add(el.value) : F[f].delete(el.value);
       page = 1; render();
     };
   });
@@ -130,7 +112,7 @@ function drawSidebar(){
   /* redrawing replaces the control just used, so put the keyboard back on it */
   const was = document.activeElement, home = was && was.closest('#sidebar, #fdBody');
   const key = home && was.dataset.f && `[data-f="${was.dataset.f}"]` +
-    (was.dataset.v ? `[data-v="${was.dataset.v}"]` : was.dataset.f === 'stock' ? '' : `[value="${was.value}"]`);
+    (was.dataset.v ? `[data-v="${was.dataset.v}"]` : `[value="${was.value}"]`);
   a.innerHTML = html; b.innerHTML = html;
   [a, b].forEach(root => root.querySelectorAll('.fgroup').forEach(g => {
     const closed = closedGroups.has(groupName(g.firstElementChild));
@@ -142,8 +124,8 @@ function drawSidebar(){
 }
 
 function clearAll(){
-  F.cats.clear(); F.sizes.clear(); F.colors.clear(); F.tags.clear();
-  F.inStock = false; F.saved = false; page = 1;
+  F.cats.clear(); F.sizes.clear(); F.colors.clear();
+  F.saved = false; page = 1;
   query = ''; document.getElementById('q').value = ''; openSearch(false);
   render();
 }
@@ -155,9 +137,7 @@ function filtered(){
   return (query ? findStyles(query) : [...PRODUCTS].sort((a, b) => a.mix - b.mix)).filter(p=>{
     if(F.saved       && !saved.has(p.slug)) return false;
     if(F.cats.size   && !F.cats.has(p.c)) return false;
-    if(F.tags.size   && !F.tags.has(p.tag)) return false;
-    if(F.inStock     && !inStock(p)) return false;
-    if(F.sizes.size  && !p.sizes.some(s => F.sizes.has(s.s) && s.stock)) return false;
+    if(F.sizes.size  && !p.sizes.some(s => F.sizes.has(s.s))) return false;
     if(F.colors.size && !p.colors.some(c => F.colors.has(c.key))) return false;
     return true;
   }).sort((a, b) => sort === 'az' ? a.n.localeCompare(b.n) : 0);
@@ -172,8 +152,6 @@ function drawPills(){
   F.cats.forEach(v   => out.push(['cats', v, CATNAME(v)]));
   F.sizes.forEach(v  => out.push(['sizes', v, 'Size ' + v]));
   F.colors.forEach(v => out.push(['colors', v, PALETTE[v][0]]));
-  F.tags.forEach(v   => out.push(['tags', v, v]));
-  if(F.inStock) out.push(['stock','','In stock only']);
 
   document.getElementById('pills').innerHTML = out.length
     ? out.map(([f,v,label]) =>
@@ -186,8 +164,7 @@ function drawPills(){
   badge.textContent = n; badge.style.display = n ? 'inline-block' : 'none';
 }
 function dropPill(f, v){
-  if(f === 'stock') F.inStock = false;
-  else if(f === 'saved') F.saved = false;
+  if(f === 'saved') F.saved = false;
   else F[f].delete(v);
   page = 1; render();
 }
@@ -238,7 +215,7 @@ function render(){
     ? `<div class="empty">${garmentSVG('tshirt', '#f6c9c3')}<b>Nothing saved yet</b>
          <p>Tap the heart on any style and it will wait for you here, on this device.</p>
          <button class="btn" onclick="clearAll()">See all styles</button></div>`
-    : `<div class="empty">${garmentSVG('short', '#d9c7ae')}<b>No style matches</b><p>Take away a filter, or ask us on WhatsApp if we can get it.</p>
+    : `<div class="empty">${garmentSVG('short', '#d9c7ae')}<b>No style matches</b><p>Take away a filter, or try another word.</p>
          <button class="btn" onclick="clearAll()">Clear all filters</button></div>`;
 
   const from = list.length ? (page-1)*PER + 1 : 0;
@@ -261,19 +238,17 @@ function render(){
 
 /* ============================================================
    REMEMBER THE VIEW
-   Filters, search, sort and page live in the address, so Back from a product
+   Filters, search, sort and page live in the address, so Back from a style
    returns to the same list and a filtered list can be shared as a link.
    ============================================================ */
 const LISTS = {
   cats:   v => CATS.some(c => c.id === v),
   sizes:  v => ALL_SIZES.includes(v),
-  colors: v => ALL_COLORS.includes(v),
-  tags:   v => PRODUCTS.some(p => p.tag === v)
+  colors: v => ALL_COLORS.includes(v)
 };
 function saveState(){
   const q = new URLSearchParams();
   Object.keys(LISTS).forEach(k => { if(F[k].size) q.set(k, [...F[k]].join(',')); });
-  if(F.inStock) q.set('stock', '1');
   if(F.saved) q.set('saved', '1');
   if(query) q.set('q', query);
   if(sort !== 'mix') q.set('sort', sort);
@@ -286,7 +261,6 @@ function loadState(){
   const q = new URLSearchParams(location.search);
   Object.entries(LISTS).forEach(([k, valid]) =>
     (q.get(k) || '').split(',').filter(v => v && valid(v)).forEach(v => F[k].add(v)));
-  F.inStock = q.get('stock') === '1';
   F.saved = q.get('saved') === '1';
   query = (q.get('q') || '').trim().toLowerCase();
   if(q.get('sort') === 'az') sort = 'az';
@@ -341,7 +315,7 @@ function closeFilters(){ setPanel('fdrawer', false); document.getElementById('sc
 
 document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeFilters(); } });
 
-/* deep link: shop.html#hoodie */
+/* deep link: browse.html#hoodie */
 const hash = location.hash.replace('#','');
 if(hash && CATS.some(c => c.id === hash)) F.cats.add(hash);
 

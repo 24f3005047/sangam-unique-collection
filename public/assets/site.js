@@ -1,8 +1,6 @@
 /* made by tools/build.py from src/, do not edit */
-const SITE_URL  = 'https://www.sangamuniquecollection.com';   // the address of the live website
-const WA_NUMBER = '919839134898';                             // WhatsApp and calls, with 91 in front
-const PHONE     = '+91 98391 34898';                          // the same number, as people read it
-const EMAIL     = 'manojomshivbtc@gmail.com';
+const SITE_URL = 'https://sangam-unique-collection.vercel.app';   // the address of the live website
+const MADE_BY  = '';                                              // your name: shown in the footer and signed on the About page
 const HINDI = document.documentElement.lang === 'hi';
 let HI = null;
 function tr(text){
@@ -65,11 +63,11 @@ if(c && !/[?&]lang=/.test(c.href)) c.href += (c.href.includes('?') ? '&' : '?') 
 }
 if(HINDI) addEventListener('DOMContentLoaded', () => {
 const s = document.createElement('script');
-s.src = 'assets/hi.js?v=25e250e3';
+s.src = 'assets/hi.js?v=53882cef';
 s.onerror = () => document.documentElement.classList.remove('wait');
 document.head.append(s);
 });
-const U = (id, w, jpg) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?${jpg ? 'fm=jpg' : 'auto=format'}&fit=crop&w=${w || 700}&q=65`;
+const U = (id, w, jpg) => id.includes('/') ? (w <= 600 ? id.replace(/(\.jpe?g)$/i, '-600$1') : id) : `https://images.unsplash.com/photo-${id}?${jpg ? 'fm=jpg' : 'auto=format'}&fit=crop&w=${w || 700}&q=65`;
 const POOL = {
 tshirt:    ['1521572163474-6864f9cf17ab','1618354691373-d851c5c3a990','1583743814966-8936f5b7be1a','1576566588028-4147f3842f27','1562157873-818bc0726f68'],
 baggy:     ['1529374255404-311a2a4f1fd9','1616006897093-5e4635c0de35','1622445275992-e7efb32d2257','1622470953794-aa9c70b0fb9d'],
@@ -97,7 +95,7 @@ const SEASONS = [
 {id:'winter', name:'Winter wear', cats:['hoodie','sweatshirt','jacket']},
 {id:'summer', name:'Summer wear', cats:['tshirt','baggy','shirt','short']}
 ];
-const seasonLink = s => 'shop.html?cats=' + s.cats.join(',');
+const seasonLink = s => 'browse.html?cats=' + s.cats.join(',');
 const seasonOf = cats => SEASONS.find(s => s.cats.length === cats.size && s.cats.every(c => cats.has(c)));
 const PALETTE = {
 bk:['Black','#0e0e10'], wh:['White','#ffffff'],  iv:['Ivory','#f4efe7'],
@@ -109,54 +107,52 @@ mt:['Mint','#a9c9b4'],  ch:['Charcoal','#3a3a3e'], sn:['Sand','#e2d3bd']
 const PHOTOS = {
 };
 const RAW = [
-['Essential Cotton Tee',    'tshirt',     '180 GSM combed cotton',     20, 0, '', 'bk,wh,nv,gy,ol'],
-['Pique Polo Tee',          'tshirt',     '220 GSM matty pique',       20, 1, '', 'nv,wh,mr,bk'],
-['Acid Wash Crew Tee',      'tshirt',     '190 GSM garment dyed',      24, 2, '', 'ch,rd,ol,sk'],
-['Henley Full Sleeve Tee',  'tshirt',     '200 GSM slub cotton',       20, 3, '', 'bg,bk,nv'],
-['Striped Ringer Tee',      'tshirt',     '180 GSM bio-washed',        24, 4, '', 'wh,sk,mr'],
-['Oversized Baggy Tee',     'baggy',      '240 GSM drop shoulder',     20, 0, '', 'bk,iv,ol,pl,gy'],
-['Street Graphic Baggy',    'baggy',      '240 GSM puff print',        20, 1, '', 'bk,wh,ch'],
-['Boxy Fit Heavy Tee',      'baggy',      '260 GSM loop knit',         24, 2, '', 'sn,bk,mt'],
-['Acid Wash Baggy Tee',     'baggy',      '250 GSM garment dyed',      24, 3, '', 'ch,pl,rd'],
-['Oxford Casual Shirt',     'shirt',      'Yarn dyed cotton oxford',   20, 0, '', 'sk,wh,nv,bg'],
-['Linen Blend Shirt',       'shirt',      '55% linen 45% cotton',      20, 1, '', 'iv,sn,ol,sk'],
-['Flannel Check Shirt',     'shirt',      'Brushed twill flannel',     24, 2, '', 'mr,ol,ch'],
-['Corduroy Overshirt',      'shirt',      '8-wale cotton corduroy',    20, 3, '', 'tn,ol,ch'],
-['Half Sleeve Cuban Shirt', 'shirt',      'Rayon viscose blend',       24, 4, '', 'iv,sk,mt'],
-['Fleece Pullover Hoodie',  'hoodie',     '330 GSM brushed fleece',    20, 0, '', 'bk,gy,nv,ol,mr'],
-['Zipper Hoodie',           'hoodie',     '340 GSM with YKK zip',      20, 1, '', 'ch,nv,bk'],
-['Oversized Hoodie',        'hoodie',     '380 GSM heavy loopback',    24, 2, '', 'sn,bk,pl,mt'],
-['Sherpa Lined Hoodie',     'hoodie',     '400 GSM with sherpa inner', 24, 3, '', 'bg,ch,ol'],
-['Crew Neck Sweatshirt',    'sweatshirt', '320 GSM fleece',            20, 0, '', 'gy,bk,nv,mr'],
-['Colour Block Sweatshirt', 'sweatshirt', '340 GSM cut & sew',         24, 1, '', 'nv,rd,ol'],
-['Embroidered Sweatshirt',  'sweatshirt', '330 GSM chest embroidery',  24, 2, '', 'bk,bg,pl'],
-['Half Zip Sweatshirt',     'sweatshirt', '350 GSM with stand collar', 20, 3, '', 'sn,ch,mt'],
-['Varsity Bomber Jacket',   'jacket',     'Fleece body, PU sleeves',   20, 0, '', 'bk,iv,tn,ol,pl'],
-['Puffer Jacket',           'jacket',     'Quilted poly fill',         20, 1, '', 'bk,nv,ol'],
-['Denim Trucker Jacket',    'jacket',     '12 oz washed denim',        20, 2, '', 'sk,ch,iv'],
-['Windcheater Jacket',      'jacket',     'Nylon with mesh lining',    24, 3, '', 'bk,rd,nv'],
-['Cotton Jogger Lower',     'lower',      '240 GSM with rib cuff',     20, 0, '', 'bk,gy,nv,ol'],
-['Fleece Track Lower',      'lower',      '300 GSM brushed inner',     20, 1, '', 'ch,bk,mr'],
-['Slim Fit NS Lower',       'lower',      '4-way stretch lycra',       24, 2, '', 'bk,nv,gy'],
-['Wide Leg Sweat Pant',     'lower',      '320 GSM loopback',          24, 3, '', 'sn,bk,mt'],
-['Six Pocket Cargo',        'cargo',      'Cotton twill, 8 oz',        20, 0, '', 'ol,bk,bg,ch'],
-['Relaxed Cargo Pant',      'cargo',      'Ripstop cotton blend',      20, 1, '', 'bk,sn,ol'],
-['Cargo Jogger',            'cargo',      'Twill with elastic hem',    24, 2, '', 'ch,ol,bk'],
-['Parachute Cargo Pant',    'cargo',      'Lightweight nylon twill',   24, 3, '', 'bg,bk,mt'],
-['Cotton Lounge Shorts',    'short',      '220 GSM single jersey',     20, 0, '', 'bk,gy,nv,ol'],
-['Cargo Shorts',            'short',      'Twill with side pockets',   20, 1, '', 'ol,bg,bk'],
-['Sports Dry-Fit Shorts',   'short',      'Poly micro mesh',           24, 2, '', 'bk,nv,rd'],
-['Denim Shorts',            'short',      '10 oz washed denim',        24, 3, '', 'sk,ch,iv']
+['Essential Cotton Tee',    'tshirt',     '180 GSM combed cotton',     0, 'bk,wh,nv,gy,ol'],
+['Pique Polo Tee',          'tshirt',     '220 GSM matty pique',       1, 'nv,wh,mr,bk'],
+['Acid Wash Crew Tee',      'tshirt',     '190 GSM garment dyed',      2, 'ch,rd,ol,sk'],
+['Henley Full Sleeve Tee',  'tshirt',     '200 GSM slub cotton',       3, 'bg,bk,nv'],
+['Striped Ringer Tee',      'tshirt',     '180 GSM bio-washed',        4, 'wh,sk,mr'],
+['Oversized Baggy Tee',     'baggy',      '240 GSM drop shoulder',     0, 'bk,iv,ol,pl,gy'],
+['Street Graphic Baggy',    'baggy',      '240 GSM puff print',        1, 'bk,wh,ch'],
+['Boxy Fit Heavy Tee',      'baggy',      '260 GSM loop knit',         2, 'sn,bk,mt'],
+['Acid Wash Baggy Tee',     'baggy',      '250 GSM garment dyed',      3, 'ch,pl,rd'],
+['Oxford Casual Shirt',     'shirt',      'Yarn dyed cotton oxford',   0, 'sk,wh,nv,bg'],
+['Linen Blend Shirt',       'shirt',      '55% linen 45% cotton',      1, 'iv,sn,ol,sk'],
+['Flannel Check Shirt',     'shirt',      'Brushed twill flannel',     2, 'mr,ol,ch'],
+['Corduroy Overshirt',      'shirt',      '8-wale cotton corduroy',    3, 'tn,ol,ch'],
+['Half Sleeve Cuban Shirt', 'shirt',      'Rayon viscose blend',       4, 'iv,sk,mt'],
+['Fleece Pullover Hoodie',  'hoodie',     '330 GSM brushed fleece',    0, 'bk,gy,nv,ol,mr'],
+['Zipper Hoodie',           'hoodie',     '340 GSM with YKK zip',      1, 'ch,nv,bk'],
+['Oversized Hoodie',        'hoodie',     '380 GSM heavy loopback',    2, 'sn,bk,pl,mt'],
+['Sherpa Lined Hoodie',     'hoodie',     '400 GSM with sherpa inner', 3, 'bg,ch,ol'],
+['Crew Neck Sweatshirt',    'sweatshirt', '320 GSM fleece',            0, 'gy,bk,nv,mr'],
+['Colour Block Sweatshirt', 'sweatshirt', '340 GSM cut & sew',         1, 'nv,rd,ol'],
+['Embroidered Sweatshirt',  'sweatshirt', '330 GSM chest embroidery',  2, 'bk,bg,pl'],
+['Half Zip Sweatshirt',     'sweatshirt', '350 GSM with stand collar', 3, 'sn,ch,mt'],
+['Varsity Bomber Jacket',   'jacket',     'Fleece body, PU sleeves',   0, 'bk,iv,tn,ol,pl'],
+['Puffer Jacket',           'jacket',     'Quilted poly fill',         1, 'bk,nv,ol'],
+['Denim Trucker Jacket',    'jacket',     '12 oz washed denim',        2, 'sk,ch,iv'],
+['Windcheater Jacket',      'jacket',     'Nylon with mesh lining',    3, 'bk,rd,nv'],
+['Cotton Jogger Lower',     'lower',      '240 GSM with rib cuff',     0, 'bk,gy,nv,ol'],
+['Fleece Track Lower',      'lower',      '300 GSM brushed inner',     1, 'ch,bk,mr'],
+['Slim Fit NS Lower',       'lower',      '4-way stretch lycra',       2, 'bk,nv,gy'],
+['Wide Leg Sweat Pant',     'lower',      '320 GSM loopback',          3, 'sn,bk,mt'],
+['Six Pocket Cargo',        'cargo',      'Cotton twill, 8 oz',        0, 'ol,bk,bg,ch'],
+['Relaxed Cargo Pant',      'cargo',      'Ripstop cotton blend',      1, 'bk,sn,ol'],
+['Cargo Jogger',            'cargo',      'Twill with elastic hem',    2, 'ch,ol,bk'],
+['Parachute Cargo Pant',    'cargo',      'Lightweight nylon twill',   3, 'bg,bk,mt'],
+['Cotton Lounge Shorts',    'short',      '220 GSM single jersey',     0, 'bk,gy,nv,ol'],
+['Cargo Shorts',            'short',      'Twill with side pockets',   1, 'ol,bg,bk'],
+['Sports Dry-Fit Shorts',   'short',      'Poly micro mesh',           2, 'bk,nv,rd'],
+['Denim Shorts',            'short',      '10 oz washed denim',        3, 'sk,ch,iv']
 ];
 const TOP_SIZES    = ['S','M','L','XL','XXL'];
 const BOTTOM_SIZES = ['28','30','32','34','36'];
 const BOTTOM_CATS  = ['lower','cargo','short'];
-const SOLD_OUT = {
-};
 const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const perCat = {};
 const PRODUCTS = RAW.map((r, i) => {
-const [n, c, f, moq, pi, tag, cols] = r;
+const [n, c, f, pi, cols] = r;
 perCat[c] = (perCat[c] || 0) + 1;
 const pool = POOL[c];
 const slug = slugify(n);
@@ -169,12 +165,12 @@ return {
 i,
 slug,
 code: 'SUC-' + c.slice(0,3).toUpperCase() + '-' + (1000 + i * 7),
-n, c, f, moq, tag,
+n, c, f,
 mix: perCat[c] * 1000 + i,                         // default order: one from each category in turn
 img: gallery[0],
 gallery,
 colors: cols.split(',').map(k => ({ key:k, name:PALETTE[k][0], hex:PALETTE[k][1], photo:own[k] || null })),
-sizes: sizeNames.map(s => ({ s, stock: !(SOLD_OUT[slug] === 'all' || (SOLD_OUT[slug] || []).includes(s)) }))
+sizes: sizeNames.map(s => ({ s }))
 };
 });
 const bySlug = s => PRODUCTS.find(p => p.slug === s);
@@ -307,10 +303,33 @@ const store = {
 get(key, empty){ try { return JSON.parse(localStorage.getItem(key)) ?? empty; } catch(e){ return empty; } },
 set(key, value){ try { localStorage.setItem(key, JSON.stringify(value)); } catch(e){} }
 };
-function waSend(msg){
-window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-buttonProgress();
+function showMessage(msg){
+const open = () => {
+const box = popup('msgBox', 'msg-box', 'Your message');
+box.innerHTML = `<div class="box-top"><div><h2>Your message</h2>
+<p>This is a personal project, so the message is only shown here. Nothing was sent.</p></div>
+<button type="button" class="x" aria-label="Close">${CLOSE}</button></div>
+<div class="bubble" data-notr>${esc(msg)}</div>
+<div class="btns"><button type="button" class="btn" id="msgCopy">Copy message</button>
+<a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${WA_ICON}Share in WhatsApp</a></div>
+<p class="hint">Sharing opens WhatsApp and lets you pick a chat of your own.</p>`;
+$('#msgCopy').onclick = () => {
+const byHand = () => {
+getSelection().selectAllChildren($('.bubble', box));
+let done = false; try { done = document.execCommand('copy'); } catch(e){}
+toast(done ? 'Message copied' : 'The text is selected, copy it from here');
+};
+if(navigator.clipboard) navigator.clipboard.writeText(msg).then(() => toast('Message copied'), byHand);
+else byHand();
+};
+document.body.append(box);                             // in front of any box that is already open
+if(!box.open) box.showModal();
+};
+buttonProgress() ? setTimeout(open, 650) : open();
 }
+document.addEventListener('click', e => {
+if(e.target.closest?.('.tell')) showMessage(`Have a look at this personal web project, a clothing catalogue you can play with:\n${siteUrl('index.html')}`);
+});
 function siteUrl(path){
 return /^https?:$/.test(location.protocol) ? new URL(path, location.href).href : SITE_URL + '/' + path;
 }
@@ -322,9 +341,10 @@ else byHand();
 }
 let toastTimer;
 const toastEl = $('#toast');
+const inFront = () => [...document.querySelectorAll('dialog[open]')].pop() || document.body;
 function toast(msg, action, run){
 const t = toastEl;
-($('dialog[open]') || document.body).append(t);          // stays visible above an open box
+inFront().append(t);
 t.textContent = msg;
 if(action){
 const b = document.createElement('button');
@@ -342,7 +362,7 @@ box = document.createElement('dialog');
 box.id = id; box.className = cls;
 box.setAttribute('aria-label', label);
 box.addEventListener('click', e => { if(e.target === box || e.target.closest('.x')) box.close(); });
-box.addEventListener('close', () => document.body.append(toastEl));
+box.addEventListener('close', () => inFront().append(toastEl));
 document.body.append(box);
 return box;
 }
@@ -358,12 +378,10 @@ if(!btn) return;
 const menu = document.createElement('nav');
 menu.className = 'menu';
 menu.setAttribute('aria-label', 'Menu');
-menu.innerHTML = [['index.html','Home'], ['shop.html','Shop'], ['wholesale.html','Wholesale'], ['catalogue.html','Catalogue'],
-['size-guide.html','Size guide'], ['about.html','About and contact'], ['shop.html?saved=1','Saved styles']]
+menu.innerHTML = [['index.html','Home'], ['browse.html','Browse'], ['project.html','The project'], ['catalogue.html','Catalogue'],
+['size-guide.html','Size guide'], ['about.html','About'], ['browse.html?saved=1','Saved styles']]
 .map(([href, name]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${name}</a>`).join('')
-+ `<hr><a href="tel:+${WA_NUMBER}">Call us</a>
-<a href="${esc($('.fab.map').href)}" target="_blank" rel="noopener">Directions to the shop</a>
-<button type="button" id="install" hidden>Add to your home screen</button>`;
++ `<hr hidden><button type="button" id="install" hidden>Add to your home screen</button>`;
 bar.append(menu);
 const isOpen = () => menu.classList.contains('open');
 const set = open => {
@@ -378,8 +396,8 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && isOpen()){ 
 addEventListener('beforeinstallprompt', e => {
 e.preventDefault();
 const b = $('#install');
-b.hidden = false;
-b.onclick = () => { e.prompt(); b.hidden = true; };
+b.hidden = $('hr', menu).hidden = false;
+b.onclick = () => { e.prompt(); b.hidden = $('hr', menu).hidden = true; };
 });
 })();
 if('serviceWorker' in navigator && location.protocol === 'https:')
@@ -399,13 +417,11 @@ document.head.appendChild(link);
 document.addEventListener('pointerover', warm, {passive:true});
 document.addEventListener('touchstart', warm, {passive:true});
 })();
-const inStock = p => p.sizes.some(s => s.stock);
+const sizeRange = p => `${p.sizes[0].s}–${p.sizes[p.sizes.length - 1].s}`;
 function cardHTML(p){
-const src = U(p.img, 600), out = !inStock(p);
+const src = U(p.img, 600);
 return `<article class="card" data-slug="${p.slug}">
 <div class="thumb">
-${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
-${out ? '<div class="oos">Out of stock</div>' : ''}
 <a href="${p.slug}.html" aria-label="${p.n}" tabindex="-1"></a>
 ${heartHTML(p.slug, p.n)}
 <img class="${photoClass(src)}" width="600" height="750" loading="lazy" decoding="async" alt="${p.n}" src="${src}" onerror="this.remove()">
@@ -414,14 +430,14 @@ ${heartHTML(p.slug, p.n)}
 <h3><a href="${p.slug}.html">${p.n}</a></h3>
 <p class="fabric">${p.f}</p>
 <div class="meta"><span class="dots" role="img" aria-label="${p.colors.map(c => c.name).join(', ')}">${p.colors.map(c => `<span style="background:${c.hex}"></span>`).join('')}</span>
-<span class="from">Bulk from ${p.moq}</span></div>
-<button class="btn ghost add" type="button" data-ask="${p.slug}">Ask the rate</button>
+<span class="from" data-notr>${sizeRange(p)}</span></div>
+<button class="btn ghost add" type="button" data-pick="${p.slug}">Choose sizes</button>
 </div>
 </article>`;
 }
 document.addEventListener('click', e => {
-const b = e.target.closest?.('[data-ask]');
-if(b) openEnquiry(b.dataset.ask);
+const b = e.target.closest?.('[data-pick]');
+if(b) openPicker(b.dataset.pick);
 });
 const faqHTML = list => list.map(([q, a]) => `<div class="item"><button type="button" aria-expanded="false"><span>${q}</span><i>+</i></button><div class="body"><div>${a}</div></div></div>`).join('');
 document.addEventListener('click', e => {
@@ -440,6 +456,7 @@ add(slug){ store.set('suc-seen', [slug, ...store.get('suc-seen', []).filter(s =>
 (function(){
 const slugIn = url => { try { const s = new URL(url).pathname.match(/([a-z0-9-]+)\.html$/)?.[1]; return s && bySlug(s) ? s : null; } catch(e){ return null; } };
 const mark = (e, url) => {
+e.viewTransition?.ready.catch(() => {});               // the browser may skip the animation, that is fine
 if(!e.viewTransition || $('#shots')) return;           // the product page marks its own photo
 const slug = slugIn(url);
 const img = slug && [...document.querySelectorAll(`.card[data-slug="${slug}"] .thumb img`)]
@@ -467,12 +484,6 @@ const digits = v.replace(/[\s\-()]/g, '').replace(/^(\+91|91(?=\d{10}$)|0(?=\d{1
 const ok = /^[6-9]\d{9}$/.test(digits) && !/^(\d)\1{9}$/.test(digits);
 return ok ? '' : 'Please enter a real 10-digit mobile number, starting with 6, 7, 8 or 9.';
 }
-if(kind === 'gstin'){
-return /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/i.test(v) ? '' : 'A GSTIN has 15 characters, like 09ABCDE1234F1Z5. Or leave it empty.';
-}
-if(kind === 'organization'){
-return (v.match(/\p{L}/gu) || []).length >= 2 ? '' : 'Please enter the shop name in words, or leave it empty.';
-}
 if(kind === 'email'){
 return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) ? '' : 'Please enter a full email address, or leave it empty.';
 }
@@ -483,9 +494,9 @@ return new Set(letters).size >= 3 ? '' : 'Please write your message in words.';
 return '';
 }
 (function(){
-const fields = document.querySelectorAll('form input[autocomplete="name"], form input[autocomplete="organization"], form input[autocomplete="tel"], form input[autocomplete="email"], form input[autocomplete="address-level2"], form textarea, #eGst');
+const fields = document.querySelectorAll('form input[autocomplete="name"], form input[autocomplete="tel"], form input[autocomplete="email"], form input[autocomplete="address-level2"], form textarea');
 fields.forEach(el => {
-const kind = el.id === 'eGst' ? 'gstin' : el.tagName === 'TEXTAREA' ? 'message' : el.getAttribute('autocomplete');
+const kind = el.tagName === 'TEXTAREA' ? 'message' : el.getAttribute('autocomplete');
 const check = () => el.setCustomValidity(tr(fieldProblem(kind, el.value)));
 el.addEventListener('input', check);
 el.addEventListener('change', check);
@@ -555,7 +566,7 @@ let pressed = null;
 document.addEventListener('click', e => { pressed = e.target.closest('button'); }, true);
 function buttonProgress(){
 const btn = pressed;
-if(!btn || !btn.matches('.eq-send, .hold, .progress') || btn.querySelector('.ring')) return;
+if(calm || !btn || !btn.matches('.eq-send, .hold') || btn.querySelector('.ring')) return false;
 btn.style.setProperty('--r', btn.offsetHeight / 2 + 'px');
 btn.style.setProperty('--pc', getComputedStyle(btn).color);
 btn.insertAdjacentHTML('beforeend', '<svg class="ring" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10"/><circle cx="13" cy="13" r="10"/></svg>');
@@ -565,9 +576,10 @@ setTimeout(() => {
 btn.querySelector('.ring')?.remove();
 btn.classList.remove('prog');
 setTimeout(() => btn.classList.remove('morph'), 450);
-}, 1500);
+}, 1100);
+return true;
 }
-function holdToSend(btn){
+function holdButton(btn){
 const form = btn.form, text = btn.querySelector('.hold-t'), idle = text.textContent;
 const HOLD = 800;
 let timer = 0, undo = 0, ready = false;
@@ -603,7 +615,7 @@ label('Keep holding…');
 timer = setTimeout(() => {
 ready = true;
 btn.classList.add('ready');
-label('Let go to send');
+label('Let go to see it');
 navigator.vibrate?.(15);
 }, HOLD);
 });
@@ -627,12 +639,12 @@ if(!form.checkValidity()){ refuse(); return; }
 if(!e.detail){                                        // came from the keyboard
 if(document.activeElement === btn){ send(); return; }
 btn.focus();                                        // Enter was pressed inside a field
-if(mouse) label('Press Enter again to send', 5000);
+if(mouse) label('Press Enter again to see it', 5000);
 return;
 }
 if(Date.now() - asked < 5000){ send(); return; }
 asked = Date.now();
-label('Hold, or tap again to send', 5000);
+label('Hold, or tap again to see it', 5000);
 });
 }
 function glide(root){
@@ -740,13 +752,13 @@ e.preventDefault(); e.stopPropagation();
 const on = saved.toggle(btn.dataset.heart);
 document.querySelectorAll(`[data-heart="${btn.dataset.heart}"]`).forEach(b => b.setAttribute('aria-pressed', on));
 btn.classList.remove('beat');
-if(on){ void btn.offsetWidth; btn.classList.add('beat'); toast('Saved', 'See saved styles', () => { location.href = 'shop.html?saved=1'; }); }
+if(on){ void btn.offsetWidth; btn.classList.add('beat'); toast('Saved', 'See saved styles', () => { location.href = 'browse.html?saved=1'; }); }
 }, true);
 addEventListener('DOMContentLoaded', () => {
 document.querySelectorAll('img[src]').forEach(i => {     // finished before this script was listening
 if(i.complete) i.naturalWidth ? photoIn(i) : i.classList.add('in');
 });
-document.querySelectorAll('.hold').forEach(holdToSend);
+document.querySelectorAll('.hold').forEach(holdButton);
 document.querySelectorAll('[data-glide]').forEach(glide);
 });
 const MAX_QTY = 9999;
@@ -759,9 +771,9 @@ const picksHTML = lines => lines.map(l => `<div><b>${l.colour.name}</b> <span da
 const photoLink = (product, lines) =>
 siteUrl(`p/${product.slug}${lines.length === 1 && lines[0].colour.photo ? '--' + lines[0].colour.key : ''}.html`);
 const linesText = lines => lines.map(l => `${l.colour.name}: ${l.sizes.map(([s, q]) => `size ${s} x ${q}`).join(', ')}`);
-function enquiryMessage(product, lines){
+function styleMessage(product, lines){
 return [
-'Hello Sangam Unique Collection, please send me the rate for:',
+'Hello! This is my pick from the Sangam Unique Collection project:',
 '',
 `${product.n} (${product.code})`,
 ...linesText(lines),
@@ -771,7 +783,7 @@ photoLink(product, lines)
 ].join('\n');
 }
 function splitSizes(product, total, mid){
-const sizes = product.sizes.map((s, i) => ({...s, w: mid ? [1, 2, 3, 2, 1][i] || 1 : 1})).filter(s => s.stock);
+const sizes = product.sizes.map((s, i) => ({...s, w: mid ? [1, 2, 3, 2, 1][i] || 1 : 1}));
 const all = sizes.reduce((n, s) => n + s.w, 0);
 const parts = sizes.map(s => ({s: s.s, exact: total * s.w / all}));
 parts.forEach(p => { p.q = Math.floor(p.exact); });
@@ -779,7 +791,7 @@ let left = total - parts.reduce((n, p) => n + p.q, 0);
 [...parts].sort((a, b) => (b.exact - b.q) - (a.exact - a.q)).forEach(p => { if(left-- > 0) p.q++; });
 return Object.fromEntries(parts.map(p => [p.s, p.q]));
 }
-function enquiryPicker(root, product, opts = {}){
+function sizePicker(root, product, opts = {}){
 const picks = structuredClone(opts.picks || {});
 let colour = product.colors.find(c => c.key === (opts.colour || Object.keys(picks)[0])) || product.colors[0];
 if(product.sizes.some(s => s.s === opts.size)) picks[colour.key] = {[opts.size]: 1};
@@ -790,7 +802,7 @@ root.innerHTML = `
 <div class="eq-label"><span>How many of each size</span>${opts.guide ? '<button type="button" class="link" data-guide>Size guide</button>' : ''}</div>
 <div class="eq-sizes">${product.sizes.map(s => `
 <div class="eq-size">
-<span><b data-notr>${s.s}</b>${s.stock ? '' : '<small>Out of stock, ask us</small>'}</span>
+<span><b data-notr>${s.s}</b></span>
 <button type="button" data-s="${s.s}" data-step="-1" aria-label="One less, size ${s.s}">−</button>
 <input type="number" min="0" max="${MAX_QTY}" inputmode="numeric" data-s="${s.s}" aria-label="Quantity, size ${s.s}" placeholder="0">
 <button type="button" data-s="${s.s}" data-step="1" aria-label="One more, size ${s.s}">+</button>
@@ -803,14 +815,13 @@ root.innerHTML = `
 <p class="eq-error" role="alert" hidden>Add a quantity for at least one size.</p>
 <div class="eq-go">${opts.edit
 ? '<button type="button" class="btn eq-add">Save changes</button>'
-: `<button type="button" class="eq-send">${WA_ICON}<span>Ask rate on WhatsApp</span></button>
+: `<button type="button" class="eq-send">${WA_ICON}<span>See it as a message</span></button>
 <button type="button" class="btn ghost eq-add">Add to my list</button>`}</div>
-<p class="eq-note">${opts.edit ? '' : 'Want several styles? Add each one to your list and send them together.'}</p>`;
+<p class="eq-note">${opts.edit ? '' : 'Want several styles? Add each one to your list and see them in one message.'}</p>`;
 function summary(){
 const list = linesOf(product, picks), total = countOf(list);
 $('.eq-summary', root).innerHTML = total
 ? picksHTML(list) + `<div class="eq-total">${pieces(total)} in all</div>`
-+ (total < product.moq ? `<small>Wholesale starts at ${product.moq} pieces. Smaller retail orders are welcome.</small>` : '')
 : '';
 if(total) $('.eq-error', root).hidden = true;
 }
@@ -854,11 +865,11 @@ if(!send && !add) return;
 const list = linesOf(product, picks);
 if(!list.length){ $('.eq-error', root).hidden = false; return; }
 if(send){
-waSend(enquiryMessage(product, list));
-enquiryList.remember([{slug: product.slug, picks}]);
+showMessage(styleMessage(product, list));
+myList.remember([{slug: product.slug, picks}]);
 return;
 }
-opts.edit ? enquiryList.replace(product.slug, picks) : enquiryList.add(product.slug, picks);
+opts.edit ? myList.replace(product.slug, picks) : myList.add(product.slug, picks);
 if(!opts.edit){
 Object.keys(picks).forEach(k => delete picks[k]);     // ready for the next one
 fill(); summary();
@@ -880,10 +891,10 @@ if(e.key === 'Enter' && e.target.closest('.eq-split input')) $('[data-split]', r
 show();
 summary();
 }
-function openEnquiry(slug, opts = {}){
+function openPicker(slug, opts = {}){
 const product = bySlug(slug);
 if(!product) return;
-const box = popup('eqBox', 'eq-box', 'Ask the rate');
+const box = popup('eqBox', 'eq-box', 'Choose sizes');
 box.innerHTML = `
 <div class="eq-inner">
 <div class="eq-head">
@@ -895,7 +906,7 @@ box.innerHTML = `
 <div class="eq-body"></div>
 </div>`;
 const picture = $('img', box);
-enquiryPicker($('.eq-body', box), product, {
+sizePicker($('.eq-body', box), product, {
 ...opts,
 onColour: c => { if(c.photo) picture.src = U(c.photo, 600); },
 done: () => { box.close(); opts.done?.(); }
@@ -905,11 +916,11 @@ box.showModal();
 if(from) box.style.transformOrigin =
 `${from.left + from.width / 2 - (innerWidth - box.offsetWidth) / 2}px ${from.top + from.height / 2 - (innerHeight - box.offsetHeight) / 2}px`;
 }
-const SLABS = [
-{min:20,  label:'20–49',   name:'Starter lot'},
-{min:50,  label:'50–149',  name:'Shop lot'},
-{min:150, label:'150–499', name:'Bulk lot'},
-{min:500, label:'500+',    name:'Large lot'}
+const PILES = [
+{min:20,  label:'20–49',   name:'Small pile'},
+{min:50,  label:'50–149',  name:'Medium pile'},
+{min:150, label:'150–499', name:'Big pile'},
+{min:500, label:'500+',    name:'Huge pile'}
 ];
 const listCode = items => items.map(({slug, picks}) =>
 [slug, ...linesOf(bySlug(slug), picks).map(l => [l.colour.key, ...l.sizes.map(([s, q]) => s + 'x' + q)].join('-'))].join('.')).join(',');
@@ -927,7 +938,7 @@ return p && i.picks && typeof i.picks === 'object' && linesOf(p, i.picks).length
 function listMessage(items, note){
 const total = items.reduce((n, i) => n + countOf(linesOf(bySlug(i.slug), i.picks)), 0);
 const build = links => [
-`Hello Sangam Unique Collection, please send me the rates for ${items.length === 1 ? 'this style' : `these ${items.length} styles`}:`,
+`Hello! ${items.length === 1 ? 'This is my pick' : `These are my ${items.length} picks`} from the Sangam Unique Collection project:`,
 ...items.flatMap((item, n) => {
 const p = bySlug(item.slug), lines = linesOf(p, item.picks);
 return ['', `${n + 1}. ${p.n} (${p.code})`, ...linesText(lines), pieces(countOf(lines)), ...(links ? [photoLink(p, lines)] : [])];
@@ -942,7 +953,7 @@ siteUrl('list.html?l=' + listCode(items))
 const full = build(true);
 return encodeURIComponent(full).length < 6000 ? full : build(false);   // a very long link would not open
 }
-const enquiryList = {
+const myList = {
 items: cleanList(store.get('suc-list', [])),
 get total(){ return this.items.reduce((n, i) => n + countOf(linesOf(bySlug(i.slug), i.picks)), 0); },
 save(){
@@ -976,35 +987,34 @@ const l = store.get('suc-last', null), items = cleanList(l?.items);
 return items.length ? {when: new Date(l.when), items} : null;
 }
 };
-function slabHTML(total){
-const at = SLABS.filter(s => total >= s.min).length, next = SLABS[at];
+function pileHTML(total){
+const at = PILES.filter(s => total >= s.min).length, next = PILES[at];
 const fill = i => {                                      // how full each of the four parts of the bar is
-const from = i ? SLABS[i].min : 0, to = SLABS[i + 1]?.min;
+const from = i ? PILES[i].min : 0, to = PILES[i + 1]?.min;
 return total < Math.max(from, 1) ? 0 : to ? Math.min(100, Math.round((total - from) / (to - from) * 100)) : 100;
 };
-return `<div class="slab"><div class="slab-bar" aria-hidden="true">${SLABS.map((s, i) => `<i style="--f:${fill(i)}%"></i>`).join('')}</div>
-${!at ? 'Wholesale starts at 20 pieces. Smaller retail orders are welcome.'
-: next ? `You are in the ${SLABS[at - 1].label} slab. ${next.min - total} more to reach ${next.label}.`
-: 'You are in the 500+ slab, our largest.'}</div>`;
+return `<div class="heap"><div class="heap-bar" aria-hidden="true">${PILES.map((s, i) => `<i style="--f:${fill(i)}%"></i>`).join('')}</div>
+${!at ? `${PILES[0].min - total} more for a small pile.`
+: next ? `${PILES[at - 1].name}. ${next.min - total} more for the next size.`
+: 'Huge pile. It does not get bigger than this.'}</div>`;
 }
 function openList(){
 const box = popup('listBox', 'drawer', 'My list');
 const view = $('.li-view', box) || box.appendChild(Object.assign(document.createElement('div'), {className: 'li-view'}));
-let sent = false;
 function draw(){
-const items = enquiryList.items, last = enquiryList.last();
+const items = myList.items, last = myList.last();
 const head = text => `<div class="li-head"><div><h2>My list</h2><p>${text}</p></div>
 <button type="button" class="x" aria-label="Close">${CLOSE}</button></div>`;
 const day = last && last.when.toLocaleDateString('en-IN', {day:'numeric', month:'long'});
-const again = last ? `<div class="li-last"><b>Your last enquiry</b>
-<p>${styles(last.items.length)}, sent on ${day}</p><button type="button" class="small" data-again>Put it back on my list</button></div>` : '';
+const again = last ? `<div class="li-last"><b>Your last list</b>
+<p>${styles(last.items.length)}, from ${day}</p><button type="button" class="small" data-again>Put it back on my list</button></div>` : '';
 if(!items.length){
-view.innerHTML = head('Collect styles here and ask for all the rates at once.') + `<div class="li-body"><div class="li-none">
+view.innerHTML = head('Collect styles here and see them in one message.') + `<div class="li-body"><div class="li-none">
 ${garmentSVG('hoodie', '#e2d3bd')}<p>Nothing here yet. Open a style, choose sizes and press “Add to my list”.</p>
-<a class="btn" href="shop.html">Choose styles</a>${again}</div></div>`;
+<a class="btn" href="browse.html">Choose styles</a>${again}</div></div>`;
 return;
 }
-view.innerHTML = head(`${styles(items.length)}, ${pieces(enquiryList.total)}`) + `
+view.innerHTML = head(`${styles(items.length)}, ${pieces(myList.total)}`) + `
 <div class="li-body">${items.map(item => {
 const p = bySlug(item.slug), lines = linesOf(p, item.picks);
 const own = lines.find(l => l.colour.photo);
@@ -1012,50 +1022,45 @@ return `<div class="li" data-slug="${p.slug}"><img src="${U(own ? own.colour.pho
 <h3><a href="${p.slug}.html">${p.n}</a></h3><div class="li-picks">${picksHTML(lines)}</div>
 <div class="li-act"><b>${pieces(countOf(lines))}</b><button type="button" data-edit>Change</button><button type="button" data-drop>Remove</button></div></div>`;
 }).join('')}</div>
-<div class="li-foot">${sent ? `
-<div class="ok show" style="margin:0 0 12px">WhatsApp opened with your list. Press send there.</div>
-<div class="btns"><button type="button" class="btn" data-clear>Start a new list</button><button type="button" class="btn ghost" data-back>Keep this list</button></div>` : `
-${slabHTML(enquiryList.total)}
+<div class="li-foot">
+${pileHTML(myList.total)}
 <input class="inp" id="listNote" maxlength="120" autocomplete="off" placeholder="Your name and city (optional)" aria-label="Your name and city (optional)">
-<button type="button" class="eq-send">${WA_ICON}<span>Ask all rates on WhatsApp</span></button>
-<div class="li-more"><a href="list.html">Open as an order sheet</a><button type="button" data-clear>Clear list</button></div>`}</div>`;
+<button type="button" class="eq-send">${WA_ICON}<span>See it as a message</span></button>
+<div class="li-more"><a href="list.html">Open on one page</a><button type="button" data-clear>Clear list</button></div></div>`;
 }
 box.onclick = e => {
-if(e.target.closest('[data-again]')){ enquiryList.set(enquiryList.last().items); draw(); return; }
-if(e.target.closest('[data-back]')){ sent = false; draw(); return; }
+if(e.target.closest('[data-again]')){ myList.set(myList.last().items); draw(); return; }
 if(e.target.closest('[data-clear]')){
-const was = enquiryList.items;
-enquiryList.set([]); sent = false; draw();
-toast('List cleared', 'Undo', () => { enquiryList.set(was); draw(); });
+const was = myList.items;
+myList.set([]); draw();
+toast('List cleared', 'Undo', () => { myList.set(was); draw(); });
 return;
 }
 if(e.target.closest('.eq-send')){
 const note = $('#listNote').value.trim();
-waSend(listMessage(enquiryList.items, note));
-enquiryList.remember(enquiryList.items);
-sent = true;
-setTimeout(draw, 1900);
+showMessage(listMessage(myList.items, note));
+myList.remember(myList.items);
 return;
 }
 const row = e.target.closest('.li'), slug = row?.dataset.slug;
-const item = enquiryList.items.find(i => i.slug === slug);
+const item = myList.items.find(i => i.slug === slug);
 if(!item) return;
-if(e.target.closest('[data-edit]')) openEnquiry(slug, {edit: true, picks: item.picks, done: draw});
+if(e.target.closest('[data-edit]')) openPicker(slug, {edit: true, picks: item.picks, done: draw});
 if(e.target.closest('[data-drop]')){
-const was = enquiryList.items;
+const was = myList.items;
 row.classList.add('gone');
-enquiryList.set(was.filter(i => i !== item));
+myList.set(was.filter(i => i !== item));
 setTimeout(draw, calm ? 0 : 240);                   // after the row has faded out
-toast(`${bySlug(slug).n} removed`, 'Undo', () => { enquiryList.set(was); draw(); });
+toast(`${bySlug(slug).n} removed`, 'Undo', () => { myList.set(was); draw(); });
 }
 };
 draw();
 if(!box.open) box.showModal();
 }
 document.addEventListener('click', e => { if(e.target.closest?.('.listbtn')) openList(); });
-enquiryList.save();
+myList.save();
 addEventListener('storage', e => {                         // changed in another tab
-if(e.key === 'suc-list'){ enquiryList.items = cleanList(store.get('suc-list', [])); enquiryList.save(); }
+if(e.key === 'suc-list'){ myList.items = cleanList(store.get('suc-list', [])); myList.save(); }
 });
 const COLOUR_WORDS = {
 Black:'kala kali काला काली', White:'safed सफेद', Ivory:'off white cream', 'Grey Melange':'gray स्लेटी', Navy:'blue neela neeli नेवी नीला नीली', Olive:'green hara hari हरा हरी',
@@ -1104,21 +1109,18 @@ function draw(){
 const q = input.value.trim();
 if(!q){
 const seen = recent.list().slice(0, 4);
-body.innerHTML = `<h3>Go to a category</h3><div class="chips">${SEASONS.map(s => `<a href="${seasonLink(s)}">${catIcon(s.id)}${s.name}</a>`).join('')}${CATS.map(c => `<a href="shop.html?cats=${c.id}">${catIcon(c.id)}${c.name}</a>`).join('')}</div>
+body.innerHTML = `<h3>Go to a category</h3><div class="chips">${SEASONS.map(s => `<a href="${seasonLink(s)}">${catIcon(s.id)}${s.name}</a>`).join('')}${CATS.map(c => `<a href="browse.html?cats=${c.id}">${catIcon(c.id)}${c.name}</a>`).join('')}</div>
 ${seen.length ? `<h3>You looked at</h3><div class="hits">${seen.map(hit).join('')}</div>` : ''}`;
 return;
 }
 const found = findStyles(q);
 body.innerHTML = found.length
 ? `<h3>${styles(found.length)}</h3><div class="hits">${found.slice(0, 8).map(hit).join('')}</div>
-${found.length > 8 ? `<p style="margin-top:14px"><a class="link" href="shop.html?q=${encodeURIComponent(q)}">See all ${found.length}</a></p>` : ''}`
-: `<div class="empty" style="padding:26px 0"><b>Not on the website</b><p>We may still have it. Ask us on WhatsApp.</p>
-<button type="button" class="btn wa" data-askfor>${WA_ICON}Ask for it</button></div>`;
+${found.length > 8 ? `<p style="margin-top:14px"><a class="link" href="browse.html?q=${encodeURIComponent(q)}">See all ${found.length}</a></p>` : ''}`
+: `<div class="empty" style="padding:26px 0"><b>Nothing found</b><p>Try a colour, a fabric or a category instead.</p>
+<a class="btn" href="browse.html">See all styles</a></div>`;
 }
 box.oninput = draw;
-body.onclick = e => {
-if(e.target.closest('[data-askfor]')) waSend(`Hello Sangam Unique Collection, do you have this: ${input.value.trim()}?`);
-};
 box.onkeydown = e => {
 const all = [...body.querySelectorAll('.hit')], at = all.indexOf(document.activeElement);
 if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){

@@ -1,16 +1,16 @@
-/* A list with photos and a colour by size table. Opened from a link in a WhatsApp
-   message (?l=...) it shows what that customer chose; otherwise it shows the
-   list on this device. */
+/* A list with photos and a colour by size table. Opened from the link in a
+   message (?l=...) it shows what that person chose; otherwise it shows the list
+   on this device. */
 const CODE = new URLSearchParams(location.search).get('l');
 const theirs = CODE ? listFromCode(CODE) : null;
 
 function draw(){
-  const items = theirs || enquiryList.items, total = items.reduce((n, i) => n + countOf(linesOf(bySlug(i.slug), i.picks)), 0);
-  $('#sub').textContent = !items.length ? '' : theirs ? 'The styles, colours and sizes in this enquiry.' : 'Everything on your list, with sizes side by side. Print it or save it as a PDF.';
+  const items = theirs || myList.items, total = items.reduce((n, i) => n + countOf(linesOf(bySlug(i.slug), i.picks)), 0);
+  $('#sub').textContent = !items.length ? '' : theirs ? 'The styles, colours and sizes on this list.' : 'Everything on your list, with sizes side by side. Print it or save it as a PDF.';
   if(!items.length){
     $('#acts').innerHTML = '';
     $('#sheet').innerHTML = `<div class="empty">${garmentSVG('lower', '#1e2a4a')}<b>${theirs ? 'This list is empty' : 'Nothing on your list yet'}</b>
-      <p>${theirs ? 'The link may have been cut short, or these styles are no longer sold.' : 'Open a style, choose sizes and press “Add to my list”.'}</p><a class="btn" href="shop.html">Choose styles</a></div>`;
+      <p>${theirs ? 'The link may have been cut short, or these styles are not here any more.' : 'Open a style, choose sizes and press “Add to my list”.'}</p><a class="btn" href="browse.html">Choose styles</a></div>`;
     return;
   }
   $('#acts').innerHTML = `<button type="button" class="btn ghost" onclick="print()">Print or save as PDF</button>`
@@ -26,12 +26,12 @@ function draw(){
         <tbody>${lines.map(l => `<tr><td><span class="sw" style="background:${l.colour.hex}"></span><span>${l.colour.name}</span></td>${row(l)}<td>${countOf([l])}</td></tr>`).join('')}</tbody>
         ${lines.length > 1 ? `<tfoot><tr><td>Total</td>${p.sizes.map(s => cell(sum(s.s))).join('')}<td>${countOf(lines)}</td></tr></tfoot>` : ''}</table></div></article>`;
   }).join('') + `<div class="sum"><div class="big">${styles(items.length)}, ${pieces(total)}</div>
-    ${theirs ? '' : `<button type="button" class="btn wa noprint" data-send>${WA_ICON}Ask all rates on WhatsApp</button>`}</div>`;
+    ${theirs ? '' : `<button type="button" class="btn wa noprint" data-send>${WA_ICON}See it as a message</button>`}</div>`;
 }
 $('#main').onclick = e => {
-  if(e.target.closest('[data-take]')){ theirs.forEach(i => enquiryList.add(i.slug, i.picks)); openList(); }
-  if(e.target.closest('[data-link]')) shareLink(siteUrl('list.html?l=' + listCode(enquiryList.items)), 'My list');
-  if(e.target.closest('[data-send]')){ waSend(listMessage(enquiryList.items)); enquiryList.remember(enquiryList.items); }
+  if(e.target.closest('[data-take]')){ theirs.forEach(i => myList.add(i.slug, i.picks)); openList(); }
+  if(e.target.closest('[data-link]')) shareLink(siteUrl('list.html?l=' + listCode(myList.items)), 'My list');
+  if(e.target.closest('[data-send]')){ showMessage(listMessage(myList.items)); myList.remember(myList.items); }
 };
 document.addEventListener('listchange', () => { if(!theirs) draw(); });
 draw();

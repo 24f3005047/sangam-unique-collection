@@ -2,9 +2,10 @@
 
     python tools/check.py
 
-Finds broken links, missing files, repeated ids, a public/ that is out of date,
-photos that will not show, and the sample photos still in use. Exits with 1 if
-something is broken. Notes are only reminders.
+Finds broken links, missing files, repeated ids, a public/ that is out of date
+and photos that will not show. It also keeps the project what it is, a personal
+one: no phone number, no chat with a shop and no prices on any page. Exits with 1
+if something is broken. Notes are only reminders.
 """
 import json, re, sys
 
@@ -12,11 +13,22 @@ sys.dont_write_bytecode = True
 import build
 
 PHOTO_NOTE_KB = 350          # a photo bigger than this makes pages slow on a phone
+NOT_A_SHOP = {               # what a personal, non-commercial project does not have
+    r'href="tel:': 'a phone link',
+    r'wa\.me/\d': 'a chat with a fixed number (share links use wa.me/?text=)',
+    r'href="mailto:': 'an email link',
+    r'(?:₹|\bRs\.?)\s?\d': 'a price',
+    r'"@type":\s*"(?:\w*Store|LocalBusiness|Offer|Product)"': 'business or product data for search engines',
+}
 
 
 def find_problems(out, data, site):
     problems, notes = [], []
-    text = {p: t.decode('utf8') for p, t in out.items() if p.endswith(('.html', '.css', '.webmanifest'))}
+    text = {p: t.decode('utf8') for p, t in out.items() if p.endswith(('.html', '.css', '.js', '.webmanifest'))}
+    for page, source in text.items():
+        for pattern, what in NOT_A_SHOP.items():
+            if re.search(pattern, source):
+                problems.append(f'{page}: has {what}. This is a personal project, see README.md')
     pages = {p: t for p, t in text.items() if p.endswith('.html') and '/' not in p}
 
     for page, source in pages.items():
@@ -31,7 +43,7 @@ def find_problems(out, data, site):
             path = path.split('?')[0].lstrip('/') or (page if href[0] in '#?' else 'index.html')
             if path not in out:
                 problems.append(f'{page}: link to missing file {href}')
-            elif anchor and path in pages and path != 'shop.html' and f'id="{anchor}"' not in pages[path]:
+            elif anchor and path in pages and path != 'browse.html' and f'id="{anchor}"' not in pages[path]:
                 problems.append(f'{page}: link to missing section {href}')
         for image in re.findall(r'<meta property="og:image" content="' + re.escape(site) + r'/([^"]+)"', source):
             if image not in out:
@@ -48,10 +60,10 @@ def find_problems(out, data, site):
 
     slugs = [build.slug(r[0]) for r in data['rows']]
     for slug in sorted({s for s in slugs if slugs.count(s) > 1}):
-        problems.append(f'two products share the name {slug}')
-    for slug in [*data['photos'], *data['sold_out']]:
+        problems.append(f'two styles share the name {slug}')
+    for slug in data['photos']:
         if slug not in slugs:
-            problems.append(f'PHOTOS or SOLD_OUT names an unknown product: {slug}')
+            problems.append(f'PHOTOS names an unknown style: {slug}')
     for slug, colours in data['photos'].items():
         for photo in colours.values():
             if '/' in photo and photo not in out:
@@ -85,10 +97,10 @@ def find_problems(out, data, site):
 
 def main(out=None):
     data = build.catalogue()
-    site = build.business()['SITE_URL'].rstrip('/')
+    site = build.details()['SITE_URL'].rstrip('/')
     problems, notes = find_problems(out or build.outputs(), data, site)
     count = len(data['rows'])
-    print(f"{count} products, {count - len(data['photos'])} still using stock photos")
+    print(f"{count} sample styles, {len(data['photos'])} with your own photos")
     print('\n'.join([*(f'NOTE     {n}' for n in notes), *(f'PROBLEM  {p}' for p in problems)]) or 'No problems found')
     return bool(problems)
 

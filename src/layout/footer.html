@@ -2,41 +2,36 @@
     <div class="f-grid">
       <div>
         <div class="logo" data-notr>Sangam<small>Unique Collection</small></div>
-        <p class="about">Clothing for you and for your shop, supplied from Nishatganj, Lucknow since 2021.</p>
+        <p class="about">A personal web project about a clothing shop in Nishatganj, Lucknow. It is not the shop's website, and nothing here is for sale.</p>
       </div>
-      <div><h2>Shop</h2><ul>
-        <li><a href="shop.html">All styles</a></li><li><a href="shop.html?saved=1">Saved styles</a></li>
+      <div><h2>Browse</h2><ul>
+        <li><a href="browse.html">All styles</a></li><li><a href="browse.html?saved=1">Saved styles</a></li>
         <li><button type="button" class="listfoot listbtn">My list<span class="count-dot" hidden></span></button></li>
-        <li><a href="catalogue.html">Catalogue</a></li><li><a href="size-guide.html">Size guide</a></li></ul></div>
-      <div><h2>Sangam</h2><ul>
-        <li><a href="wholesale.html">Wholesale</a></li><li><a href="about.html">About us</a></li>
-        <li><a href="about.html#contact">Contact and visit</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
-      <div><h2>Talk to us</h2><ul data-notr>
-        <li><a href="tel:+{{WA_NUMBER}}">{{PHONE}}</a></li>
-        <li><a href="https://wa.me/{{WA_NUMBER}}?text=Hello%20Sangam%20Unique%20Collection%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20range." target="_blank" rel="noopener">WhatsApp</a></li>
-        <li><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li></ul></div>
+        <li><a href="catalogue.html">Catalogue</a></li></ul></div>
+      <div><h2>Try it</h2><ul>
+        <li><a href="size-guide.html#finder">Find my size</a></li><li><a href="project.html">Watch the pile grow</a></li>
+        <li><a href="size-guide.html">Size guide</a></li><li><a href="poster.html">QR poster</a></li></ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="project.html">How it works</a></li><li><a href="about.html">About</a></li>
+        <li><a href="about.html#hello">Say hello</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
     </div>
     <div class="f-bot">
-      <span>© 2026 Sangam Unique Collection</span>
-      <span>Photos are for illustration. Ask us for photos of the actual pieces on WhatsApp.</span>
+      <span>{{CREDIT}}</span>
+      <span>The styles are samples. Photos from Unsplash.</span>
     </div>
   </footer>
 </div>
 
-<div class="fabs" role="group" aria-label="Contact us">
-  <a class="fab map" href="https://www.google.com/maps/search/?api=1&amp;query=Sangam+Unique+Collection%2C+Nishatganj%2C+Lucknow%2C+Uttar+Pradesh" target="_blank" rel="noopener" aria-label="Directions to the shop">
-    <span class="fab-tip">Directions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10.5" r="2.6"/></svg></a>
-  <a class="fab call" href="tel:+{{WA_NUMBER}}" aria-label="Call us">
-    <span class="fab-tip">Call us</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 006.5 6.5l1.4-2 4 1.5v3a2 2 0 01-2.2 2A17 17 0 014.6 5.2 2 2 0 016.6 3z"/></svg></a>
-  <a class="fab wa" href="https://wa.me/{{WA_NUMBER}}?text=Hello%20Sangam%20Unique%20Collection%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20range." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
-    <span class="fab-tip">WhatsApp</span><svg viewBox="0 0 32 32" aria-hidden="true" class="solid"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1016 3zm0 2.4A10.6 10.6 0 1110.5 25l-.5-.3-3.9 1 1-3.8-.3-.5A10.6 10.6 0 0116 5.4zm-4.6 5c-.2 0-.6.1-.9.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3.1 5 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3l-.6-.4-1.9-.9c-.3-.1-.5-.2-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8.6 8.6 0 01-2.5-1.6 9.6 9.6 0 01-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6.3-.6v-.5l-.9-2.1c-.2-.5-.4-.4-.6-.4h-.2z"/></svg></a>
+<div class="fabs">
+  <button type="button" class="fab wa tell" aria-label="Tell a friend about this project">
+    <span class="fab-tip">Tell a friend</span><svg viewBox="0 0 32 32" aria-hidden="true" class="solid"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1016 3zm0 2.4A10.6 10.6 0 1110.5 25l-.5-.3-3.9 1 1-3.8-.3-.5A10.6 10.6 0 0116 5.4zm-4.6 5c-.2 0-.6.1-.9.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3.1 5 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3l-.6-.4-1.9-.9c-.3-.1-.5-.2-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8.6 8.6 0 01-2.5-1.6 9.6 9.6 0 01-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6.3-.6v-.5l-.9-2.1c-.2-.5-.4-.4-.6-.4h-.2z"/></svg></button>
 </div>
 <nav class="dock" aria-label="Quick links">
   <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
-  <a href="shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4 4 6 2 10.5l3 1.2L6.5 10v10h11V10l1.5 1.7 3-1.2L20 6l-4.5-2a3.6 3.6 0 0 1-7 0Z"/></svg>Shop</a>
+  <a href="browse.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4 4 6 2 10.5l3 1.2L6.5 10v10h11V10l1.5 1.7 3-1.2L20 6l-4.5-2a3.6 3.6 0 0 1-7 0Z"/></svg>Browse</a>
   <button type="button" class="findbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.7-4.7"/></svg>Search</button>
   <button type="button" class="listbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 10.5h6M9 14h6M9 17.5h3.5"/></svg><span class="count-dot" hidden></span>My list</button>
-  <a href="https://wa.me/{{WA_NUMBER}}?text=Hello%20Sangam%20Unique%20Collection%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20range." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" class="solid"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1016 3zm0 2.4A10.6 10.6 0 1110.5 25l-.5-.3-3.9 1 1-3.8-.3-.5A10.6 10.6 0 0116 5.4zm-4.6 5c-.2 0-.6.1-.9.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3.1 5 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3l-.6-.4-1.9-.9c-.3-.1-.5-.2-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8.6 8.6 0 01-2.5-1.6 9.6 9.6 0 01-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6.3-.6v-.5l-.9-2.1c-.2-.5-.4-.4-.6-.4h-.2z"/></svg>WhatsApp</a>
+  <button type="button" class="tell"><svg viewBox="0 0 32 32" aria-hidden="true" class="solid"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1016 3zm0 2.4A10.6 10.6 0 1110.5 25l-.5-.3-3.9 1 1-3.8-.3-.5A10.6 10.6 0 0116 5.4zm-4.6 5c-.2 0-.6.1-.9.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3.1 5 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3l-.6-.4-1.9-.9c-.3-.1-.5-.2-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8.6 8.6 0 01-2.5-1.6 9.6 9.6 0 01-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6.3-.6v-.5l-.9-2.1c-.2-.5-.4-.4-.6-.4h-.2z"/></svg>Share</button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
 <script src="assets/site.js"></script>

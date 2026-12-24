@@ -13,10 +13,37 @@ const store = {
   set(key, value){ try { localStorage.setItem(key, JSON.stringify(value)); } catch(e){} }
 };
 
-function waSend(msg){
-  window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-  buttonProgress();
+/* The message this site has written. It is shown to the visitor and sent to
+   nobody: they can copy it, or share it in a WhatsApp chat of their own. */
+function showMessage(msg){
+  const open = () => {
+    const box = popup('msgBox', 'msg-box', 'Your message');
+    box.innerHTML = `<div class="box-top"><div><h2>Your message</h2>
+        <p>This is a personal project, so the message is only shown here. Nothing was sent.</p></div>
+        <button type="button" class="x" aria-label="Close">${CLOSE}</button></div>
+      <div class="bubble" data-notr>${esc(msg)}</div>
+      <div class="btns"><button type="button" class="btn" id="msgCopy">Copy message</button>
+        <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${WA_ICON}Share in WhatsApp</a></div>
+      <p class="hint">Sharing opens WhatsApp and lets you pick a chat of your own.</p>`;
+    $('#msgCopy').onclick = () => {
+      /* where the clipboard is blocked: select the text, and copy it the old way if that is allowed */
+      const byHand = () => {
+        getSelection().selectAllChildren($('.bubble', box));
+        let done = false; try { done = document.execCommand('copy'); } catch(e){}
+        toast(done ? 'Message copied' : 'The text is selected, copy it from here');
+      };
+      if(navigator.clipboard) navigator.clipboard.writeText(msg).then(() => toast('Message copied'), byHand);
+      else byHand();
+    };
+    document.body.append(box);                             // in front of any box that is already open
+    if(!box.open) box.showModal();
+  };
+  buttonProgress() ? setTimeout(open, 650) : open();
 }
+/* the green button in the corner: tell somebody about the project */
+document.addEventListener('click', e => {
+  if(e.target.closest?.('.tell')) showMessage(`Have a look at this personal web project, a clothing catalogue you can play with:\n${siteUrl('index.html')}`);
+});
 
 /* Full web address of a page on this site. Uses wherever the site is being
    served from; a double-clicked file has no web address, so it falls back. */
@@ -34,9 +61,11 @@ function shareLink(url, title){
 /* short message at the bottom, with an optional button such as Undo */
 let toastTimer;
 const toastEl = $('#toast');
+/* the box on top, or the page: a message has to sit there to be seen */
+const inFront = () => [...document.querySelectorAll('dialog[open]')].pop() || document.body;
 function toast(msg, action, run){
   const t = toastEl;
-  ($('dialog[open]') || document.body).append(t);          // stays visible above an open box
+  inFront().append(t);
   t.textContent = msg;
   if(action){
     const b = document.createElement('button');
@@ -56,7 +85,7 @@ function popup(id, cls, label){
   box.id = id; box.className = cls;
   box.setAttribute('aria-label', label);
   box.addEventListener('click', e => { if(e.target === box || e.target.closest('.x')) box.close(); });
-  box.addEventListener('close', () => document.body.append(toastEl));
+  box.addEventListener('close', () => inFront().append(toastEl));
   document.body.append(box);
   return box;
 }
@@ -67,7 +96,7 @@ function popup(id, cls, label){
   document.querySelectorAll('.nav-left a, .dock a').forEach(a => {
     if(a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
   });
-  /* Enquire goes to the form on this page when there is one */
+  /* Say hello goes to the form on this page when there is one */
   const form = $('form.form'), cta = $('.nav-cta');
   if(form && cta) cta.href = '#' + form.id;
 
@@ -76,12 +105,10 @@ function popup(id, cls, label){
   const menu = document.createElement('nav');
   menu.className = 'menu';
   menu.setAttribute('aria-label', 'Menu');
-  menu.innerHTML = [['index.html','Home'], ['shop.html','Shop'], ['wholesale.html','Wholesale'], ['catalogue.html','Catalogue'],
-                    ['size-guide.html','Size guide'], ['about.html','About and contact'], ['shop.html?saved=1','Saved styles']]
+  menu.innerHTML = [['index.html','Home'], ['browse.html','Browse'], ['project.html','The project'], ['catalogue.html','Catalogue'],
+                    ['size-guide.html','Size guide'], ['about.html','About'], ['browse.html?saved=1','Saved styles']]
     .map(([href, name]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${name}</a>`).join('')
-    + `<hr><a href="tel:+${WA_NUMBER}">Call us</a>
-       <a href="${esc($('.fab.map').href)}" target="_blank" rel="noopener">Directions to the shop</a>
-       <button type="button" id="install" hidden>Add to your home screen</button>`;
+    + `<hr hidden><button type="button" id="install" hidden>Add to your home screen</button>`;
   bar.append(menu);
 
   const isOpen = () => menu.classList.contains('open');
@@ -98,8 +125,8 @@ function popup(id, cls, label){
   addEventListener('beforeinstallprompt', e => {
     e.preventDefault();
     const b = $('#install');
-    b.hidden = false;
-    b.onclick = () => { e.prompt(); b.hidden = true; };
+    b.hidden = $('hr', menu).hidden = false;
+    b.onclick = () => { e.prompt(); b.hidden = $('hr', menu).hidden = true; };
   });
 })();
 
@@ -124,14 +151,12 @@ if('serviceWorker' in navigator && location.protocol === 'https:')
   document.addEventListener('touchstart', warm, {passive:true});
 })();
 
-/* ---------- Product card, the same everywhere ---------- */
-const inStock = p => p.sizes.some(s => s.stock);
+/* ---------- Style card, the same everywhere ---------- */
+const sizeRange = p => `${p.sizes[0].s}–${p.sizes[p.sizes.length - 1].s}`;
 function cardHTML(p){
-  const src = U(p.img, 600), out = !inStock(p);
+  const src = U(p.img, 600);
   return `<article class="card" data-slug="${p.slug}">
     <div class="thumb">
-      ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
-      ${out ? '<div class="oos">Out of stock</div>' : ''}
       <a href="${p.slug}.html" aria-label="${p.n}" tabindex="-1"></a>
       ${heartHTML(p.slug, p.n)}
       <img class="${photoClass(src)}" width="600" height="750" loading="lazy" decoding="async" alt="${p.n}" src="${src}" onerror="this.remove()">
@@ -140,14 +165,14 @@ function cardHTML(p){
       <h3><a href="${p.slug}.html">${p.n}</a></h3>
       <p class="fabric">${p.f}</p>
       <div class="meta"><span class="dots" role="img" aria-label="${p.colors.map(c => c.name).join(', ')}">${p.colors.map(c => `<span style="background:${c.hex}"></span>`).join('')}</span>
-        <span class="from">Bulk from ${p.moq}</span></div>
-      <button class="btn ghost add" type="button" data-ask="${p.slug}">Ask the rate</button>
+        <span class="from" data-notr>${sizeRange(p)}</span></div>
+      <button class="btn ghost add" type="button" data-pick="${p.slug}">Choose sizes</button>
     </div>
   </article>`;
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest?.('[data-ask]');
-  if(b) openEnquiry(b.dataset.ask);
+  const b = e.target.closest?.('[data-pick]');
+  if(b) openPicker(b.dataset.pick);
 });
 
 /* ---------- Questions that open and close, one at a time ---------- */
@@ -174,6 +199,7 @@ const recent = {
   /* a product's own page is its-slug.html */
   const slugIn = url => { try { const s = new URL(url).pathname.match(/([a-z0-9-]+)\.html$/)?.[1]; return s && bySlug(s) ? s : null; } catch(e){ return null; } };
   const mark = (e, url) => {
+    e.viewTransition?.ready.catch(() => {});               // the browser may skip the animation, that is fine
     if(!e.viewTransition || $('#shots')) return;           // the product page marks its own photo
     const slug = slugIn(url);
     const img = slug && [...document.querySelectorAll(`.card[data-slug="${slug}"] .thumb img`)]
@@ -187,8 +213,8 @@ const recent = {
   addEventListener('pagereveal', e => mark(e, window.navigation?.activation?.from?.url));
 })();
 
-/* Enquiry form checks. A message here stops the form from being sent; an empty
-   string lets it through (empty required fields are left to the browser). */
+/* Form checks. A message here stops the form; an empty string lets it through
+   (empty required fields are left to the browser). */
 function fieldProblem(kind, raw){
   const v = raw.trim();
   if(!raw) return '';
@@ -204,12 +230,6 @@ function fieldProblem(kind, raw){
     const ok = /^[6-9]\d{9}$/.test(digits) && !/^(\d)\1{9}$/.test(digits);
     return ok ? '' : 'Please enter a real 10-digit mobile number, starting with 6, 7, 8 or 9.';
   }
-  if(kind === 'gstin'){
-    return /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/i.test(v) ? '' : 'A GSTIN has 15 characters, like 09ABCDE1234F1Z5. Or leave it empty.';
-  }
-  if(kind === 'organization'){
-    return (v.match(/\p{L}/gu) || []).length >= 2 ? '' : 'Please enter the shop name in words, or leave it empty.';
-  }
   if(kind === 'email'){
     return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) ? '' : 'Please enter a full email address, or leave it empty.';
   }
@@ -220,15 +240,15 @@ function fieldProblem(kind, raw){
   return '';
 }
 (function(){
-  const fields = document.querySelectorAll('form input[autocomplete="name"], form input[autocomplete="organization"], form input[autocomplete="tel"], form input[autocomplete="email"], form input[autocomplete="address-level2"], form textarea, #eGst');
+  const fields = document.querySelectorAll('form input[autocomplete="name"], form input[autocomplete="tel"], form input[autocomplete="email"], form input[autocomplete="address-level2"], form textarea');
   fields.forEach(el => {
-    const kind = el.id === 'eGst' ? 'gstin' : el.tagName === 'TEXTAREA' ? 'message' : el.getAttribute('autocomplete');
+    const kind = el.tagName === 'TEXTAREA' ? 'message' : el.getAttribute('autocomplete');
     const check = () => el.setCustomValidity(tr(fieldProblem(kind, el.value)));
     el.addEventListener('input', check);
     el.addEventListener('change', check);
     check();
   });
-  /* the "opening WhatsApp" note belongs to what was sent, not to later edits */
+  /* the "message is ready" note belongs to what was written, not to later edits */
   document.querySelectorAll('form .ok').forEach(ok =>
     ok.closest('form').addEventListener('input', () => ok.classList.remove('show')));
 })();

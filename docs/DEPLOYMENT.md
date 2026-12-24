@@ -1,68 +1,50 @@
-# Deployment (Vercel)
+# Putting it on Vercel
 
-The site is plain static files. There is no build step on the host: run
+The site is plain static files. Nothing is built on the server: run
 `python tools/build.py` on your computer, commit the result, and push.
 
-## Read this first: the free plan
+## Why the free plan fits
 
-Vercel's [Terms of Service](https://vercel.com/legal/terms) (section 4) limit
-the free Hobby plan to "personal or non-commercial use", and say Vercel may
-disable Hobby deployments without notice. A clothing business's catalogue is
-likely commercial, even with no payments on it. (Checked 2026-12-19.)
+Vercel's [terms](https://vercel.com/legal/terms) (section 4) say the free Hobby
+plan is for "personal or non-commercial use". This is a personal project: it sells
+nothing, shows no prices, and sends no message to any shop.
 
-The site does not depend on Vercel, so it can move to another static host by
-uploading the same files. Check that host's terms before choosing it, and add
-the headers from `vercel.json` in its own format.
+**Keep it that way.** What counts is how the site is used, not only what it says.
+`tools/check.py` helps: a phone link, a chat with a fixed number, an email link or
+a price on any page is reported as a problem. If a real shop ever wants to use this
+design for its customers, that needs a paid plan or another host.
 
 ## First deployment
 
 1. Push the repository to GitHub.
-2. At vercel.com, sign in with GitHub, then **Add New → Project** and import
-   the repository.
-3. Leave the framework preset as **Other** and the build and output settings
-   empty. Press **Deploy**.
-4. Note the address Vercel gives you (`something.vercel.app`).
-5. Put it in `SITE_URL` in `src/data/business.js`, run `python tools/build.py`, commit, push.
+2. On vercel.com sign in with GitHub, choose **Add New → Project** and import the
+   repository. Pick the **Hobby** plan if it asks.
+3. Leave the framework preset as **Other** and the build settings empty. Press
+   **Deploy**. Vercel serves the `public/` folder, as `vercel.json` says.
+4. Compare the address Vercel gives you with `SITE_URL` in `src/data/project.js`.
+   If it is different, change `SITE_URL`, run `python tools/build.py`, commit and
+   push.
 
 After that, every push to `main` publishes itself.
-
-## Using your own domain later
-
-A `.vercel.app` address is free. A custom domain costs money to register but
-can be added under **Project → Settings → Domains**. Then change `SITE_URL`
-again, run `python tools/build.py`, commit and push.
 
 ## What gets published
 
 | File | Purpose |
 |---|---|
-| `vercel.json` | Serves `public/` as a plain static site, three security headers, and long caching for `assets/` |
+| `vercel.json` | Serves `public/` as a plain static site, with security headers and long caching for `assets/` |
 | `404.html` | Shown for a wrong address |
 | `assets/` | Styles, scripts, fonts and icons. Script and style links carry a version, so visitors get changes at once |
 | `sw.js` | Keeps opened pages on the visitor's phone. Online visitors still get the newest page |
-| `p/` | Product link pages. They must be committed, or photo previews break |
+| `p/` | Small link pages that give a chat the photo of a style |
 
-Everything published is inside `public/`. Real product photos go in
-`src/static/photos/`; the build makes them smaller on the way.
-
-## Free plan limits
-
-100 GB of data transfer and 1 million requests a month. Photos are loaded from
-Unsplash for now; your own photos will count towards the transfer limit, so keep
-each under about 200 KB. Save them as JPG: the PDF catalogue gets very large with
-other formats. When you replace a photo, give the file a new name, because phones
-keep the old one.
+Everything published is inside `public/`. Your own photos go in
+`src/static/photos/`; the build makes them smaller on the way. Save them as JPG, and
+give a replaced photo a new name, because phones keep the old one.
 
 ## After each deployment, on a real phone
 
-- [ ] Home, shop, a product and the menu open
-- [ ] Send one enquiry and check the message and photo preview
-- [ ] Send a list of two styles and open its order sheet link
+- [ ] Home, Browse, a style and the menu open
+- [ ] Put two styles on the list, look at the message, and share it in a chat of your own
+- [ ] The link in that message shows a photo and opens the right page
 - [ ] Add the site to the home screen, then open it in flight mode
-- [ ] The call, WhatsApp and directions buttons work
 - [ ] A wrong address shows the "Page not found" page
-- [ ] `/docs/ROADMAP.md` shows "Page not found"
-- [ ] Open `/poster.html`, scan both codes with the phone, then print it for the shop
-
-Before telling customers about the site, work through
-[BEFORE-GOING-LIVE.md](BEFORE-GOING-LIVE.md).

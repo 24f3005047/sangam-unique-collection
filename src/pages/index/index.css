@@ -50,13 +50,13 @@
 .chat{max-width:440px;width:100%;margin:0 auto;border-radius:30px;overflow:hidden;box-shadow:var(--shadow),0 0 0 1px var(--line);background:#ece4db}
 .chat-top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#0b5a45;color:#fff}
 .chat-top span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#6d28d9;font:400 28px/1 var(--script)}
-.bubble{margin:18px 16px 12px 44px;padding:8px 8px 14px;border-radius:16px 4px 16px 16px;background:#d9fdd3;color:#111b21;font-size:14px;line-height:1.5;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.chat .bubble{margin:18px 16px 12px 44px}
 .bubble img{width:100%;height:190px;object-fit:cover;border-radius:11px;margin-bottom:10px}
 .typing{display:flex;gap:5px;width:max-content;margin:0 0 20px 16px;padding:14px 16px;border-radius:4px 16px 16px 16px;background:#fff}
 .typing i{width:8px;height:8px;border-radius:50%;background:#8696a0;animation:dot 1.3s infinite}
 .typing i:nth-child(2){animation-delay:.18s} .typing i:nth-child(3){animation-delay:.36s}
 @keyframes dot{30%{translate:0 -5px}60%{translate:0}}
-[data-theme="dark"] .chat{background:#17131f} [data-theme="dark"] .bubble{background:#0f4a3a;color:#eafff4} [data-theme="dark"] .typing{background:#2a2438}
+[data-theme="dark"] .chat{background:#17131f} [data-theme="dark"] .typing{background:#2a2438}
 
 /* ---------- Piles of folded cloth ---------- */
 .pile{display:grid;grid-template-columns:92px 132px 1fr;align-items:end;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
@@ -82,7 +82,7 @@
   .mix .card:first-child .thumb{aspect-ratio:1;min-height:0}
   .pile{grid-template-columns:58px 100px 1fr;gap:14px}
   .pile .big{font-size:33px}
-  .bubble{margin-left:26px}
+  .chat .bubble{margin-left:26px}
 }
 
 /* ---------- Seasons ---------- */

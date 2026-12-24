@@ -1,4 +1,4 @@
-"""QR codes for the shop poster, drawn as SVG. No packages needed.
+"""QR codes for the poster, drawn as SVG. No packages needed.
 
     svg = qr_svg('https://example.com/')
 

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{layout/head.html}}
+<title>The project | Sangam Unique Collection</title>
+<meta name="description" content="How this personal web project works: what it can do, what it is made with, and answers to common questions. It is not a shop, and nothing here is for sale.">
+<link rel="canonical" href="{{SITE_URL}}/project.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sangam Unique Collection">
+<meta property="og:title" content="The project | Sangam Unique Collection">
+<meta property="og:description" content="How this personal web project works: what it can do, what it is made with, and answers to common questions. It is not a shop, and nothing here is for sale.">
+<meta property="og:url" content="{{SITE_URL}}/project.html">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="{{SITE_URL}}/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sangam Unique Collection, a personal web project">
+<meta name="twitter:image" content="{{SITE_URL}}/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The project | Sangam Unique Collection">
+<meta name="twitter:description" content="How this personal web project works: what it can do, what it is made with, and answers to common questions. It is not a shop, and nothing here is for sale.">
+<style>
+{{project.css}}
+</style>
+</head>
+<body>
+{{layout/header.html}}
+
+  <main id="main">
+
+  <div class="play">
+    <div>
+      <h1>Move the slider, grow the pile</h1>
+      <p class="lead">This is a personal web project, made to try out ideas like this one. Below is what it can do, how it works and what it is made with.</p>
+      <div class="btns"><a class="btn" href="#can">What it can do</a><a class="btn ghost" href="catalogue.html">Open the catalogue</a></div>
+    </div>
+    <div class="scale">
+      <div class="tower" id="tower" aria-hidden="true"></div>
+      <div class="scale-side">
+        <label for="howMany">How many pieces in all?</label>
+        <output class="big" id="many" for="howMany">120</output>
+        <p id="pileSay" aria-live="polite"></p>
+        <input type="range" id="howMany" min="0" max="100" value="46">
+        <button type="button" class="btn" id="useMany">Use this number below</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="tint">
+    <div class="sec-head"><h2>From a photo to a message</h2></div>
+    <ol class="path"><li><b>Find a style</b><p>Search in English or Hindi, or filter by category, size and colour. Spelling mistakes are fine.</p></li><li><b>Choose sizes</b><p>Say how many of each size, or give the total and let the site split it for you.</p></li><li><b>Build the list</b><p>Several styles in one place, with every piece counted.</p></li><li><b>See the message</b><p>Copy it, share it in a chat of your own, or open the whole list on one page.</p></li></ol>
+  </section>
+
+  <section id="can">
+    <div class="sec-head"><h2>What it can do</h2><p>Small things that are worth trying while you are here.</p></div>
+    <div class="points three"><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 15.5 3 21 8.5 8.5 21ZM7 11.5l2 2M10 8.5l3 3M13 5.5l2 2"/></svg><b>Size finder</b><p>One measurement, and it tells you which size to take and why.</p></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.5 6 10.5a6 6 0 0 1-12 0c0-4 6-10.5 6-10.5ZM9 14.5a3 3 0 0 0 3 3"/></svg><b>Colour rail</b><p>Tap a colour on the home page and the whole rail changes.</p></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM20 20l-4.7-4.7"/></svg><b>Forgiving search</b><p>Typing mistakes, Hindi and everyday names all find the right clothes.</p></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h8L19 8v12.5h-12.5ZM14 3.5V8.5H19M9.5 12.5h6M9.5 16h6"/></svg><b>PDF catalogue</b><p>Every style on a few clean pages, ready to save or print.</p></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h10a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V4A1.5 1.5 0 0 1 7 2.5ZM10.5 18.5h3M9 10.5l2.2 2.2L15.5 8"/></svg><b>Offline pages</b><p>Add it to your home screen. What you opened keeps working without internet.</p></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5Z"/></svg><b>Two languages</b><p>English and Hindi on every page, with one switch at the top.</p></div></div>
+  </section>
+
+  <section class="tint">
+    <div class="two">
+      <div><div class="sec-head"><h2>Project facts</h2></div>
+        <div class="facts"><div><span>Kind of project</span><b>Personal, non-commercial</b></div><div><span>For sale here</span><b>Nothing</b></div><div><span>Styles</span><b>Samples made for this project</b></div><div><span>Photos</span><b>Unsplash</b></div><div><span>Drawings</span><b>Made in code</b></div><div><span>Made with</span><b>HTML, CSS and JavaScript</b></div><div><span>Server or database</span><b>None</b></div><div><span>What you type</span><b>Stays on your device</b></div></div></div>
+      <div><div class="sec-head"><h2>Good to know</h2></div><div class="acc" id="faq"></div></div>
+    </div>
+  </section>
+
+  <section id="try">
+    <div class="two ask">
+      <div>
+        <h2>Try to fool the form</h2>
+        <p class="lead" style="margin:18px 0 28px">It checks every field before it writes your message. Try 0 as a name, or 0000000000 as a number.</p>
+        <div class="facts">
+          <div><span>It checks</span><b>Name, number, city and message</b></div>
+          <div><span>It writes</span><b>One tidy message</b></div>
+          <div><span>It sends it to</span><b>Nobody</b></div>
+        </div>
+        <p class="hint" style="margin-top:16px">Hold the button until it fills up, then let go. A tap works too, but it asks twice.</p>
+      </div>
+      <form class="form" id="hello" onsubmit="return sayHello(event)">
+        <h3>Write a longer message</h3>
+        <p class="note">Fill this in and see the message it makes. It is only shown to you, not sent.</p>
+
+        <div class="row2">
+          <div class="field"><label for="eName">Your name *</label><input id="eName" maxlength="50" autocomplete="name" required placeholder="Om Sharma"></div>
+          <div class="field"><label for="eCity">City *</label><input id="eCity" maxlength="50" autocomplete="address-level2" required placeholder="Kanpur"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="ePhone">Mobile number *</label>
+            <input id="ePhone" autocomplete="tel" required type="tel" inputmode="tel" placeholder="+91 98765 43210"></div>
+          <div class="field"><label for="eFrom">How did you get here?</label>
+            <select id="eFrom"><option>A friend told me</option><option>I searched for it</option><option>I followed a link</option><option>By accident</option></select></div>
+        </div>
+
+        <div class="field">
+          <span class="lbl" id="catPickLbl">Categories you like *</span>
+          <div class="chips" id="catPick" role="group" aria-labelledby="catPickLbl"></div>
+          <p class="pick-error" id="catErr" role="alert" hidden>Choose at least one category.</p>
+        </div>
+
+        <div class="row2">
+          <div class="field"><label for="qtyPick">How many pieces? *</label>
+            <select id="qtyPick" required></select></div>
+          <div class="field"><label for="eFit">How do you like it to sit?</label>
+            <select id="eFit"><option>Regular</option><option>Snug</option><option>Relaxed</option><option>Oversized</option></select></div>
+        </div>
+
+        <div class="field"><label for="eMsg">Message</label>
+          <textarea id="eMsg" maxlength="500" placeholder="Sizes, colours, fabric or anything else"></textarea></div>
+
+        <button class="btn hold" type="submit"><span class="hold-t">Hold to see the message</span></button>
+        <p class="privacy">This website does not save or send what you type here. It only writes the message and shows it to you.</p>
+        <div class="ok" id="helloOk" role="status"></div>
+      </form>
+
+    </div>
+  </section>
+
+  </main>
+
+{{layout/footer.html}}
+<script>
+{{project.js}}
+</script>
+</body>
+</html>

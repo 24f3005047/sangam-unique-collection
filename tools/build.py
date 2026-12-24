@@ -2,19 +2,18 @@
 
     python tools/build.py
 
-Every folder in src/pages/ becomes one page: src/pages/shop/ -> public/shop.html.
-The product page is also made once for every product: public/zipper-hoodie.html.
+Every folder in src/pages/ becomes one page: src/pages/browse/ -> public/browse.html.
+The product page is made once for every sample style: public/zipper-hoodie.html.
 A source file can contain these marks:
-    {{shop.css}}             the file with that name in the same folder
+    {{browse.css}}           the file with that name in the same folder
     {{layout/header.html}}   a file from src/
-    {{WA_NUMBER}}            a value from src/data/business.js
-    {{P_NAME}}               a value of the product, on the product page
+    {{SITE_URL}}             a value from src/data/project.js
+    {{P_NAME}}               a value of the style, on the product page
 
 Photos in src/static/photos/ are made smaller on the way (needs Pillow:
 python -m pip install pillow). Without it they are copied as they are.
 """
 import ast, hashlib, html, io, json, pathlib, re, sys
-from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, PUBLIC, CACHE = ROOT / 'src', ROOT / 'public', ROOT / '.cache'
@@ -29,14 +28,14 @@ except ImportError:
 
 # joined in this order into assets/site.css and assets/site.js
 STYLES = ['base.css', 'parts.css', 'ui.css']
-SCRIPTS = ['data/business.js', 'scripts/lang.js', 'data/catalog.js', 'data/sizes.js', 'scripts/garments.js',
-           'scripts/site.js', 'scripts/ui.js', 'scripts/enquiry.js', 'scripts/list.js', 'scripts/search.js']
+SCRIPTS = ['data/project.js', 'scripts/lang.js', 'data/catalog.js', 'data/sizes.js', 'scripts/garments.js',
+           'scripts/site.js', 'scripts/ui.js', 'scripts/picker.js', 'scripts/list.js', 'scripts/search.js']
 NOT_IN_SITEMAP = ['product.html', 'list.html', 'poster.html', '404.html']
 DEFAULT_PRODUCT = 'varsity-bomber-jacket'          # what product.html shows without ?p=
 PHOTO_WIDTHS = {'': 1200, '-600': 600}             # each photo is made in these widths
 PHOTO_TYPES = ('.jpg', '.jpeg')
 
-# product.html?p=slug is the old address of a product: go to its own page
+# product.html?p=slug is an old address: go to the style's own page
 REDIRECT = ("<script>(function(){var q=new URLSearchParams(location.search),s=q.get('p');"
             "if(/^[a-z0-9-]+$/.test(s||'')){q.delete('p');q=q.toString();"
             "location.replace(s+'.html'+(q?'?'+q:'')+location.hash)}})()</script>\n")
@@ -61,8 +60,9 @@ def version(text):
     return hashlib.sha1(text.encode()).hexdigest()[:8]
 
 
-def business():
-    return dict(re.findall(r"^const (\w+)\s*= '([^']*)'", read('data/business.js'), re.M))
+def details():
+    """The values in src/data/project.js."""
+    return dict(re.findall(r"^const (\w+)\s*= '([^']*)'", read('data/project.js'), re.M))
 
 
 def fill(text, values, folder):
@@ -79,16 +79,15 @@ def fill(text, values, folder):
     return re.sub(r'\{\{([\w./-]+)\}\}', mark, text)
 
 
-# ---------------------------------------------------------------- products
+# ---------------------------------------------------------------- the sample styles
 
 def catalogue():
-    """The product data in src/data/catalog.js, as Python values."""
+    """The data in src/data/catalog.js, as Python values."""
     text = read('data/catalog.js')
     part = lambda pattern: re.search(pattern, text, re.S)[1]
     return {
         'rows': ast.literal_eval('[' + part(r'const RAW = \[\n(.*?)\n\];') + ']'),
         'photos': ast.literal_eval('{' + part(r'const PHOTOS = \{(.*?)\n\};') + '}'),
-        'sold_out': ast.literal_eval('{' + part(r'const SOLD_OUT = \{(.*?)\n\};') + '}'),
         'pools': {k: ast.literal_eval(v) for k, v in re.findall(r'(\w+):\s*(\[.*?\])', part(r'const POOL = \{(.*?)\n\};'))},
         'cats': dict(re.findall(r"\{id:'(\w+)',\s*name:'([^']+)'", part(r'const CATS = \[(.*?)\];'))),
         'palette': {k: n for k, n in re.findall(r"(\w+):\['([^']+)','#\w+'\]", part(r'const PALETTE = \{(.*?)\};'))},
@@ -101,14 +100,13 @@ def slug(name):
 
 
 def products(data):
-    """Every product, worked out the same way catalog.js does it in the browser."""
+    """Every style, worked out the same way catalog.js does it in the browser."""
     out = []
-    for i, (name, cat, fabric, moq, pool_index, tag, colours) in enumerate(data['rows']):
+    for i, (name, cat, fabric, pool_index, colours) in enumerate(data['rows']):
         s, pool = slug(name), data['pools'][cat]
         own = data['photos'].get(s, {})
         out.append({
-            'slug': s, 'name': name, 'cat': cat, 'cat_name': data['cats'][cat], 'fabric': fabric, 'moq': moq,
-            'code': f'SUC-{cat[:3].upper()}-{1000 + i * 7}', 'own': own,
+            'slug': s, 'name': name, 'cat': cat, 'cat_name': data['cats'][cat], 'fabric': fabric, 'own': own,
             'gallery': list(own.values()) or [pool[pool_index], *[p for j, p in enumerate(pool) if j != pool_index]][:4],
             'colours': [data['palette'][k] for k in colours.split(',')],
             'sizes': data['sizes']['BOTTOM_SIZES' if cat in data['sizes']['BOTTOM_CATS'] else 'TOP_SIZES'],
@@ -126,26 +124,20 @@ def js_photo(photo, width=None):
 
 
 def product_values(p, site, generic=False):
-    """What the marks on the product page become for one product."""
+    """What the marks on the product page become for one style."""
     e = html.escape
     url = f'{site}/{p["slug"]}.html'
-    full = lambda g: f'{site}/{g}' if '/' in g else js_photo(g, 900)
     desc = (f'{p["name"]}, {p["fabric"]}. Colours: {", ".join(p["colours"])}. Sizes {p["sizes"][0]} to '
-            f'{p["sizes"][-1]}. Bulk from {p["moq"]} pieces. Ask the rate on WhatsApp. Sangam Unique Collection, Lucknow.')
-    crumbs = [('Home', f'{site}/'), ('Shop', f'{site}/shop.html'), (p['cat_name'], f'{site}/shop.html?cats={p["cat"]}'), (p['name'], url)]
-    ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'Product', 'name': p['name'], 'sku': p['code'], 'url': url, 'category': p['cat_name'],
-         'description': f'{p["fabric"]}. Minimum wholesale order {p["moq"]} pieces.', 'material': p['fabric'],
-         'image': [full(g) for g in p['gallery']], 'color': p['colours'],
-         'brand': {'@type': 'Brand', 'name': 'Sangam Unique Collection'}},
-        {'@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(crumbs)]}]}
+            f'{p["sizes"][-1]}. A sample style in a personal web project, not for sale.')
+    crumbs = [('Home', f'{site}/'), ('Browse', f'{site}/browse.html'), (p['cat_name'], f'{site}/browse.html?cats={p["cat"]}'), (p['name'], url)]
+    ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(crumbs)]}
     return {
         'P_SLUG': '' if generic else p['slug'], 'P_NAME': e(p['name']), 'P_CAT': p['cat'], 'P_CATNAME': e(p['cat_name']),
-        'P_FABRIC': e(p['fabric']), 'P_MOQ': str(p['moq']), 'P_DESC': e(desc), 'P_URL': url, 'PAGE_URL': url,
+        'P_FABRIC': e(p['fabric']), 'P_DESC': e(desc), 'P_URL': url, 'PAGE_URL': url,
         'P_IMG': e(js_photo(p['gallery'][0], 1000)), 'P_SHARE_IMG': e(share_photo(p['gallery'][0], site)),
         'P_LD': json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'),
-        'P_ROBOTS': '<meta name="robots" content="noindex">\n' if generic else '',
+        'P_ROBOTS': '<meta name="robots" content="noindex">\n',       # samples should not turn up in searches for real clothes
         'P_REDIRECT': REDIRECT if generic else '',
     }
 
@@ -156,7 +148,7 @@ def share_photo(photo, site):
 
 
 def link_page(title, text, photo, target):
-    """A tiny page that gives WhatsApp the photo of one colour, then opens the product."""
+    """A tiny page that gives a chat the photo of one colour, then opens the style."""
     e = html.escape
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -222,11 +214,11 @@ def static_files():
 
 def outputs():
     """Everything public/ should contain: {path: bytes}."""
-    values = business()
+    values = details()
     site = values['SITE_URL'] = values['SITE_URL'].rstrip('/')
     values['SITE_HOST'] = re.sub(r'^https?://', '', site)
     values['QR_SITE'] = qr_svg(site + '/', 'QR code that opens the website')
-    values['QR_WA'] = qr_svg(f'https://wa.me/{values["WA_NUMBER"]}', 'QR code that opens a WhatsApp chat with us')
+    values['CREDIT'] = html.escape(f'© 2026 {values["MADE_BY"]}, a personal web project' if values['MADE_BY'] else 'A personal web project, 2026')
 
     out = static_files()
     out['robots.txt'] = fill(read('static/robots.txt'), values, SRC / 'static')
@@ -248,9 +240,9 @@ def outputs():
     taken = set(pages) | set(out) | {'p.html', 'assets.html', 'photos.html', 'sitemap.html'}
     for p in items:
         if f'{p["slug"]}.html' in taken:
-            sys.exit(f'The product "{p["name"]}" would get the address {p["slug"]}.html, which is already used. Rename it.')
+            sys.exit(f'The style "{p["name"]}" would get the address {p["slug"]}.html, which is already used. Rename it.')
 
-    # ---------- pages, and one page per product ----------
+    # ---------- pages, and one page per style ----------
     for folder in sorted((SRC / 'pages').iterdir()):
         name = f'{folder.name}.html'
         if folder.name == 'product':
@@ -262,15 +254,15 @@ def outputs():
             page(folder, name, {'PAGE_URL': f'{site}/{"" if name == "index.html" else name}'})
     listed = ['index.html', *sorted(p for p in pages if p not in ['index.html', *NOT_IN_SITEMAP])]
 
-    # ---------- link pages: the photo of one colour in WhatsApp previews ----------
+    # ---------- link pages: the photo of one colour in chat previews ----------
     for p in items:
-        text = f'{p["fabric"]}. Wholesale minimum {p["moq"]} pieces. Ask us for the rate.'
+        text = f'{p["fabric"]}. A sample style in a personal web project.'
         out[f'p/{p["slug"]}.html'] = link_page(p['name'], text, share_photo(p['gallery'][0], site), f'../{p["slug"]}.html')
         for colour, photo in p['own'].items():
             out[f'p/{p["slug"]}--{colour}.html'] = link_page(p['name'], text, share_photo(photo, site), f'../{p["slug"]}.html?c={colour}')
 
-    # ---------- sitemap, with the Hindi address of every page ----------
-    urls = ['' if p == 'index.html' else p for p in listed] + [f'{p["slug"]}.html' for p in items]
+    # ---------- sitemap, with the Hindi address of every page; the samples are left out ----------
+    urls = ['' if p == 'index.html' else p for p in listed]
     def entry(u):
         en, hi = f'{site}/{u}', f'{site}/{u}?lang=hi'
         alt = (f'<xhtml:link rel="alternate" hreflang="en" href="{en}"/><xhtml:link rel="alternate" hreflang="hi" href="{hi}"/>'
@@ -285,7 +277,7 @@ def main():
     out, written = outputs(), 0
     for old in [*(PUBLIC / 'p').glob('*.html'), *PUBLIC.glob('*.html'), *(PUBLIC / 'photos').rglob('*')]:
         if old.is_file() and old.relative_to(PUBLIC).as_posix() not in out:
-            old.unlink()                                  # its product, page or photo is gone
+            old.unlink()                                  # its style, page or photo is gone
     for path, data in out.items():
         file = PUBLIC / path
         if not file.exists() or file.read_bytes() != data:

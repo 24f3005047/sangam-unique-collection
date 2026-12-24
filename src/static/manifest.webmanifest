@@ -1,7 +1,7 @@
 {
   "name": "Sangam Unique Collection",
   "short_name": "Sangam",
-  "description": "See the clothes, choose sizes and ask the rate on WhatsApp.",
+  "description": "A personal web project: a clothing catalogue you can play with.",
   "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
@@ -13,7 +13,7 @@
     { "src": "assets/icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Shop", "url": "shop.html" },
-    { "name": "Saved styles", "url": "shop.html?saved=1" }
+    { "name": "Browse", "url": "browse.html" },
+    { "name": "Saved styles", "url": "browse.html?saved=1" }
   ]
 }
