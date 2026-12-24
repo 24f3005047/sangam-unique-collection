@@ -4,6 +4,20 @@ What was built, in order.
 
 ---
 
+## v0.19 — Ready to deploy
+
+- **A security policy** in `vercel.json`: pages load files only from this website and
+  pictures from Unsplash, and their scripts cannot send data to other websites.
+- **`tools/serve.py`** shows the site on your computer with Vercel's headers and
+  "Page not found" page, and never an old copy.
+- The poster page warns when the site runs on another address than `SITE_URL`.
+- A full guide for the first deployment, with what to do when something goes wrong.
+- **Fixed:** the sorting box on Browse was squeezed on phones; the note with Undo
+  could end up behind the list; a skipped page animation left an error in the
+  console; copying a message works where the browser blocks the clipboard.
+
+---
+
 ## v0.18 — A personal project
 
 - **The site now is, and says it is, a personal, non-commercial project** about a

@@ -63,7 +63,7 @@ if(c && !/[?&]lang=/.test(c.href)) c.href += (c.href.includes('?') ? '&' : '?') 
 }
 if(HINDI) addEventListener('DOMContentLoaded', () => {
 const s = document.createElement('script');
-s.src = 'assets/hi.js?v=53882cef';
+s.src = 'assets/hi.js?v=c29df8d4';
 s.onerror = () => document.documentElement.classList.remove('wait');
 document.head.append(s);
 });
@@ -456,15 +456,17 @@ add(slug){ store.set('suc-seen', [slug, ...store.get('suc-seen', []).filter(s =>
 (function(){
 const slugIn = url => { try { const s = new URL(url).pathname.match(/([a-z0-9-]+)\.html$/)?.[1]; return s && bySlug(s) ? s : null; } catch(e){ return null; } };
 const mark = (e, url) => {
-e.viewTransition?.ready.catch(() => {});               // the browser may skip the animation, that is fine
-if(!e.viewTransition || $('#shots')) return;           // the product page marks its own photo
+const vt = e.viewTransition;
+if(!vt) return;
+[vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => p?.catch(() => {}));   // the browser may skip the animation, that is fine
+if($('#shots')) return;           // the product page marks its own photo
 const slug = slugIn(url);
 const img = slug && [...document.querySelectorAll(`.card[data-slug="${slug}"] .thumb img`)]
 .find(i => { const r = i.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
 if(!img) return;
 img.style.viewTransitionName = 'photo';
 const clear = () => { img.style.viewTransitionName = ''; };
-e.viewTransition.finished.then(clear, clear);      // also when the browser skips the animation
+vt.finished.then(clear, clear);      // also when the browser skips the animation
 };
 addEventListener('pageswap',   e => mark(e, e.activation?.entry?.url));
 addEventListener('pagereveal', e => mark(e, window.navigation?.activation?.from?.url));

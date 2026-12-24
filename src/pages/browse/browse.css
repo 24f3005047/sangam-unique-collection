@@ -95,8 +95,8 @@
   .results{padding-left:var(--pad)}
 }
 @media (max-width:720px){
-  .toolbar{flex-wrap:wrap;gap:8px} .tb-count{order:8;flex:1 0 40%;margin:4px 0 0} .sharebtn{order:9;width:40px;height:40px} .viewtog{order:10}
-  .sortsel{flex:1;min-width:0;width:0}
+  .toolbar{flex-wrap:wrap;gap:8px} .tb-count{order:8;flex:1 0 calc(100% - 150px);margin:4px 0 0} .sharebtn{order:9;width:40px;height:40px} .viewtog{order:10}
+  .sortsel{flex:1 1 100px;min-width:92px;width:0}                /* first row: filters, search, sorting */
   .searchx.open{width:42px}
   .sx-in{right:auto;left:0;width:42px}
   .searchx.open .sx-in{left:calc(-1*var(--ol,0px));width:var(--tw,100%)}

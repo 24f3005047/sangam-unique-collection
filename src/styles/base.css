@@ -170,7 +170,6 @@ section.tint{background:var(--sand)}
 .dots{display:flex;gap:4px}
 .dots span{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1px rgba(20,10,30,.16) inset}
 .card .add{margin-top:auto;width:100%;min-height:46px;padding:10px;font-size:14px}
-.ph,.thumb.ph{background:linear-gradient(135deg,var(--violet-soft),var(--blush))}
 .empty{grid-column:1/-1;padding:40px 20px 60px;text-align:center;color:var(--ink-2)}
 .empty .garment{width:120px;margin:0 auto 10px}
 .empty b{display:block;margin-bottom:8px;font:800 34px/1 var(--display);color:var(--ink)}

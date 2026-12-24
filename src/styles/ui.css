@@ -59,12 +59,12 @@
 }
 
 /* ---------- Photos: a moving placeholder that hands over to the picture ---------- */
-.thumb,.thumbs button,.collage > div,.shots > button{position:relative}
-.js :is(.thumb,.thumbs button,.collage > div,.shots > button):not(:has(img.in))::before{content:"";position:absolute;inset:0;z-index:1;
+.thumb,.thumbs button,.shots > button{position:relative}
+.js :is(.thumb,.thumbs button,.shots > button):not(:has(img.in))::before{content:"";position:absolute;inset:0;z-index:1;
   background:linear-gradient(100deg,transparent 30%,var(--shine) 50%,transparent 70%);translate:-100%;animation:shimmer 1.25s ease-in-out 9}
 @keyframes shimmer{to{translate:100%}}
-.js :is(.thumb,.thumbs button,.collage > div,.shots > button) img{opacity:0;scale:1.05;transition:transform .55s,opacity .45s ease-out,scale .6s cubic-bezier(.2,.7,.2,1)}
-.js :is(.thumb,.thumbs button,.collage > div,.shots > button) img.in{opacity:1;scale:1}
+.js :is(.thumb,.thumbs button,.shots > button) img{opacity:0;scale:1.05;transition:transform .55s,opacity .45s ease-out,scale .6s cubic-bezier(.2,.7,.2,1)}
+.js :is(.thumb,.thumbs button,.shots > button) img.in{opacity:1;scale:1}
 
 /* ---------- Cards tilt with the speed of the mouse or the scroll ---------- */
 .card.tilt{will-change:transform}

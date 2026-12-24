@@ -8,8 +8,8 @@ python tools/build.py
 
 It builds the site, then finds broken links, missing files and repeated ids. It
 also makes sure the project stays personal: no phone number, no chat with a fixed
-number and no prices. It cannot see layout or clicks, so also check by hand, at
-phone width and on a computer:
+number and no prices. It cannot see layout or clicks, so also run
+`python tools/serve.py` and check by hand, at phone width and on a computer:
 
 - [ ] Menu opens and closes
 - [ ] Light and dark, English and Hindi: pages read well, and the choice stays on the next page
@@ -30,4 +30,7 @@ phone width and on a computer:
 - [ ] Size guide: the size finder recommends a size
 - [ ] Catalogue: "Save as PDF or print" shows every photo, and the file is only a few MB
 - [ ] No page scrolls sideways at 320 px, in both languages
+- [ ] Browse on a phone: filters, search and sorting sit in one row, the count and the two buttons below
+- [ ] A wrong address shows the "Page not found" page
+- [ ] The browser's console shows no errors
 - [ ] Poster: the QR code opens the website when scanned with a phone

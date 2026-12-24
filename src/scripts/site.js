@@ -199,15 +199,17 @@ const recent = {
   /* a product's own page is its-slug.html */
   const slugIn = url => { try { const s = new URL(url).pathname.match(/([a-z0-9-]+)\.html$/)?.[1]; return s && bySlug(s) ? s : null; } catch(e){ return null; } };
   const mark = (e, url) => {
-    e.viewTransition?.ready.catch(() => {});               // the browser may skip the animation, that is fine
-    if(!e.viewTransition || $('#shots')) return;           // the product page marks its own photo
+    const vt = e.viewTransition;
+    if(!vt) return;
+    [vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => p?.catch(() => {}));   // the browser may skip the animation, that is fine
+    if($('#shots')) return;           // the product page marks its own photo
     const slug = slugIn(url);
     const img = slug && [...document.querySelectorAll(`.card[data-slug="${slug}"] .thumb img`)]
       .find(i => { const r = i.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
     if(!img) return;
     img.style.viewTransitionName = 'photo';
     const clear = () => { img.style.viewTransitionName = ''; };
-    e.viewTransition.finished.then(clear, clear);      // also when the browser skips the animation
+    vt.finished.then(clear, clear);      // also when the browser skips the animation
   };
   addEventListener('pageswap',   e => mark(e, e.activation?.entry?.url));
   addEventListener('pagereveal', e => mark(e, window.navigation?.activation?.from?.url));

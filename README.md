@@ -1,5 +1,7 @@
 # Sangam Unique Collection
 
+![A rail of drawn clothes with the words: Pick the clothes. Make the list.](src/static/og-cover.jpg)
+
 My personal web project: a clothing catalogue you can play with, about a real
 clothing shop in Nishatganj, Lucknow.
 
@@ -10,12 +12,15 @@ clothing shop in Nishatganj, Lucknow.
 
 ## Start it on your computer
 
-You need only Python 3. Run this in the project folder, then open
+You need only Python 3.9 or newer. Run this in the project folder, then open
 <http://localhost:8000>:
 
 ```bash
-python -m http.server 8000 --directory public
+python tools/serve.py
 ```
+
+It shows the site the way Vercel does: with the same headers and the same
+"Page not found" page.
 
 ## What it can do
 
@@ -51,6 +56,7 @@ src/                  What you edit
 
 public/               The finished website. Made by the build, never edit it
 tools/                build.py makes public/, check.py looks for mistakes,
+                      serve.py shows the site on your computer,
                       qr.py draws the QR code on the poster
 docs/                 Guides
 vercel.json           Hosting settings
@@ -66,7 +72,8 @@ CHANGELOG.md          What was built, in order
    python tools/build.py
    ```
 
-3. Look at the result in the browser, then commit `src/` and `public/` together.
+3. Look at the result with `python tools/serve.py`, then commit `src/` and
+   `public/` together.
 
 | To change | Edit |
 |---|---|

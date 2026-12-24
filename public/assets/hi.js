@@ -370,12 +370,12 @@ const words = {
 'Go to a category': 'कैटेगरी चुनें',
 
 /* ---------- seasons, sharing ---------- */
-'Styles': 'स्टाइल', 'Winter wear': 'सर्दी के कपड़े', 'Summer wear': 'गर्मी के कपड़े',
+'Winter wear': 'सर्दी के कपड़े', 'Summer wear': 'गर्मी के कपड़े',
 'Share': 'शेयर करें', 'Share this list': 'यह लिस्ट शेयर करें',
 
 /* ---------- QR poster ---------- */
 'One A4 page that shows this project off. Print it, and whoever scans the code lands on the website.': 'एक A4 पेज जो इस प्रोजेक्ट को दिखाता है। इसे प्रिंट करें, जो भी कोड स्कैन करेगा वह सीधे वेबसाइट पर पहुँचेगा।',
-'Before printing, scan the code with your own phone.': 'प्रिंट करने से पहले कोड को अपने फ़ोन से एक बार स्कैन करके देख लें।', 'It opens:': 'यह खोलता है:', 'Scan to try it': 'आज़माने के लिए स्कैन करें',
+'Before printing, scan the code with your own phone.': 'प्रिंट करने से पहले कोड को अपने फ़ोन से एक बार स्कैन करके देख लें।', 'It opens:': 'यह खोलता है:', 'This website runs on another address than the one in the code. Put the right one in SITE_URL in src/data/project.js before you print.': 'यह वेबसाइट कोड वाले पते पर नहीं, किसी और पते पर चल रही है। प्रिंट करने से पहले src/data/project.js में SITE_URL में सही पता डालें।', 'Scan to try it': 'आज़माने के लिए स्कैन करें',
 'A personal web project: a clothing catalogue you can play with, in English and Hindi.': 'एक निजी वेब प्रोजेक्ट: कपड़ों का कैटलॉग जिससे आप खेल सकते हैं, अंग्रेज़ी और हिंदी में।',
 
 'Print the poster': 'पोस्टर प्रिंट करें',
